@@ -1,0 +1,118 @@
+{
+  "date": "2026-12-08",
+  "versions": {
+    "playwright": "1.65.3",
+    "pytest": "9.2.0",
+    "Flask": "3.1.3",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1"
+  },
+  "environment_description": "Перевірку виконано 08.12.2026 на macOS 15.8.3, Python 3.13.7, Playwright 1.65.3, Chromium 159.0.8154.6. Застосунок працює на локальному Flask-сервері; MLT-4 читає WAV, MLT-5 виконує фільтрацію та FFT, MLT-2 керує worker-процесами, SQLite зберігає результати. У тестах використано синтетичні WAV, без підміни reader, DSP або БД.",
+  "recorder_description": "Обрано дозволений у завданні Playwright Codegen/API. Codegen встановлюється разом із Playwright і не потребує браузерного розширення. Сценарій записано справжнім recorder Codegen у видимому Chromium: record_codegen.py вмикає recorder/Inspector внутрішнім API Playwright 1.65.3 і виконує дії браузера. recording_raw.py створено самим recorder. Для альтернативи Playwright надається Python-запис; формат .side належить Selenium IDE.",
+  "setup_commands": "python -m pip install -e '.[web,test]' -r docs/web_testing/requirements.txt\npython -m playwright install chromium\npython -m web_ui --port 8000\n# В іншому терміналі з активованим .venv:\npython docs/web_testing/record_codegen.py\nMLT_WEB_TESTS=1 python -m pytest test/test_web_ui.py -v",
+  "actions": [
+    "Відкрити http://127.0.0.1:8000/.",
+    "Вибрати стереофайл stereo.wav.",
+    "Встановити один worker-процес.",
+    "Вибрати фільтр низьких частот (зріз 1000 Гц).",
+    "Натиснути «Почати аналіз».",
+    "Відкрити результат stereo.wav після завершення.",
+    "Розгорнути «Дані спектра»."
+  ],
+  "recording_result": "Запис містить сім дій сценарію; додаткове page.close() є завершенням сесії. Незмінений запис успішно повторно відтворено (replay.txt). Оскільки Codegen зберіг лише ім’я WAV, replay виконується з docs/web_testing/fixtures при запущеному сервері.",
+  "recorder_screenshots": [],
+  "test_cases": [
+    [
+      "TC-01",
+      "PCM16 stereo: 8000 Гц, 1 с, тони 440/880 Гц у різних каналах. Завантажити WAV, переглянути метадані й спектр, перемкнути канал, оновити сторінку. Очікується правильна тривалість/частота/канали, 440 Гц у першому та 880 Гц у другому каналі, спадний порядок амплітуд, амплітуда першого каналу близько 0,6 (допуск 0,002), збережений результат після reload."
+    ],
+    [
+      "TC-02",
+      "Моно WAV із тонами 440 і 1800 Гц. Установити highpass 1000 Гц, виконати аналіз і розгорнути спектральні дані. Очікується статус фільтрації «Високих частот · 1000 Гц», домінуючий пік 1800 Гц і доступна таблиця спектра."
+    ],
+    [
+      "TC-03",
+      "Пакет із пошкодженого broken.wav та правильного stereo.wav. Очікується завершення 2/2, один успіх і одна помилка; для broken.wav — повідомлення та приховані числові дані, для stereo.wav — доступний спектр і пік 440 Гц."
+    ]
+  ],
+  "techniques": [
+    [
+      "CSS",
+      "page.locator('#file-list button', has_text='stereo.wav') — результат файла."
+    ],
+    [
+      "XPath",
+      "//dt[.='Частота дискретизації']/following-sibling::dd — значення метаданих."
+    ],
+    [
+      "Role",
+      "get_by_role('button', name='Почати аналіз') — доступна кнопка."
+    ],
+    [
+      "Label / text",
+      "get_by_label('Канал', exact=True); get_by_text('Дані спектра', exact=True)."
+    ],
+    [
+      "Текст / атрибути",
+      "to_have_text, to_contain_text, to_have_attribute, to_have_title."
+    ],
+    [
+      "Структура / видимість",
+      "to_have_count, to_be_visible, to_be_hidden, not_to_be_empty."
+    ],
+    [
+      "Числа / порядок",
+      "pytest.approx(.6, abs=.002); assert amplitudes == sorted(..., reverse=True)."
+    ],
+    [
+      "Очікування",
+      "expect_response для POST /api/runs; expect(data-state=completed, timeout=30000); auto-wait дій."
+    ]
+  ],
+  "wait_description": "Асинхронні результати перевіряються повторюваними expect, а не фіксованою паузою sleep. Для завершення batch задано 30 с, включно з холодним запуском Python-worker. Короткий sleep у fixture використано лише для опитування готовності окремого тестового сервера. Справжній стан busy із PID та назвою файла додатково підтверджено відповіддю API у trace (progress-observation.json); це стан призначення завдання, а не вимір CPU.",
+  "test_log": "pytest.txt",
+  "result_description": "Фінальний браузерний прогін: 3/3, 15.73 с. Стандартний набір після ізоляції браузерних тестів: 45 passed, 1 skipped (браузерний модуль вмикається через MLT_WEB_TESTS=1). Попередній спільний прогін: 48 passed in 52.65s. Час є тривалістю виконання тестів, а не benchmark швидкодії застосунку. Незалежний review: PASS, відкритих blocker/high немає.",
+  "screenshots": [
+    [
+      "tc01-stereo.png",
+      "Рисунок 1 — TC-01: другий канал, 880 Гц, метадані та спектр."
+    ],
+    [
+      "tc02-filter.png",
+      "Рисунок 2 — TC-02: highpass 1000 Гц, домінуюча частота 1800 Гц."
+    ],
+    [
+      "tc03-file-error.png",
+      "Рисунок 3 — TC-03: повідомлення про пошкоджений WAV."
+    ]
+  ],
+  "recording_file": "docs/web_testing/recording_raw.py",
+  "test_file": "test/test_web_ui.py",
+  "conclusion": "Створено локальний вебінтерфейс аналізу WAV та перевірено його через реальний Chromium. Записано і повторно відтворено сім дій Codegen; три програмні тести пройшли. Продемонстровано п’ять способів пошуку елементів, зокрема XPath, перевірки тексту, структури, видимості й чисел, а також очікування HTTP та стану UI. Пошкоджений WAV не перериває обробку правильного файла.",
+  "sources": [
+    "Playwright: Test generator — https://playwright.dev/python/docs/codegen-intro",
+    "Playwright: Locators — https://playwright.dev/python/docs/locators",
+    "Playwright: Assertions — https://playwright.dev/python/docs/test-assertions",
+    "Playwright: Auto-waiting — https://playwright.dev/python/docs/actionability",
+    "Код проекту: src/web_ui/, src/batch_proc/, test/test_web_ui.py; фактичні докази — ця папка."
+  ],
+  "sha256": {
+    "src/web_ui/__init__.py": "cc126fe5c99cf2908a7db11d842a7f3d2c2ebd3b63308b8b2044e0379dcba151",
+    "src/web_ui/app.py": "864b69d377c47570f35b4c669a7053bc02e23e7c975e38996cb777d3a16b30c2",
+    "src/web_ui/__main__.py": "409438162567a9b6438b2bb0711fc5a43e001bf669ccc5106ce7a59b7fad30c3",
+    "src/web_ui/static/index.html": "d61dc57d4401b28721f363303f3f0cb32f8ba3ac6300d45fc65f340bc86f496e",
+    "src/web_ui/static/style.css": "ec020902ebf28270660e553051b6024ef72d5ec097b0d298ae1b14f6458cdc19",
+    "src/web_ui/static/app.js": "91747f72197d4c433f53e0e7d13ef7031fbbdb68e1084b637963ec51ba8d95c5",
+    "src/batch_proc/pool.py": "fb3384d69bd5059d32d93c6082c5bf465b6d4053df821a64cb2ba0612a293da3",
+    "src/batch_proc/schedule.py": "1c4b43dc486596021efbce1d13e655313c8ac3089321334afa4029e10c64c9db",
+    "test/test_web_ui.py": "950e5b8f74227b40a74e782aa3a9d5d02e38f41d153e121230679a5441c73ec2",
+    "docs/web_testing/recording_raw.py": "33fa00d523618011ae5a6deb2dd1193a62a4eafbb17b30c0f54c743c2cdc5c53",
+    "docs/web_testing/fixtures/stereo.wav": "de1f9c71a8eee4b79aed8740c5e1a0e6843d6bbfffb80c8d3215e847a7b017ea",
+    "docs/web_testing/pytest.txt": "9b95dc228e193b56fce2ea8456648ed07a01f71a07bd1e4921f5f0320ddd91d1",
+    "docs/web_testing/pytest-host.txt": "911180234562288a5c87b25061e996db55e8c2986201bb9d94788e843706ef87",
+    "docs/web_testing/replay.txt": "87511c8a29cb1dc33d2d12e4c13044e7e8abc074cbfa403c0d6ac4395e1371db",
+    "docs/web_testing/tc01-stereo.png": "c35ca23ff770010d271d0d9b2957748b8bd5f3a4eed2be9e8f300488fb2a1d50",
+    "docs/web_testing/tc02-filter.png": "12e934ca156388a7bf959e162d3bed13c11ee8b31fa9cb189b3177cbfcdf50f3",
+    "docs/web_testing/tc03-file-error.png": "d9e3d3299615c01cf972e3a902dae0d0d2fbf80b39525d67ec3250439c308294"
+  }
+}

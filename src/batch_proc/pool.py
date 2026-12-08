@@ -146,6 +146,16 @@ class WorkerPool:
     def active_count(self) -> int:
         return sum(worker.job is not None for worker in self._workers.values())
 
+    def snapshot(self) -> tuple[dict, ...]:
+        """Return detached scheduler assignments, not CPU utilization."""
+        return tuple({
+            "worker_id": worker_id, "pid": worker.pid,
+            "state": ("busy" if worker.job is not None else "idle")
+            if worker.process.is_alive() else "exited",
+            "source_id": worker.job.source_id if worker.job else None,
+            "source_name": (worker.job.source_name or worker.job.path.name) if worker.job else None,
+        } for worker_id, worker in self._workers.items())
+
     def _require_started(self) -> None:
         if not self._started or self.closed:
             raise RuntimeError("pool must be started and open")

@@ -159,3 +159,20 @@ PYTHONPATH=src .venv/bin/python -m pytest -p no:cacheprovider test/test_result_s
 [Протокол і відтворення](../docs/database_testing/README.md) містять SQL,
 лістинги, DOCX/PDF і збережені фактичні докази. Початкові 10 DSP-тестів
 залишилися без змін; попереднє вимірювання їх coverage є датованим результатом.
+
+## MLT-3: три браузерні тести практичної роботи № 6
+
+`test_web_ui.py` містить три реальні Playwright/Chromium E2E-сценарії:
+стереоканали/метадані/FFT/історія; highpass-фільтрація; пошкоджений WAV у batch.
+Suite запускається **лише явно**, тому стандартний host-only запуск зберігає
+45 перевірок і не потребує Playwright, Flask або Chromium.
+
+```sh
+python -m pip install -e '.[web,test]' -r docs/web_testing/requirements.txt
+python -m playwright install chromium
+MLT_WEB_TESTS=1 python -m pytest test/test_web_ui.py -v
+```
+
+Тести самостійно запускають локальний сервер і створюють тимчасові WAV/SQLite.
+Скриншоти, traces і протокол: `docs/web_testing/`. Докладні команди запису
+Codegen та replay наведено у `docs/web_testing/README.md`.

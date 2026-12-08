@@ -32,6 +32,7 @@ def iter_batch(
     worker_count: int = 2,
     filter_config: FilterConfig | None = None,
     peak_config: PeakConfig | None = None,
+    on_progress: Callable[[tuple[dict, ...]], None] | None = None,
     _processor: Callable[..., JobResult] = process_file,
 ) -> Iterator[JobResult]:
     """Yield each file outcome as it completes, without retaining audio arrays.
@@ -43,6 +44,8 @@ def iter_batch(
     """
 
     prepared = validate_jobs(jobs)
+    if on_progress is not None and not callable(on_progress):
+        raise TypeError("on_progress must be callable or None")
     if type(worker_count) is not int or worker_count < 1:
         raise ValueError("worker_count must be a positive integer")
     # Construct even for empty input to apply the same options validation.
@@ -94,11 +97,15 @@ def iter_batch(
                         yield result
                 else:
                     pending.popleft()
+                if on_progress is not None:
+                    on_progress(pool.snapshot())
             if not pool.active_count:
                 continue
             try:
                 result = pool.receive()
             except WorkerExitedError as error:
                 result = recover(error)
+            if on_progress is not None:
+                on_progress(pool.snapshot())
             if result is not None:
                 yield result

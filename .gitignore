@@ -14,3 +14,4 @@ knowledge-base/
 *.sqlite3
 *.sqlite3-*
 *.sqlite3.artifacts/
+.mlt-web/

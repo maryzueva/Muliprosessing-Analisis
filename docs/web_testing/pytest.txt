@@ -1,0 +1,12 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.7, pytest-9.2.0, pluggy-1.7.0 -- /Users/admin/kp4/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/admin/kp4
+configfile: pyproject.toml
+collecting ... collected 3 items
+
+test/test_web_ui.py::test_stereo_spectrum_peaks_and_history PASSED       [ 33%]
+test/test_web_ui.py::test_highpass_filter_changes_dominant_frequency PASSED [ 66%]
+test/test_web_ui.py::test_bad_wav_does_not_interrupt_batch PASSED        [100%]
+
+============================== 3 passed in 15.73s ==============================

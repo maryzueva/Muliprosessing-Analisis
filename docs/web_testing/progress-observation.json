@@ -1,0 +1,17 @@
+[
+  {
+    "observed_at": "2026-12-08T08:49:03.067Z",
+    "status": "running",
+    "completed_count": 0,
+    "expected_count": 1,
+    "workers": [
+      {
+        "pid": 7904,
+        "source_id": "573dd581f7124233929e93c1d03e9a43",
+        "source_name": "stereo.wav",
+        "state": "busy",
+        "worker_id": 0
+      }
+    ]
+  }
+]
