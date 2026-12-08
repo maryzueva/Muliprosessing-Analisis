@@ -258,6 +258,34 @@ else:
 
 ## Локальний вебінтерфейс MLT-3
 
+### Демонстрація у Windows
+
+У PowerShell з кореня репозиторію встановіть проєкт у віртуальне середовище
+з Python 3.10+ і підготуйте три WAV-файли:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e '.[web,test]'
+.\.venv\Scripts\python.exe examples/batch_demo.py --fixtures-only
+.\.venv\Scripts\python.exe -m web_ui --port 8000
+```
+
+Відкрийте http://127.0.0.1:8000, завантажте `first.wav`, `broken.wav` і
+`stereo.wav` із папки, яку вивела команда підготовки, та запустіть аналіз із
+двома процесами. Очікуваний результат — два успішні аналізи й одна помилка
+для `broken.wav`. У спектрі `stereo.wav` перемкніть канал, щоб побачити піки
+440 і 880 Гц. Оновіть сторінку, щоб перевірити збережену історію.
+
+Браузер звертається до локального сервера через HTTP поверх TCP. Сервер
+координує окремі процеси через `multiprocessing.Pipe` і зберігає результати
+в SQLite. CLI-демо того самого конвеєра можна запустити в іншому терміналі:
+
+```powershell
+.\.venv\Scripts\python.exe examples/batch_demo.py
+```
+
+### Запуск у Linux та macOS
+
 ```bash
 source .venv/bin/activate
 python -m pip install -e '.[web]'

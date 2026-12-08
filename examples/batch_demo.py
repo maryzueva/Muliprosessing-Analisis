@@ -16,6 +16,7 @@ from result_store import ResultStore
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, help="new directory; existing contents are never overwritten")
+    parser.add_argument("--fixtures-only", action="store_true", help="prepare WAV inputs for the web UI")
     args = parser.parse_args()
     if args.output_dir is None:
         directory = Path(tempfile.mkdtemp(prefix="mlt-batch-demo-"))
@@ -27,7 +28,11 @@ def main() -> int:
     mono = np.rint(16_384 * np.sin(2 * np.pi * 440 * time_s)).astype(np.int16)
     wavfile.write(directory / "first.wav", rate, mono)
     (directory / "broken.wav").write_text("not a WAV file")
-    wavfile.write(directory / "stereo.wav", rate, np.column_stack((mono, mono)))
+    right = np.rint(16_384 * np.sin(2 * np.pi * 880 * time_s)).astype(np.int16)
+    wavfile.write(directory / "stereo.wav", rate, np.column_stack((mono, right)))
+    if args.fixtures_only:
+        print(f"Demo WAV files: {directory}")
+        return 0
     database = directory / "history.sqlite3"
     code = batch_main([
         "run", "--db", str(database), "--workers", "2",
