@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: mlt-wav-demo
+    runtime: python
+    plan: free
+    buildCommand: pip install '.[hosted]'
+    startCommand: MLT_PUBLIC_ORIGIN="$RENDER_EXTERNAL_URL" gunicorn --bind "0.0.0.0:$PORT" --workers 1 --threads 4 'web_ui.app:create_app("/tmp/mlt-demo")'
+    healthCheckPath: /

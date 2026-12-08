@@ -1,6 +1,7 @@
 'use strict';
 const $ = id => document.getElementById(id);
 let selectedResult = null, detail = null, generation = 0, detailGeneration = 0;
+let pendingResult = null;
 let viewedRun = null, activeRun = null, submitting = false, historyGeneration = 0;
 const format = (value, digits = 3) => Number(value).toLocaleString('uk-UA', {maximumFractionDigits: digits});
 const states = {running: 'Обробка', completed: 'Завершено', failed: 'Помилка запуску', interrupted: 'Перервано', busy: 'Обробляє', idle: 'Очікує', exited: 'Завершився аварійно', stopped: 'Зупинено'};
@@ -28,6 +29,11 @@ function updateForm() {
   $('cutoff').disabled = busy || noFilter;
 }
 $('filter').addEventListener('change', updateForm);
+$('files').addEventListener('change', () => {
+  const count = $('files').files.length;
+  message('file-selection', count ? `Вибрано файлів: ${count}` : '');
+});
+
 updateForm();
 $('analysis-form').addEventListener('submit', async event => {
   event.preventDefault(); message('form-error', '');
@@ -66,6 +72,7 @@ async function history() {
       ? 'interrupted' : run.status;
     const button = node('button', `${new Date(run.created_at).toLocaleString('uk-UA')} · ${run.expected_count} файл(ів) · ${states[status] || status}`, 'history-item');
     button.type = 'button'; button.dataset.runId = run.run_id;
+    button.setAttribute('aria-current', String(run.run_id === viewedRun));
     button.addEventListener('click', () => showRun(run.run_id));
     $('history-list').append(button);
   }
@@ -99,8 +106,13 @@ function watchRun(runId) {
 }
 async function showRun(runId) {
   viewedRun = runId;
+  for (const button of $('history-list').querySelectorAll('button')) {
+    button.setAttribute('aria-current', String(button.dataset.runId === runId));
+  }
   const current = ++generation;
   selectedResult = null;
+  pendingResult = null;
+  message("result-loading", "");
   detail = null;
   ++detailGeneration;
   $('detail').hidden = true;
@@ -148,7 +160,8 @@ async function showRun(runId) {
           if (result) {
             const button = node('button', result.source_name || result.job_name || file.source_id);
             button.type = 'button'; button.dataset.resultId = result.result_id;
-            button.classList.toggle('selected', selectedResult === result.result_id);
+            button.dataset.status = result.status;
+            button.setAttribute('aria-current', String(selectedResult === result.result_id));
             button.append(node('small', result.status === 'succeeded' ? 'Успішно · Переглянути результат' : `Помилка · ${result.error_code}`));
             button.addEventListener('click', () => showResult(result.result_id));
             fileList.append(button);
@@ -172,6 +185,9 @@ async function showRun(runId) {
   await poll();
 }
 async function showResult(resultId) {
+  if (pendingResult === resultId) return;
+  pendingResult = resultId;
+  message("result-loading", "\u0417\u0430\u0432\u0430\u043d\u0442\u0430\u0436\u0443\u0454\u043c\u043e \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442 \u0456 \u0441\u043f\u0435\u043a\u0442\u0440\u2026");
   const current = ++detailGeneration;
   $('detail').hidden = true;
   detail = null;
@@ -180,11 +196,14 @@ async function showResult(resultId) {
     const data = await api(`/api/results/${resultId}`);
     if (current !== detailGeneration) return;
     detail = data; selectedResult = resultId;
+    $('detail').dataset.status = data.status;
     $('detail').hidden = false; $('detail-name').textContent = data.source_name || data.source_id;
     $('detail-status').textContent = data.status === 'succeeded' ? 'Успішно' : 'Помилка файла';
     $('success-detail').hidden = data.status !== 'succeeded';
     message('detail-error', data.error ? `${data.error_code}: ${data.error}` : '');
-    for (const button of $('file-list').querySelectorAll('button')) button.classList.toggle('selected', Number(button.dataset.resultId) === resultId);
+    for (const button of $('file-list').querySelectorAll('button')) {
+      button.setAttribute('aria-current', String(Number(button.dataset.resultId) === resultId));
+    }
     if (data.status === 'succeeded') {
       $('metadata').replaceChildren();
       const values = [['Тривалість', `${format(data.duration_seconds)} с`], ['Частота дискретизації', `${data.sample_rate_hz} Гц`], ['Канали', String(data.channel_count)], ['Кількість кадрів', String(data.frame_count)], ['Крок FFT', `${format(data.bin_width_hz)} Гц`], ['Фільтрація', data.filter ? `${data.filter.kind === 'lowpass' ? 'Низьких' : 'Високих'} частот · ${format(data.filter.cutoff_hz)} Гц` : 'Не застосовано']];
@@ -193,14 +212,34 @@ async function showResult(resultId) {
       for (const channel of data.channels) {const option = node('option', String(channel.channel_index + 1)); option.value = channel.channel_index; $('channel').append(option);}
       renderChannel();
     }
-  } catch (error) {if (current === detailGeneration) message('result-error', error.message);}
+    $('detail').scrollIntoView({block: 'start'});
+  } catch (error) {
+    if (current === detailGeneration) message('result-error', error.message);
+  } finally {
+    if (current === detailGeneration) {
+      pendingResult = null;
+      message('result-loading', '');
+    }
+  }
 }
 $('channel').addEventListener('change', renderChannel);
 function renderChannel() {
   if (!detail || detail.status !== 'succeeded') return;
   const channel = detail.channels[Number($('channel').value)];
-  const peaks = $('peaks').querySelector('tbody'); peaks.replaceChildren();
-  channel.peaks.forEach((peak, index) => {const row = node('tr'); row.append(node('td', String(index + 1)), node('td', format(peak.frequency_hz)), node('td', format(peak.amplitude, 6))); peaks.append(row);});
+  const peaks = $('peaks').querySelector('tbody');
+  peaks.replaceChildren();
+  const peakScale = channel.peaks[0]?.amplitude || 1;
+  channel.peaks.forEach((peak, index) => {
+    const row = node('tr');
+    const amplitude = node('td', undefined, 'peak-amplitude');
+    const bar = node('meter');
+    bar.max = peakScale;
+    bar.value = peak.amplitude;
+    bar.setAttribute('aria-hidden', 'true');
+    amplitude.append(node('span', format(peak.amplitude, 6)), bar);
+    row.append(node('td', String(index + 1)), node('td', format(peak.frequency_hz)), amplitude);
+    peaks.append(row);
+  });
   $('no-peaks').hidden = channel.peaks.length > 0;
   const table = $('spectrum-table').querySelector('tbody'); table.replaceChildren();
   for (const [frequency, amplitude] of channel.points) {const row = node('tr'); row.append(node('td', format(frequency)), node('td', format(amplitude, 6))); table.append(row);}
@@ -208,9 +247,27 @@ function renderChannel() {
   const svg = $('spectrum'); svg.replaceChildren();
   const make = (tag, attrs, text) => {const el = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, value); if (text !== undefined) el.textContent = text; svg.append(el); return el;};
   const maxX = detail.sample_rate_hz / 2, maxY = Math.max(...channel.points.map(point => point[1]), 0.000001);
-  const x = frequency => 65 + frequency / maxX * 810, y = amplitude => 215 - amplitude / maxY * 180;
-  for (let index = 0; index <= 4; index++) {const yy = 215 - index * 45; make('line', {x1:65, y1:yy, x2:875, y2:yy, stroke:'#e1e7f1'}); make('text', {x:55, y:yy + 4, 'text-anchor':'end', fill:'#718198', 'font-size':11}, format(maxY * index / 4, 3)); make('text', {x:65 + index * 202.5, y:240, 'text-anchor':'middle', fill:'#718198', 'font-size':11}, format(maxX * index / 4, 0));}
-  make('polyline', {points:channel.points.map(point => `${x(point[0])},${y(point[1])}`).join(' '), fill:'none', stroke:'#244be2', 'stroke-width':1.5});
-  for (const peak of channel.peaks) make('circle', {cx:x(peak.frequency_hz), cy:y(peak.amplitude), r:3, fill:'#dc643e'});
+  const left = 76, right = 854, top = 37, bottom = 211;
+  const x = frequency => left + frequency / maxX * (right - left);
+  const y = amplitude => bottom - amplitude / maxY * (bottom - top);
+
+  make('text', {x: left, y: 21, class: 'axis-title'}, '\u0410\u043c\u043f\u043b\u0456\u0442\u0443\u0434\u0430');
+  for (let index = 0; index <= 4; index++) {
+    const frequency = maxX * index / 4;
+    const amplitude = maxY * index / 4;
+    make('line', {x1: left, y1: y(amplitude), x2: right, y2: y(amplitude)});
+    make('line', {x1: x(frequency), y1: top, x2: x(frequency), y2: bottom});
+    make('text', {x: left - 9, y: y(amplitude) + 4, 'text-anchor': 'end'},
+      format(amplitude, 6));
+    make('text', {x: x(frequency), y: 231, 'text-anchor': 'middle'}, format(frequency, 0));
+  }
+  make('text', {x: right, y: 251, 'text-anchor': 'end', class: 'axis-title'},
+    '\u0427\u0430\u0441\u0442\u043e\u0442\u0430, \u0413\u0446');
+  const points = channel.points.map(([frequency, amplitude]) => `${x(frequency)},${y(amplitude)}`).join(' ');
+  make('polygon', {class: 'spectrum-area', points: `${left},${bottom} ${points} ${x(channel.points.at(-1)[0])},${bottom}`});
+  make('polyline', {points, fill: 'none', 'stroke-width': 1.6, 'vector-effect': 'non-scaling-stroke'});
+  for (const peak of channel.peaks) {
+    make('circle', {cx: x(peak.frequency_hz), cy: y(peak.amplitude), r: 4, class: 'spectrum-peak'});
+  }
 }
 refreshHistory();

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from contextlib import closing
+import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Lock, Thread
@@ -24,6 +25,14 @@ def create_app(data_dir: str | Path = ".mlt-web") -> Flask:
     app.config.update(MAX_CONTENT_LENGTH=64 * 1024 * 1024,
                       MAX_FORM_MEMORY_SIZE=100_000, MAX_FORM_PARTS=64,
                       TRUSTED_HOSTS=["localhost", "127.0.0.1", "[::1]"])
+    public_origin = os.environ.get("MLT_PUBLIC_ORIGIN")
+    if public_origin:
+        public_url = urlsplit(public_origin)
+        if (public_url.scheme != "https" or not public_url.hostname
+                or public_url.netloc != public_url.hostname
+                or public_url.path or public_url.query or public_url.fragment):
+            raise ValueError("MLT_PUBLIC_ORIGIN must be an HTTPS origin without a path")
+        app.config["TRUSTED_HOSTS"] = [public_url.hostname]
     root = Path(data_dir).expanduser().resolve()
     root.mkdir(parents=True, exist_ok=True)
     database = root / "history.sqlite3"
@@ -35,7 +44,7 @@ def create_app(data_dir: str | Path = ".mlt-web") -> Flask:
 
     @app.before_request
     def local_only():
-        if request.remote_addr not in ("127.0.0.1", "::1"):
+        if not public_origin and request.remote_addr not in ("127.0.0.1", "::1"):
             return jsonify(error="Доступ дозволено лише з цього комп’ютера."), 403
         if request.method not in ("GET", "HEAD", "OPTIONS"):
             origin = request.headers.get("Origin")
@@ -43,7 +52,7 @@ def create_app(data_dir: str | Path = ".mlt-web") -> Flask:
             if origin is None and (request.endpoint in ("login", "update_run", "delete_run")
                                    or identity() is not None):
                 return None
-            expected = urlsplit(request.host_url)
+            expected = urlsplit(public_origin or request.host_url)
             supplied = urlsplit(origin or "")
             if (supplied.scheme, supplied.netloc) != (expected.scheme, expected.netloc):
                 return jsonify(error="Запит має походити з локального вебінтерфейсу."), 403
