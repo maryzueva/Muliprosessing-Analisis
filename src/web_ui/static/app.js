@@ -1,13 +1,17 @@
 'use strict';
 const $ = id => document.getElementById(id);
 let selectedResult = null, detail = null, generation = 0, detailGeneration = 0;
+let viewedRun = null, activeRun = null, submitting = false, historyGeneration = 0;
 const format = (value, digits = 3) => Number(value).toLocaleString('uk-UA', {maximumFractionDigits: digits});
-const states = {running: 'Обробка', completed: 'Завершено', failed: 'Помилка запуску', busy: 'Обробляє', idle: 'Очікує', exited: 'Завершився аварійно', stopped: 'Зупинено'};
+const states = {running: 'Обробка', completed: 'Завершено', failed: 'Помилка запуску', interrupted: 'Перервано', busy: 'Обробляє', idle: 'Очікує', exited: 'Завершився аварійно', stopped: 'Зупинено'};
 function message(id, text) { $(id).textContent = text || ''; $(id).hidden = !text; }
 async function api(url, options) {
-  const response = await fetch(url, options);
-  const data = await response.json();
-  if (!response.ok) throw new Error(data.error || `HTTP ${response.status}`);
+  const response = await fetch(url, options).catch(() => {
+    throw new Error('Не вдалося з’єднатися із сервером. Спробуйте ще раз.');
+  });
+  const data = await response.json().catch(() => null);
+  if (!response.ok) throw new Error(data?.error || `Помилка сервера (HTTP ${response.status})`);
+  if (!data) throw new Error('Сервер повернув некоректну відповідь.');
   return data;
 }
 function node(tag, text, className) {
@@ -16,44 +20,114 @@ function node(tag, text, className) {
   if (className) element.className = className;
   return element;
 }
-function busy(value) { for (const element of $('analysis-form').elements) element.disabled = value; }
-$('filter').addEventListener('change', () => {$('cutoff-field').hidden = $('filter').value === 'none';});
+function updateForm() {
+  const busy = submitting || activeRun !== null;
+  const noFilter = $('filter').value === 'none';
+  for (const element of $('analysis-form').elements) element.disabled = busy;
+  $('cutoff-field').hidden = noFilter;
+  $('cutoff').disabled = busy || noFilter;
+}
+$('filter').addEventListener('change', updateForm);
+updateForm();
 $('analysis-form').addEventListener('submit', async event => {
   event.preventDefault(); message('form-error', '');
+  if (submitting || activeRun !== null) return;
   const data = new FormData($('analysis-form'));
-  busy(true);
+  submitting = true;
+  updateForm();
   try {
     const result = await api('/api/runs', {method: 'POST', body: data});
-    selectedResult = null; detail = null; ++detailGeneration; $('detail').hidden = true;
-    await showRun(result.run_id);
-  } catch (error) {message('form-error', error.message); busy(false);}
+    watchRun(result.run_id);
+    showRun(result.run_id);
+    refreshHistory();
+  } catch (error) {
+    message('form-error', error.message);
+    refreshHistory();
+  } finally {
+    submitting = false;
+    updateForm();
+  }
 });
 async function history() {
-  const data = await api('/api/runs');
+  const current = ++historyGeneration;
+  message('history-error', '');
+  let data;
+  try {
+    data = await api('/api/runs');
+  } catch (error) {
+    if (current === historyGeneration) message('history-error', error.message);
+    return;
+  }
+  if (current !== historyGeneration) return;
+  if (data.active_run_id && !activeRun) watchRun(data.active_run_id);
   $('history-list').replaceChildren();
   for (const run of data.runs) {
-    const button = node('button', `${new Date(run.created_at).toLocaleString('uk-UA')} · ${run.expected_count} файл(ів) · ${states[run.status] || run.status}`, 'history-item');
+    const status = run.status === 'running' && run.run_id !== data.active_run_id
+      ? 'interrupted' : run.status;
+    const button = node('button', `${new Date(run.created_at).toLocaleString('uk-UA')} · ${run.expected_count} файл(ів) · ${states[status] || status}`, 'history-item');
     button.type = 'button'; button.dataset.runId = run.run_id;
-    button.addEventListener('click', () => {selectedResult = null; ++detailGeneration; $('detail').hidden = true; showRun(run.run_id);});
+    button.addEventListener('click', () => showRun(run.run_id));
     $('history-list').append(button);
   }
   if (!data.runs.length) $('history-list').append(node('p', 'Збережених запусків поки немає.', 'hint'));
   return data.runs;
 }
-$('refresh-history').addEventListener('click', () => history().catch(error => message('form-error', error.message)));
+function refreshHistory() {
+  return history().then(runs => {
+    if (viewedRun === null && runs?.length) showRun(runs[0].run_id);
+  });
+}
+$('refresh-history').addEventListener('click', refreshHistory);
+function watchRun(runId) {
+  activeRun = runId;
+  updateForm();
+  async function check() {
+    try {
+      const {active} = await api(`/api/runs/${encodeURIComponent(runId)}`);
+      if (!active) {
+        activeRun = null;
+        updateForm();
+        refreshHistory();
+        return;
+      }
+    } catch {
+      // Keep checking after a transient connection failure.
+    }
+    setTimeout(check, 750);
+  }
+  check();
+}
 async function showRun(runId) {
+  viewedRun = runId;
   const current = ++generation;
+  selectedResult = null;
+  detail = null;
+  ++detailGeneration;
+  $('detail').hidden = true;
+  $('run-status').textContent = 'Завантаження…';
+  delete $('run-status').dataset.state;
+  $('progress').value = 0;
+  $('progress-text').textContent = '';
+  $('run-counts').textContent = '';
+  $('worker-list').replaceChildren();
+  $('file-list').replaceChildren();
+  message('run-error', '');
+  message('result-error', '');
+  let fileState = '';
   async function poll() {
+    if (current !== generation) return;
     try {
       const data = await api(`/api/runs/${encodeURIComponent(runId)}`);
       if (current !== generation) return;
-      const {run, workers, results, files} = data;
+      const {run, workers, results, files, active} = data;
+      if (run.status === 'running' && !active) run.status = 'interrupted';
       $('run-status').textContent = states[run.status] || run.status;
       $('run-status').dataset.state = run.status;
       $('progress').max = run.expected_count || 1; $('progress').value = run.completed_count;
       $('progress-text').textContent = `${run.completed_count} / ${run.expected_count} файлів`;
       $('run-counts').textContent = `Успішно: ${run.success_count} · Помилки: ${run.failure_count}`;
-      message('run-error', run.error_message);
+      message('run-error', run.status === 'interrupted'
+        ? 'Цей запуск перервано. Можна запустити новий аналіз.' : run.error_message);
       $('worker-list').replaceChildren();
       for (const worker of workers) {
         const item = node('div', undefined, 'worker');
@@ -63,32 +137,45 @@ async function showRun(runId) {
         $('worker-list').append(item);
       }
       if (!workers.length) $('worker-list').append(node('p', run.status === 'running' ? 'Підготовка процесів…' : 'Процеси цього запуску завершені; стан попередньої сесії не зберігається.', 'hint'));
-      $('file-list').replaceChildren();
-      const bySource = new Map(results.map(result => [result.source_id, result]));
-      const allFiles = files.length ? files : results.map(result => ({source_id: result.source_id, source_name: result.source_name}));
-      for (const file of allFiles) {
-        const result = bySource.get(file.source_id);
-        if (result) {
-          const button = node('button', result.source_name || result.job_name || file.source_id);
-          button.type = 'button'; button.dataset.resultId = result.result_id;
-          button.classList.toggle('selected', selectedResult === result.result_id);
-          button.append(node('small', result.status === 'succeeded' ? 'Успішно · Переглянути результат' : `Помилка · ${result.error_code}`));
-          button.addEventListener('click', () => showResult(result.result_id));
-          $('file-list').append(button);
-        } else {
-          const active = workers.some(worker => worker.source_id === file.source_id && worker.state === 'busy');
-          $('file-list').append(node('p', `${file.source_name} · ${active ? 'Обробляється' : run.status === 'running' ? 'У черзі' : 'Не оброблено'}`, 'hint'));
+      const nextFileState = JSON.stringify([files, results, workers.map(worker => [worker.source_id, worker.state]), run.status]);
+      if (nextFileState !== fileState) {
+        const fileList = document.createDocumentFragment();
+        const focusedId = document.activeElement?.dataset.resultId;
+        const bySource = new Map(results.map(result => [result.source_id, result]));
+        const allFiles = files.length ? files : results.map(result => ({source_id: result.source_id, source_name: result.source_name}));
+        for (const file of allFiles) {
+          const result = bySource.get(file.source_id);
+          if (result) {
+            const button = node('button', result.source_name || result.job_name || file.source_id);
+            button.type = 'button'; button.dataset.resultId = result.result_id;
+            button.classList.toggle('selected', selectedResult === result.result_id);
+            button.append(node('small', result.status === 'succeeded' ? 'Успішно · Переглянути результат' : `Помилка · ${result.error_code}`));
+            button.addEventListener('click', () => showResult(result.result_id));
+            fileList.append(button);
+          } else {
+            const active = workers.some(worker => worker.source_id === file.source_id && worker.state === 'busy');
+            fileList.append(node('p', `${file.source_name} · ${active ? 'Обробляється' : run.status === 'running' ? 'У черзі' : 'Не оброблено'}`, 'hint'));
+          }
         }
+        $('file-list').replaceChildren(fileList);
+        if (focusedId) $('file-list').querySelector(`[data-result-id="${focusedId}"]`)?.focus();
+        fileState = nextFileState;
       }
-      busy(run.status === 'running');
       if (run.status === 'running') setTimeout(poll, 250);
-      else await history();
-    } catch (error) {if (current === generation) {message('run-error', error.message); busy(false);}}
+    } catch (error) {
+      if (current !== generation) return;
+      $('run-status').textContent = 'Не вдалося оновити запуск';
+      message('run-error', error.message);
+      if (activeRun === runId) setTimeout(poll, 750);
+    }
   }
   await poll();
 }
 async function showResult(resultId) {
   const current = ++detailGeneration;
+  $('detail').hidden = true;
+  detail = null;
+  message('result-error', '');
   try {
     const data = await api(`/api/results/${resultId}`);
     if (current !== detailGeneration) return;
@@ -106,7 +193,7 @@ async function showResult(resultId) {
       for (const channel of data.channels) {const option = node('option', String(channel.channel_index + 1)); option.value = channel.channel_index; $('channel').append(option);}
       renderChannel();
     }
-  } catch (error) {if (current === detailGeneration) message('run-error', error.message);}
+  } catch (error) {if (current === detailGeneration) message('result-error', error.message);}
 }
 $('channel').addEventListener('change', renderChannel);
 function renderChannel() {
@@ -126,4 +213,4 @@ function renderChannel() {
   make('polyline', {points:channel.points.map(point => `${x(point[0])},${y(point[1])}`).join(' '), fill:'none', stroke:'#244be2', 'stroke-width':1.5});
   for (const peak of channel.peaks) make('circle', {cx:x(peak.frequency_hz), cy:y(peak.amplitude), r:3, fill:'#dc643e'});
 }
-history().then(runs => {if (runs.length) showRun(runs[0].run_id);}).catch(error => message('form-error', error.message));
+refreshHistory();

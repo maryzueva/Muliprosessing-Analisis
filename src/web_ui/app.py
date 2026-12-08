@@ -143,8 +143,10 @@ def create_app(data_dir: str | Path = ".mlt-web") -> Flask:
 
     @app.get("/api/runs")
     def history():
+        with state_lock:
+            active_run_id = next(iter(live), None) if run_lock.locked() else None
         with ResultStore(database) as store:
-            return jsonify(runs=store.list_runs(limit=50))
+            return jsonify(runs=store.list_runs(limit=50), active_run_id=active_run_id)
 
     @app.get("/history")
     def history_page():
@@ -162,13 +164,14 @@ def create_app(data_dir: str | Path = ".mlt-web") -> Flask:
         except KeyError:
             return jsonify(error="Запуск не знайдено."), 404
         with state_lock:
+            active = run_lock.locked() and run_id in live
             snapshot = live.get(run_id, {"workers": [], "files": []})
             workers = [dict(w) for w in snapshot["workers"]]
             files = [dict(f) for f in snapshot["files"]]
         for result in results:
             result.pop("source_path", None)
             result.pop("artifact_name", None)
-        return jsonify(run=run, results=results, workers=workers, files=files)
+        return jsonify(run=run, results=results, workers=workers, files=files, active=active)
 
     @app.get("/api/results/<int:result_id>")
     def result_detail(result_id):

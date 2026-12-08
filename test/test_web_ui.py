@@ -161,3 +161,52 @@ def test_bad_wav_does_not_interrupt_batch(page, audio_files):
     expect(page.locator('#success-detail')).to_be_visible()
     expect(page.locator('#detail-error')).to_be_hidden()
     expect(page.locator('#peaks tbody tr').first.locator('td').nth(1)).to_have_text('440')
+
+
+def test_history_navigation_keeps_an_active_analysis_locked(page, audio_files):
+    def run(run_id, status):
+        return dict(run_id=run_id, status=status, created_at='2026-12-08T17:00:00Z',
+                    expected_count=1, completed_count=int(status == 'completed'),
+                    success_count=int(status == 'completed'), failure_count=0)
+
+    old = run('old', 'completed')
+    current = run('current', 'running')
+    active = True
+    page.route('**/api/runs', lambda route: route.fulfill(json={
+        'runs': [current, old], 'active_run_id': 'current' if active else None,
+    }))
+    page.route('**/api/runs/*', lambda route: route.fulfill(json={
+        'run': old if route.request.url.endswith('/old') else current,
+        'active': active and route.request.url.endswith('/current'),
+        'workers': [], 'results': [], 'files': [],
+    }))
+    page.reload()
+    start = page.get_by_role('button', name='Почати аналіз')
+    expect(start).to_be_disabled()
+    page.locator('button[data-run-id="old"]').click()
+    expect(page.locator('#run-status')).to_have_attribute('data-state', 'completed')
+    expect(start).to_be_disabled()
+    active = False
+    expect(start).to_be_enabled()
+    page.locator('button[data-run-id="current"]').click()
+    expect(page.locator('#run-status')).to_have_attribute('data-state', 'interrupted')
+    expect(start).to_be_enabled()
+    page.get_by_label('WAV-файли').set_input_files(str(audio_files / 'stereo.wav'))
+    page.get_by_label('Фільтр', exact=True).select_option('highpass')
+    page.get_by_label('Частота зрізу, Гц').fill('')
+    page.get_by_label('Фільтр', exact=True).select_option('none')
+    expect(page.locator('#cutoff')).to_be_disabled()
+    assert page.locator('#analysis-form').evaluate('(form) => form.checkValidity()')
+
+
+def test_refresh_history_recovers_after_request_failure(page):
+    pattern = '**/api/runs'
+    page.route(pattern, lambda route: route.abort())
+    refresh = page.get_by_role('button', name='Оновити історію')
+    refresh.click()
+    expect(page.locator('#history-error')).to_be_visible()
+    expect(page.locator('#form-error')).to_be_hidden()
+    page.unroute(pattern)
+    with page.expect_response(lambda response: response.url.endswith('/api/runs')):
+        refresh.click()
+    expect(page.locator('#history-error')).to_be_hidden()
