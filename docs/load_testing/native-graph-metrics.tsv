@@ -1,0 +1,22 @@
+graph	samples	average_ms	deviation_ms	throughput_per_minute	median_ms
+control_1_homepage	20	3	8	1 104,972/minute	2
+control_1_history	20	4	1	1 146,132/minute	4
+control_1_result	20	46	44	1 117,318/minute	36
+load_10_homepage	10	39	30	745,342/minute	20
+load_10_history	10	94	72	705,053/minute	58
+load_10_result	10	308	133	543,971/minute	268
+load_100_homepage	100	21	24	2 066,827/minute	14
+load_100_history	100	110	66	1 939,237/minute	99
+load_100_result	100	167	114	1 830,943/minute	145
+load_1000_homepage	1000	185	201	3 883,998/minute	86
+load_1000_history	1000	459	296	3 614,893/minute	396
+load_1000_result	1000	495	323	3 500,379/minute	468
+load_10000_homepage	10000	1316	645	4 916,099/minute	1168
+load_10000_history	10000	2127	1072	4 690,908/minute	2001
+load_10000_result	10000	2185	1097	4 667,844/minute	2001
+stress_500_homepage	1000	1253	699	6 742,331/minute	1085
+stress_500_history	1000	1728	687	4 755,489/minute	1992
+stress_500_result	1000	1902	704	4 714,016/minute	2001
+volume_100_homepage	100	18	32	2 054,795/minute	4
+volume_100_history	100	1084	1232	1 416,431/minute	281
+volume_100_result	100	387	488	1 349,831/minute	232

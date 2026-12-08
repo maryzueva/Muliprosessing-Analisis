@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 from uuid import uuid4
 
 import numpy as np
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, render_template, request
 from werkzeug.exceptions import HTTPException
 
 from audio_contracts import FileJob
@@ -146,6 +146,13 @@ def create_app(data_dir: str | Path = ".mlt-web") -> Flask:
         with ResultStore(database) as store:
             return jsonify(runs=store.list_runs(limit=50))
 
+    @app.get("/history")
+    def history_page():
+        with ResultStore(database) as store:
+            runs = store.list_runs(limit=50)
+            results = {run["run_id"]: store.list_results(run["run_id"]) for run in runs}
+        return render_template("history.html", runs=runs, results=results)
+
     @app.get("/api/runs/<run_id>")
     def run_detail(run_id):
         try:
@@ -199,6 +206,21 @@ def create_app(data_dir: str | Path = ".mlt-web") -> Flask:
                            "order": packet.filter_config.order},
                        bin_width_hz=packet.spectrum.bin_width_hz, spectrum_bin_count=len(frequencies),
                        channels=channels)
+
+    @app.get("/results/<int:result_id>")
+    def result_page(result_id):
+        response = app.make_response(result_detail(result_id))
+        data = response.get_json()
+        if response.status_code != 200:
+            return render_template("result.html", result=None, error=data["error"]), response.status_code
+        if data["status"] == "succeeded":
+            for channel in data["channels"]:
+                maximum = max((point[1] for point in channel["points"]), default=0) or 1
+                channel["svg_points"] = " ".join(
+                    f"{50 + frequency / (data['sample_rate_hz'] / 2) * 800:.2f},{210 - amplitude / maximum * 180:.2f}"
+                    for frequency, amplitude in channel["points"]
+                )
+        return render_template("result.html", result=data, error=None)
 
     @app.patch("/api/runs/<run_id>")
     @protected

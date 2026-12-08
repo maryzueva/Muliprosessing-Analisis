@@ -1,0 +1,8 @@
+{
+  "confirmed_error": "sqlite3.OperationalError: database is locked",
+  "baseline_occurrences": 13188,
+  "volume_occurrences": 123,
+  "native_thread_failures": 0,
+  "traceback_path_redacted": "Traceback (most recent call last):\n  File \"<repo>/.venv/lib/python3.13/site-packages/flask/app.py\", line 1511, in wsgi_app\n    response = self.full_dispatch_request()\n  File \"<repo>/.venv/lib/python3.13/site-packages/flask/app.py\", line 919, in full_dispatch_request\n    rv = self.handle_user_exception(e)\n  File \"<repo>/.venv/lib/python3.13/site-packages/flask/app.py\", line 917, in full_dispatch_request\n    rv = self.dispatch_request()\n  File \"<repo>/.venv/lib/python3.13/site-packages/flask/app.py\", line 902, in dispatch_request\n    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"<repo>/src/web_ui/app.py\", line 151, in history_page\n    with ResultStore(database) as store:\n         ~~~~~~~~~~~^^^^^^^^^^\n  File \"<repo>/src/result_store/store.py\", line 65, in __init__\n    self._connection.executescript(files(\"result_store\").joinpath(\"schema.sql\").read_text())\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsqlite3.OperationalError: database is locked",
+  "interpretation": "Concurrent ResultStore initialization reruns schema.sql including PRAGMA user_version write; HTTP500 observed under GET contention. No repair applied during these measurements."
+}

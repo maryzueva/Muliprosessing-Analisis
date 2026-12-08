@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Результат аналізу · MLT{% endblock %}
+{% block content %}
+{% if error %}<section class="panel"><h1>Результат недоступний</h1><p role="alert">{{ error }}</p></section>
+{% elif result.status == 'failed' %}<section class="panel"><h1>{{ result.source_name or result.source_id }}</h1>
+<p role="alert">{{ result.error_code }}: {{ result.error }}</p></section>
+{% else %}
+<section class="intro"><p class="eyebrow">ЗБЕРЕЖЕНИЙ РЕЗУЛЬТАТ</p><h1>{{ result.source_name or result.source_id }}</h1>
+<p>Тривалість: {{ result.duration_seconds }} с · {{ result.sample_rate_hz }} Гц · Канали: {{ result.channel_count }}</p>
+<p>Фільтрація: {% if result.filter %}{{ result.filter.kind }}, {{ result.filter.cutoff_hz }} Гц{% else %}Не застосовано{% endif %}</p></section>
+{% for channel in result.channels %}<section class="panel"><h2>Канал {{ channel.channel_index + 1 }} — спектр FFT</h2>
+<svg viewBox="0 0 900 250" role="img" aria-label="Спектр FFT каналу {{ channel.channel_index + 1 }}">
+<line x1="50" y1="210" x2="850" y2="210" stroke="#718198"/>
+<polyline points="{{ channel.svg_points }}" fill="none" stroke="#244be2" stroke-width="1.5"/>
+<text x="50" y="240">0 Гц</text><text x="760" y="240">{{ result.sample_rate_hz // 2 }} Гц</text></svg>
+<h3>Домінуючі частоти</h3><table><thead><tr><th>Частота, Гц</th><th>Амплітуда</th></tr></thead>
+<tbody>{% for peak in channel.peaks %}<tr><td>{{ peak.frequency_hz }}</td><td>{{ '%.6f'|format(peak.amplitude) }}</td></tr>
+{% else %}<tr><td colspan="2">Піків не знайдено.</td></tr>{% endfor %}</tbody></table>
+<p>Показано {{ channel.points|length }} точок із {{ result.spectrum_bin_count }} бінів; збережено екстремуми й знайдені піки.</p>
+<details><summary>Дані спектра</summary><div class="scroll"><table><thead><tr><th>Частота, Гц</th><th>Амплітуда</th></tr></thead>
+<tbody>{% for point in channel.points %}<tr><td>{{ point[0] }}</td><td>{{ '%.6f'|format(point[1]) }}</td></tr>{% endfor %}</tbody></table></div></details></section>{% endfor %}
+{% endif %}
+{% endblock %}

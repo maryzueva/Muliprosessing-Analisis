@@ -1,0 +1,21 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1796724938750,242,control_1/result,200,OK,control_1 1-1,text,true,,178013,125,1,1,http://127.0.0.1:8020/results/1,242,0,1
+1796724939001,40,control_1/result,200,OK,control_1 1-1,text,true,,178013,125,1,1,http://127.0.0.1:8020/results/1,39,0,1
+1796724939048,37,control_1/result,200,OK,control_1 1-1,text,true,,178013,125,1,1,http://127.0.0.1:8020/results/1,37,0,0
+1796724939092,36,control_1/result,200,OK,control_1 1-1,text,true,,178013,125,1,1,http://127.0.0.1:8020/results/1,35,0,1
+1796724939135,36,control_1/result,200,OK,control_1 1-1,text,true,,178013,125,1,1,http://127.0.0.1:8020/results/1,36,0,0
+1796724939179,35,control_1/result,200,OK,control_1 1-1,text,true,,178013,125,1,1,http://127.0.0.1:8020/results/1,35,0,1
+1796724939222,39,control_1/result,200,OK,control_1 1-1,text,true,,178013,125,1,1,http://127.0.0.1:8020/results/1,38,0,1
+1796724939268,36,control_1/result,200,OK,control_1 1-1,text,true,,178013,125,1,1,http://127.0.0.1:8020/results/1,36,0,0
+1796724939311,35,control_1/result,200,OK,control_1 1-1,text,true,,178013,125,1,1,http://127.0.0.1:8020/results/1,35,0,1
+1796724939355,37,control_1/result,200,OK,control_1 1-1,text,true,,178013,125,1,1,http://127.0.0.1:8020/results/1,37,0,0
+1796724939399,36,control_1/result,200,OK,control_1 1-1,text,true,,178013,125,1,1,http://127.0.0.1:8020/results/1,36,0,0
+1796724939443,36,control_1/result,200,OK,control_1 1-1,text,true,,178013,125,1,1,http://127.0.0.1:8020/results/1,35,0,0
+1796724939486,37,control_1/result,200,OK,control_1 1-1,text,true,,178013,125,1,1,http://127.0.0.1:8020/results/1,36,0,1
+1796724939530,35,control_1/result,200,OK,control_1 1-1,text,true,,178013,125,1,1,http://127.0.0.1:8020/results/1,34,0,0
+1796724939572,37,control_1/result,200,OK,control_1 1-1,text,true,,178013,125,1,1,http://127.0.0.1:8020/results/1,37,0,1
+1796724939616,35,control_1/result,200,OK,control_1 1-1,text,true,,178013,125,1,1,http://127.0.0.1:8020/results/1,35,0,0
+1796724939659,35,control_1/result,200,OK,control_1 1-1,text,true,,178013,125,1,1,http://127.0.0.1:8020/results/1,35,0,0
+1796724939702,35,control_1/result,200,OK,control_1 1-1,text,true,,178013,125,1,1,http://127.0.0.1:8020/results/1,35,0,1
+1796724939745,35,control_1/result,200,OK,control_1 1-1,text,true,,178013,125,1,1,http://127.0.0.1:8020/results/1,35,0,0
+1796724939788,36,control_1/result,200,OK,control_1 1-1,text,true,,178013,125,1,1,http://127.0.0.1:8020/results/1,36,0,0

@@ -18,7 +18,7 @@ where = ["src"]
 
 [tool.setuptools.package-data]
 result_store = ["*.sql"]
-web_ui = ["static/*.html", "static/*.js", "static/*.css"]
+web_ui = ["static/*.html", "static/*.js", "static/*.css", "templates/*.html"]
 
 [tool.pytest.ini_options]
 testpaths = ["test"]

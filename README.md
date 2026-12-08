@@ -323,3 +323,23 @@ PATCH змінює лише `title` (≤120) та `note` (≤2000 символі
 обробки повертає409. Звичайний staging failure відкочує SQL і повертає файли;
 аварія або cleanup failure після commit можуть залишити quarantined файли.
 Вихідні WAV не видаляються. Повні команди — `docs/api_testing/README.md`.
+
+
+## HTML-сторінки та JMeter (практична №8)
+
+Додано серверні HTML routes `GET /history` та `GET /results/<result_id>`;
+перша показує останні50 запусків і посилання, друга — metadata, per-channel
+SVG/піки/спектральні дані з існуючого SQLite/NPZ. Головна сторінка має посилання
+на історію. JSON API збережено; templates входять у wheel.
+
+`docs/load_testing/` містить JMX, raw/filtered JTL, справжні screenshots Graph
+Results із Throughput/Deviation, статистику та протокол. Вимірювання виконано
+на isolated ports8020/8021, не на звичайній історії UI. Конфігурації10/100/1000/
+10000VU зі staged ramp-up, плюс control/stress/volume;10000VU — cumulative
+users, зафіксований максимум active935, не10000 одночасних.
+
+Виявлено підтверджений дефект: конкурентні відкриття `ResultStore` повторюють
+`executescript(schema.sql)` і можуть давати `database is locked`/HTTP500.
+Дефект під час цієї роботи не виправляли. Load10000 мав70.89% невдалих samples;
+контроль1VU без помилок: `/results/1`46.5мс mean, `/history`4.65мс, `/`3.85мс.
+Точні сценарії, дані, обмеження та commands — `docs/load_testing/README.md`.

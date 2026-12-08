@@ -1,0 +1,170 @@
+[
+  {
+    "graph": "control_1_homepage",
+    "samples": 20,
+    "native_mean_ms": 3.0,
+    "native_deviation_ms": 8.0,
+    "native_throughput_per_minute": 1104.972,
+    "matches_jtl": true
+  },
+  {
+    "graph": "control_1_history",
+    "samples": 20,
+    "native_mean_ms": 4.0,
+    "native_deviation_ms": 1.0,
+    "native_throughput_per_minute": 1146.132,
+    "matches_jtl": true
+  },
+  {
+    "graph": "control_1_result",
+    "samples": 20,
+    "native_mean_ms": 46.0,
+    "native_deviation_ms": 44.0,
+    "native_throughput_per_minute": 1117.318,
+    "matches_jtl": true
+  },
+  {
+    "graph": "load_10_homepage",
+    "samples": 10,
+    "native_mean_ms": 39.0,
+    "native_deviation_ms": 30.0,
+    "native_throughput_per_minute": 745.342,
+    "matches_jtl": true
+  },
+  {
+    "graph": "load_10_history",
+    "samples": 10,
+    "native_mean_ms": 94.0,
+    "native_deviation_ms": 72.0,
+    "native_throughput_per_minute": 705.053,
+    "matches_jtl": true
+  },
+  {
+    "graph": "load_10_result",
+    "samples": 10,
+    "native_mean_ms": 308.0,
+    "native_deviation_ms": 133.0,
+    "native_throughput_per_minute": 543.971,
+    "matches_jtl": true
+  },
+  {
+    "graph": "load_100_homepage",
+    "samples": 100,
+    "native_mean_ms": 21.0,
+    "native_deviation_ms": 24.0,
+    "native_throughput_per_minute": 2066.827,
+    "matches_jtl": true
+  },
+  {
+    "graph": "load_100_history",
+    "samples": 100,
+    "native_mean_ms": 110.0,
+    "native_deviation_ms": 66.0,
+    "native_throughput_per_minute": 1939.237,
+    "matches_jtl": true
+  },
+  {
+    "graph": "load_100_result",
+    "samples": 100,
+    "native_mean_ms": 167.0,
+    "native_deviation_ms": 114.0,
+    "native_throughput_per_minute": 1830.943,
+    "matches_jtl": true
+  },
+  {
+    "graph": "load_1000_homepage",
+    "samples": 1000,
+    "native_mean_ms": 185.0,
+    "native_deviation_ms": 201.0,
+    "native_throughput_per_minute": 3883.998,
+    "matches_jtl": true
+  },
+  {
+    "graph": "load_1000_history",
+    "samples": 1000,
+    "native_mean_ms": 459.0,
+    "native_deviation_ms": 296.0,
+    "native_throughput_per_minute": 3614.893,
+    "matches_jtl": true
+  },
+  {
+    "graph": "load_1000_result",
+    "samples": 1000,
+    "native_mean_ms": 495.0,
+    "native_deviation_ms": 323.0,
+    "native_throughput_per_minute": 3500.379,
+    "matches_jtl": true
+  },
+  {
+    "graph": "load_10000_homepage",
+    "samples": 10000,
+    "native_mean_ms": 1316.0,
+    "native_deviation_ms": 645.0,
+    "native_throughput_per_minute": 4916.099,
+    "matches_jtl": true
+  },
+  {
+    "graph": "load_10000_history",
+    "samples": 10000,
+    "native_mean_ms": 2127.0,
+    "native_deviation_ms": 1072.0,
+    "native_throughput_per_minute": 4690.908,
+    "matches_jtl": true
+  },
+  {
+    "graph": "load_10000_result",
+    "samples": 10000,
+    "native_mean_ms": 2185.0,
+    "native_deviation_ms": 1097.0,
+    "native_throughput_per_minute": 4667.844,
+    "matches_jtl": true
+  },
+  {
+    "graph": "stress_500_homepage",
+    "samples": 1000,
+    "native_mean_ms": 1253.0,
+    "native_deviation_ms": 699.0,
+    "native_throughput_per_minute": 6742.331,
+    "matches_jtl": true
+  },
+  {
+    "graph": "stress_500_history",
+    "samples": 1000,
+    "native_mean_ms": 1728.0,
+    "native_deviation_ms": 687.0,
+    "native_throughput_per_minute": 4755.489,
+    "matches_jtl": true
+  },
+  {
+    "graph": "stress_500_result",
+    "samples": 1000,
+    "native_mean_ms": 1902.0,
+    "native_deviation_ms": 704.0,
+    "native_throughput_per_minute": 4714.016,
+    "matches_jtl": true
+  },
+  {
+    "graph": "volume_100_homepage",
+    "samples": 100,
+    "native_mean_ms": 18.0,
+    "native_deviation_ms": 32.0,
+    "native_throughput_per_minute": 2054.795,
+    "matches_jtl": true
+  },
+  {
+    "graph": "volume_100_history",
+    "samples": 100,
+    "native_mean_ms": 1084.0,
+    "native_deviation_ms": 1232.0,
+    "native_throughput_per_minute": 1416.431,
+    "matches_jtl": true
+  },
+  {
+    "graph": "volume_100_result",
+    "samples": 100,
+    "native_mean_ms": 387.0,
+    "native_deviation_ms": 488.0,
+    "native_throughput_per_minute": 1349.831,
+    "matches_jtl": true
+  }
+]

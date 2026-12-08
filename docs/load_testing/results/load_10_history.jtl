@@ -1,0 +1,17 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1796724700300,13,load_10/history,200,OK,load_10 1-2,text,true,,1472,123,3,3,http://127.0.0.1:8020/history,12,0,0
+1796724700303,20,load_10/history,200,OK,load_10 1-1,text,true,,1472,123,3,3,http://127.0.0.1:8020/history,20,0,0
+1796724700300,36,load_10/history,500,INTERNAL SERVER ERROR,load_10 1-3,text,false,"Test failed: code expected to equal /
+
+****** received  : [[[5]]]00
+
+****** comparison: [[[2]]]00
+
+/",572,123,3,3,http://127.0.0.1:8020/history,36,0,0
+1796724700345,49,load_10/history,200,OK,load_10 1-4,text,true,,1472,123,3,3,http://127.0.0.1:8020/history,49,0,1
+1796724700464,262,load_10/history,200,OK,load_10 1-5,text,true,,1472,123,4,4,http://127.0.0.1:8020/history,262,0,1
+1796724700667,118,load_10/history,200,OK,load_10 1-6,text,true,,1472,123,4,4,http://127.0.0.1:8020/history,118,0,1
+1796724700700,118,load_10/history,200,OK,load_10 1-7,text,true,,1472,123,4,4,http://127.0.0.1:8020/history,118,0,1
+1796724700791,58,load_10/history,200,OK,load_10 1-8,text,true,,1472,123,4,4,http://127.0.0.1:8020/history,58,0,1
+1796724700910,160,load_10/history,200,OK,load_10 1-9,text,true,,1472,123,4,4,http://127.0.0.1:8020/history,159,0,1
+1796724701038,113,load_10/history,200,OK,load_10 1-10,text,true,,1472,123,4,4,http://127.0.0.1:8020/history,113,0,5

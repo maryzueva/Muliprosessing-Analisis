@@ -1,0 +1,1561 @@
+2026-12-08 12:14:37,322 INFO o.a.j.u.JMeterUtils: Setting Locale to uk_UA
+2026-12-08 12:14:37,346 ERROR o.a.j.u.JMeterUtils: Could not find resources for 'uk_UA'
+2026-12-08 12:14:37,346 INFO o.a.j.JMeter: Loading user properties from: /private/tmp/apache-jmeter-5.6.3/bin/user.properties
+2026-12-08 12:14:37,347 INFO o.a.j.JMeter: Loading system properties from: /private/tmp/apache-jmeter-5.6.3/bin/system.properties
+2026-12-08 12:14:37,348 INFO o.a.j.JMeter: Setting JMeter property: jmeter.save.saveservice.thread_counts=true
+2026-12-08 12:14:37,348 INFO o.a.j.JMeter: Setting JMeter property: jmeter.save.saveservice.hostname=false
+2026-12-08 12:14:37,348 INFO o.a.j.JMeter: Setting JMeter property: summariser.interval=10
+2026-12-08 12:14:37,358 INFO o.a.j.JMeter: Copyright (c) 1998-2024 The Apache Software Foundation
+2026-12-08 12:14:37,358 INFO o.a.j.JMeter: Version 5.6.3
+2026-12-08 12:14:37,358 INFO o.a.j.JMeter: java.version=25.0.2
+2026-12-08 12:14:37,358 INFO o.a.j.JMeter: java.vm.name=OpenJDK 64-Bit Server VM
+2026-12-08 12:14:37,358 INFO o.a.j.JMeter: os.name=Mac OS X
+2026-12-08 12:14:37,358 INFO o.a.j.JMeter: os.arch=x86_64
+2026-12-08 12:14:37,358 INFO o.a.j.JMeter: os.version=15.8.3
+2026-12-08 12:14:37,358 INFO o.a.j.JMeter: file.encoding=UTF-8
+2026-12-08 12:14:37,358 INFO o.a.j.JMeter: java.awt.headless=true
+2026-12-08 12:14:37,359 INFO o.a.j.JMeter: Max memory     =536870912
+2026-12-08 12:14:37,359 INFO o.a.j.JMeter: Available Processors =8
+2026-12-08 12:14:37,383 INFO o.a.j.JMeter: Default Locale=українська (Україна)
+2026-12-08 12:14:37,383 INFO o.a.j.JMeter: JMeter  Locale=українська (Україна)
+2026-12-08 12:14:37,384 INFO o.a.j.JMeter: JMeterHome=/private/tmp/apache-jmeter-5.6.3
+2026-12-08 12:14:37,384 INFO o.a.j.JMeter: user.dir  =/Users/admin/kp4
+2026-12-08 12:14:37,384 INFO o.a.j.JMeter: PWD       =/Users/admin/kp4
+2026-12-08 12:14:38,003 INFO o.a.j.JMeter: IP: 172.22.139.244 Name: Admins-MacBook-Pro.local FullName: 172.22.139.244
+2026-12-08 12:14:38,038 INFO o.a.j.s.FileServer: Default base='/Users/admin/kp4'
+2026-12-08 12:14:38,039 INFO o.a.j.s.FileServer: Set new base='/Users/admin/kp4/docs/load_testing/plans'
+2026-12-08 12:14:38,455 INFO o.a.j.s.SaveService: Testplan (JMX) version: 2.2. Testlog (JTL) version: 2.2
+2026-12-08 12:14:38,495 INFO o.a.j.s.SaveService: Using SaveService properties version 5.0
+2026-12-08 12:14:38,501 INFO o.a.j.s.SaveService: Using SaveService properties file encoding UTF-8
+2026-12-08 12:14:38,507 INFO o.a.j.s.SaveService: Loading file: /Users/admin/kp4/docs/load_testing/plans/stress_500.jmx
+2026-12-08 12:14:38,606 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/html is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-08 12:14:38,606 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xhtml+xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-08 12:14:38,606 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-08 12:14:38,606 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-08 12:14:38,606 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/vnd.wap.wml is org.apache.jmeter.protocol.http.parser.RegexpHTMLParser
+2026-12-08 12:14:38,606 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/css is org.apache.jmeter.protocol.http.parser.CssParser
+2026-12-08 12:14:38,645 INFO o.a.j.JMeter: Creating summariser <summary>
+2026-12-08 12:14:38,664 INFO o.a.j.e.StandardJMeterEngine: Running the test!
+2026-12-08 12:14:38,664 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-12-08 12:14:38,665 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-12-08 12:14:38,690 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must contain the string: '.functions.'
+2026-12-08 12:14:38,691 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must not contain the string: '.gui.'
+2026-12-08 12:14:38,806 INFO o.a.j.JMeter: Running test (1796724878806)
+2026-12-08 12:14:38,846 INFO o.a.j.e.StandardJMeterEngine: Starting ThreadGroup: 1 : stress_500
+2026-12-08 12:14:38,846 INFO o.a.j.e.StandardJMeterEngine: Starting 500 threads for group stress_500.
+2026-12-08 12:14:38,846 INFO o.a.j.e.StandardJMeterEngine: Thread will continue on error
+2026-12-08 12:14:38,847 INFO o.a.j.t.ThreadGroup: Starting thread group... number=1 threads=500 ramp-up=1 delayedStart=true
+2026-12-08 12:14:38,848 INFO o.a.j.t.ThreadGroup: Started thread group number 1
+2026-12-08 12:14:38,848 INFO o.a.j.e.StandardJMeterEngine: All thread groups have been started
+2026-12-08 12:14:38,856 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-1
+2026-12-08 12:14:38,857 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-2
+2026-12-08 12:14:38,859 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-3
+2026-12-08 12:14:38,862 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-4
+2026-12-08 12:14:38,866 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-5
+2026-12-08 12:14:38,869 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-6
+2026-12-08 12:14:38,874 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-7
+2026-12-08 12:14:38,877 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-8
+2026-12-08 12:14:38,880 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-9
+2026-12-08 12:14:38,882 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-10
+2026-12-08 12:14:38,886 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-11
+2026-12-08 12:14:38,889 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-12
+2026-12-08 12:14:38,892 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-13
+2026-12-08 12:14:38,894 INFO o.a.j.p.h.s.HTTPHCAbstractImpl: Local host = Admins-MacBook-Pro.local
+2026-12-08 12:14:38,896 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-14
+2026-12-08 12:14:38,898 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-15
+2026-12-08 12:14:38,900 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-16
+2026-12-08 12:14:38,903 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-17
+2026-12-08 12:14:38,905 INFO o.a.j.p.h.s.HTTPHC4Impl: HTTP request retry count = 0
+2026-12-08 12:14:38,906 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-18
+2026-12-08 12:14:38,907 INFO o.a.j.s.SampleResult: Note: Sample TimeStamps are START times
+2026-12-08 12:14:38,907 INFO o.a.j.s.SampleResult: sampleresult.default.encoding is set to UTF-8
+2026-12-08 12:14:38,907 INFO o.a.j.s.SampleResult: sampleresult.useNanoTime=true
+2026-12-08 12:14:38,907 INFO o.a.j.s.SampleResult: sampleresult.nanoThreadSleep=5000
+2026-12-08 12:14:38,908 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-19
+2026-12-08 12:14:38,912 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-20
+2026-12-08 12:14:38,915 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-21
+2026-12-08 12:14:38,918 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-22
+2026-12-08 12:14:38,920 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-23
+2026-12-08 12:14:38,923 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-24
+2026-12-08 12:14:38,926 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-25
+2026-12-08 12:14:38,930 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-26
+2026-12-08 12:14:38,933 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-27
+2026-12-08 12:14:38,936 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-28
+2026-12-08 12:14:38,938 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-29
+2026-12-08 12:14:38,941 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-30
+2026-12-08 12:14:38,944 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-31
+2026-12-08 12:14:38,946 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-32
+2026-12-08 12:14:38,949 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-33
+2026-12-08 12:14:38,951 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-34
+2026-12-08 12:14:38,954 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-35
+2026-12-08 12:14:38,957 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-36
+2026-12-08 12:14:38,959 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-37
+2026-12-08 12:14:38,962 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-38
+2026-12-08 12:14:38,964 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-39
+2026-12-08 12:14:38,968 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-40
+2026-12-08 12:14:38,974 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-41
+2026-12-08 12:14:38,977 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-42
+2026-12-08 12:14:38,980 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-43
+2026-12-08 12:14:38,983 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-44
+2026-12-08 12:14:38,985 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-45
+2026-12-08 12:14:38,988 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-46
+2026-12-08 12:14:38,991 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-47
+2026-12-08 12:14:38,995 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-48
+2026-12-08 12:14:38,997 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-49
+2026-12-08 12:14:39,000 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-50
+2026-12-08 12:14:39,004 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-51
+2026-12-08 12:14:39,007 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-52
+2026-12-08 12:14:39,009 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-53
+2026-12-08 12:14:39,012 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-54
+2026-12-08 12:14:39,015 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-55
+2026-12-08 12:14:39,017 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-56
+2026-12-08 12:14:39,020 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-57
+2026-12-08 12:14:39,023 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-58
+2026-12-08 12:14:39,026 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-59
+2026-12-08 12:14:39,028 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-60
+2026-12-08 12:14:39,031 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-61
+2026-12-08 12:14:39,034 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-62
+2026-12-08 12:14:39,037 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-63
+2026-12-08 12:14:39,040 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-64
+2026-12-08 12:14:39,043 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-65
+2026-12-08 12:14:39,045 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-66
+2026-12-08 12:14:39,048 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-67
+2026-12-08 12:14:39,051 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-68
+2026-12-08 12:14:39,053 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-69
+2026-12-08 12:14:39,056 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-70
+2026-12-08 12:14:39,058 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-71
+2026-12-08 12:14:39,061 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-72
+2026-12-08 12:14:39,064 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-73
+2026-12-08 12:14:39,066 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-74
+2026-12-08 12:14:39,069 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-75
+2026-12-08 12:14:39,072 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-76
+2026-12-08 12:14:39,079 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-77
+2026-12-08 12:14:39,083 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-78
+2026-12-08 12:14:39,088 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-79
+2026-12-08 12:14:39,091 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-80
+2026-12-08 12:14:39,093 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-81
+2026-12-08 12:14:39,098 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-82
+2026-12-08 12:14:39,102 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-83
+2026-12-08 12:14:39,104 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-84
+2026-12-08 12:14:39,107 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-85
+2026-12-08 12:14:39,113 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-86
+2026-12-08 12:14:39,115 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-87
+2026-12-08 12:14:39,119 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-88
+2026-12-08 12:14:39,121 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-89
+2026-12-08 12:14:39,125 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-90
+2026-12-08 12:14:39,130 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-91
+2026-12-08 12:14:39,136 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-92
+2026-12-08 12:14:39,137 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-93
+2026-12-08 12:14:39,140 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-94
+2026-12-08 12:14:39,144 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-95
+2026-12-08 12:14:39,147 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-96
+2026-12-08 12:14:39,151 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-97
+2026-12-08 12:14:39,155 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-98
+2026-12-08 12:14:39,158 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-99
+2026-12-08 12:14:39,161 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-100
+2026-12-08 12:14:39,164 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-101
+2026-12-08 12:14:39,166 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-102
+2026-12-08 12:14:39,169 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-103
+2026-12-08 12:14:39,172 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-104
+2026-12-08 12:14:39,175 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-105
+2026-12-08 12:14:39,177 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-106
+2026-12-08 12:14:39,181 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-107
+2026-12-08 12:14:39,183 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-108
+2026-12-08 12:14:39,186 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-109
+2026-12-08 12:14:39,188 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-110
+2026-12-08 12:14:39,191 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-111
+2026-12-08 12:14:39,193 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-112
+2026-12-08 12:14:39,196 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-113
+2026-12-08 12:14:39,198 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-114
+2026-12-08 12:14:39,206 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-115
+2026-12-08 12:14:39,209 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-116
+2026-12-08 12:14:39,211 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-117
+2026-12-08 12:14:39,214 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-118
+2026-12-08 12:14:39,216 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-119
+2026-12-08 12:14:39,219 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-120
+2026-12-08 12:14:39,221 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-121
+2026-12-08 12:14:39,224 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-122
+2026-12-08 12:14:39,227 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-123
+2026-12-08 12:14:39,230 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-124
+2026-12-08 12:14:39,244 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-125
+2026-12-08 12:14:39,275 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-126
+2026-12-08 12:14:39,293 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-127
+2026-12-08 12:14:39,297 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-128
+2026-12-08 12:14:39,302 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-129
+2026-12-08 12:14:39,307 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-130
+2026-12-08 12:14:39,310 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-131
+2026-12-08 12:14:39,313 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-132
+2026-12-08 12:14:39,315 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-133
+2026-12-08 12:14:39,316 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-134
+2026-12-08 12:14:39,318 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-135
+2026-12-08 12:14:39,319 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-136
+2026-12-08 12:14:39,322 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-137
+2026-12-08 12:14:39,324 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-138
+2026-12-08 12:14:39,325 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-139
+2026-12-08 12:14:39,330 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-140
+2026-12-08 12:14:39,332 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-141
+2026-12-08 12:14:39,334 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-142
+2026-12-08 12:14:39,336 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-143
+2026-12-08 12:14:39,338 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-144
+2026-12-08 12:14:39,339 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-145
+2026-12-08 12:14:39,342 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-146
+2026-12-08 12:14:39,345 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-147
+2026-12-08 12:14:39,348 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-148
+2026-12-08 12:14:39,351 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-149
+2026-12-08 12:14:39,353 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-150
+2026-12-08 12:14:39,355 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-151
+2026-12-08 12:14:39,357 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-152
+2026-12-08 12:14:39,359 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-153
+2026-12-08 12:14:39,361 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-154
+2026-12-08 12:14:39,362 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-155
+2026-12-08 12:14:39,365 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-156
+2026-12-08 12:14:39,366 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-157
+2026-12-08 12:14:39,368 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-158
+2026-12-08 12:14:39,369 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-159
+2026-12-08 12:14:39,373 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-160
+2026-12-08 12:14:39,375 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-161
+2026-12-08 12:14:39,377 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-162
+2026-12-08 12:14:39,378 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-163
+2026-12-08 12:14:39,380 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-164
+2026-12-08 12:14:39,383 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-165
+2026-12-08 12:14:39,385 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-166
+2026-12-08 12:14:39,387 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-167
+2026-12-08 12:14:39,388 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-168
+2026-12-08 12:14:39,390 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-169
+2026-12-08 12:14:39,393 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-170
+2026-12-08 12:14:39,395 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-171
+2026-12-08 12:14:39,398 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-172
+2026-12-08 12:14:39,400 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-173
+2026-12-08 12:14:39,401 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-174
+2026-12-08 12:14:39,403 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-175
+2026-12-08 12:14:39,405 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-176
+2026-12-08 12:14:39,406 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-177
+2026-12-08 12:14:39,408 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-178
+2026-12-08 12:14:39,410 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-179
+2026-12-08 12:14:39,412 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-180
+2026-12-08 12:14:39,414 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-181
+2026-12-08 12:14:39,417 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-182
+2026-12-08 12:14:39,419 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-183
+2026-12-08 12:14:39,421 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-184
+2026-12-08 12:14:39,423 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-185
+2026-12-08 12:14:39,426 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-186
+2026-12-08 12:14:39,428 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-187
+2026-12-08 12:14:39,429 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-188
+2026-12-08 12:14:39,432 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-189
+2026-12-08 12:14:39,433 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-190
+2026-12-08 12:14:39,435 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-191
+2026-12-08 12:14:39,438 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-192
+2026-12-08 12:14:39,443 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-193
+2026-12-08 12:14:39,444 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-194
+2026-12-08 12:14:39,446 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-195
+2026-12-08 12:14:39,448 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-196
+2026-12-08 12:14:39,451 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-197
+2026-12-08 12:14:39,453 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-198
+2026-12-08 12:14:39,455 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-199
+2026-12-08 12:14:39,457 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-200
+2026-12-08 12:14:39,459 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-201
+2026-12-08 12:14:39,461 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-202
+2026-12-08 12:14:39,462 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-203
+2026-12-08 12:14:39,464 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-204
+2026-12-08 12:14:39,466 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-205
+2026-12-08 12:14:39,467 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-206
+2026-12-08 12:14:39,469 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-207
+2026-12-08 12:14:39,471 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-208
+2026-12-08 12:14:39,472 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-209
+2026-12-08 12:14:39,474 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-210
+2026-12-08 12:14:39,476 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-211
+2026-12-08 12:14:39,477 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-212
+2026-12-08 12:14:39,479 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-213
+2026-12-08 12:14:39,481 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-214
+2026-12-08 12:14:39,482 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-215
+2026-12-08 12:14:39,485 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-216
+2026-12-08 12:14:39,487 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-217
+2026-12-08 12:14:39,488 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-218
+2026-12-08 12:14:39,490 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-219
+2026-12-08 12:14:39,492 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-220
+2026-12-08 12:14:39,493 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-221
+2026-12-08 12:14:39,495 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-222
+2026-12-08 12:14:39,496 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-223
+2026-12-08 12:14:39,498 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-224
+2026-12-08 12:14:39,500 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-225
+2026-12-08 12:14:39,501 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-226
+2026-12-08 12:14:39,503 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-227
+2026-12-08 12:14:39,504 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-228
+2026-12-08 12:14:39,506 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-229
+2026-12-08 12:14:39,507 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-230
+2026-12-08 12:14:39,509 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-231
+2026-12-08 12:14:39,511 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-232
+2026-12-08 12:14:39,512 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-233
+2026-12-08 12:14:39,513 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-234
+2026-12-08 12:14:39,515 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-235
+2026-12-08 12:14:39,517 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-236
+2026-12-08 12:14:39,518 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-237
+2026-12-08 12:14:39,520 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-238
+2026-12-08 12:14:39,522 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-239
+2026-12-08 12:14:39,523 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-240
+2026-12-08 12:14:39,525 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-241
+2026-12-08 12:14:39,527 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-242
+2026-12-08 12:14:39,528 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-243
+2026-12-08 12:14:39,530 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-244
+2026-12-08 12:14:39,532 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-245
+2026-12-08 12:14:39,533 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-246
+2026-12-08 12:14:39,535 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-247
+2026-12-08 12:14:39,537 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-248
+2026-12-08 12:14:39,538 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-249
+2026-12-08 12:14:39,540 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-250
+2026-12-08 12:14:39,542 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-251
+2026-12-08 12:14:39,543 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-252
+2026-12-08 12:14:39,545 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-253
+2026-12-08 12:14:39,548 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-254
+2026-12-08 12:14:39,550 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-255
+2026-12-08 12:14:39,552 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-256
+2026-12-08 12:14:39,553 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-257
+2026-12-08 12:14:39,555 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-258
+2026-12-08 12:14:39,557 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-259
+2026-12-08 12:14:39,559 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-260
+2026-12-08 12:14:39,560 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-261
+2026-12-08 12:14:39,562 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-262
+2026-12-08 12:14:39,564 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-263
+2026-12-08 12:14:39,566 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-264
+2026-12-08 12:14:39,568 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-265
+2026-12-08 12:14:39,569 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-266
+2026-12-08 12:14:39,571 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-267
+2026-12-08 12:14:39,572 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-268
+2026-12-08 12:14:39,574 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-269
+2026-12-08 12:14:39,576 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-270
+2026-12-08 12:14:39,577 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-271
+2026-12-08 12:14:39,579 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-272
+2026-12-08 12:14:39,581 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-273
+2026-12-08 12:14:39,583 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-274
+2026-12-08 12:14:39,584 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-275
+2026-12-08 12:14:39,586 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-276
+2026-12-08 12:14:39,587 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-277
+2026-12-08 12:14:39,589 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-278
+2026-12-08 12:14:39,590 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-279
+2026-12-08 12:14:39,592 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-280
+2026-12-08 12:14:39,594 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-281
+2026-12-08 12:14:39,595 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-282
+2026-12-08 12:14:39,597 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-283
+2026-12-08 12:14:39,598 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-284
+2026-12-08 12:14:39,599 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-285
+2026-12-08 12:14:39,601 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-286
+2026-12-08 12:14:39,603 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-287
+2026-12-08 12:14:39,604 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-288
+2026-12-08 12:14:39,606 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-289
+2026-12-08 12:14:39,608 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-290
+2026-12-08 12:14:39,609 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-291
+2026-12-08 12:14:39,611 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-292
+2026-12-08 12:14:39,613 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-293
+2026-12-08 12:14:39,615 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-294
+2026-12-08 12:14:39,616 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-295
+2026-12-08 12:14:39,618 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-296
+2026-12-08 12:14:39,619 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-297
+2026-12-08 12:14:39,621 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-298
+2026-12-08 12:14:39,622 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-299
+2026-12-08 12:14:39,624 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-300
+2026-12-08 12:14:39,625 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-301
+2026-12-08 12:14:39,627 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-302
+2026-12-08 12:14:39,629 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-303
+2026-12-08 12:14:39,631 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-304
+2026-12-08 12:14:39,633 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-305
+2026-12-08 12:14:39,634 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-306
+2026-12-08 12:14:39,636 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-307
+2026-12-08 12:14:39,637 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-308
+2026-12-08 12:14:39,639 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-309
+2026-12-08 12:14:39,641 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-310
+2026-12-08 12:14:39,643 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-311
+2026-12-08 12:14:39,645 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-312
+2026-12-08 12:14:39,647 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-313
+2026-12-08 12:14:39,649 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-314
+2026-12-08 12:14:39,650 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-315
+2026-12-08 12:14:39,652 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-316
+2026-12-08 12:14:39,653 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-317
+2026-12-08 12:14:39,655 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-318
+2026-12-08 12:14:39,656 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-319
+2026-12-08 12:14:39,658 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-320
+2026-12-08 12:14:39,661 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-321
+2026-12-08 12:14:39,684 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-322
+2026-12-08 12:14:39,686 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-323
+2026-12-08 12:14:39,687 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-324
+2026-12-08 12:14:39,688 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-325
+2026-12-08 12:14:39,690 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-326
+2026-12-08 12:14:39,692 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-327
+2026-12-08 12:14:39,693 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-328
+2026-12-08 12:14:39,695 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-329
+2026-12-08 12:14:39,696 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-330
+2026-12-08 12:14:39,697 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-331
+2026-12-08 12:14:39,699 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-332
+2026-12-08 12:14:39,700 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-333
+2026-12-08 12:14:39,702 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-334
+2026-12-08 12:14:39,703 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-335
+2026-12-08 12:14:39,705 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-336
+2026-12-08 12:14:39,707 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-337
+2026-12-08 12:14:39,708 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-338
+2026-12-08 12:14:39,710 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-339
+2026-12-08 12:14:39,711 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-340
+2026-12-08 12:14:39,713 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-341
+2026-12-08 12:14:39,714 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-342
+2026-12-08 12:14:39,716 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-343
+2026-12-08 12:14:39,717 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-344
+2026-12-08 12:14:39,719 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-345
+2026-12-08 12:14:39,721 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-346
+2026-12-08 12:14:39,722 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-347
+2026-12-08 12:14:39,724 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-348
+2026-12-08 12:14:39,725 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-349
+2026-12-08 12:14:39,727 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-350
+2026-12-08 12:14:39,729 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-351
+2026-12-08 12:14:39,731 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-352
+2026-12-08 12:14:39,732 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-353
+2026-12-08 12:14:39,734 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-354
+2026-12-08 12:14:39,735 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-355
+2026-12-08 12:14:39,737 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-356
+2026-12-08 12:14:39,739 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-357
+2026-12-08 12:14:39,740 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-358
+2026-12-08 12:14:39,741 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-359
+2026-12-08 12:14:39,743 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-360
+2026-12-08 12:14:39,745 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-361
+2026-12-08 12:14:39,747 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-362
+2026-12-08 12:14:39,749 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-363
+2026-12-08 12:14:39,750 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-364
+2026-12-08 12:14:39,752 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-365
+2026-12-08 12:14:39,753 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-366
+2026-12-08 12:14:39,754 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-367
+2026-12-08 12:14:39,756 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-368
+2026-12-08 12:14:39,758 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-369
+2026-12-08 12:14:39,759 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-370
+2026-12-08 12:14:39,761 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-371
+2026-12-08 12:14:39,762 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-372
+2026-12-08 12:14:39,778 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-373
+2026-12-08 12:14:39,779 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-374
+2026-12-08 12:14:39,781 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-375
+2026-12-08 12:14:39,782 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-376
+2026-12-08 12:14:39,784 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-377
+2026-12-08 12:14:39,786 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-378
+2026-12-08 12:14:39,787 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-379
+2026-12-08 12:14:39,789 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-380
+2026-12-08 12:14:39,790 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-381
+2026-12-08 12:14:39,790 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-382
+2026-12-08 12:14:39,791 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-383
+2026-12-08 12:14:39,791 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-384
+2026-12-08 12:14:39,792 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-385
+2026-12-08 12:14:39,792 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-386
+2026-12-08 12:14:39,793 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-387
+2026-12-08 12:14:39,793 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-388
+2026-12-08 12:14:39,793 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-389
+2026-12-08 12:14:39,794 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-390
+2026-12-08 12:14:39,795 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-391
+2026-12-08 12:14:39,795 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-392
+2026-12-08 12:14:39,796 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-393
+2026-12-08 12:14:39,796 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-394
+2026-12-08 12:14:39,796 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-395
+2026-12-08 12:14:39,796 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-396
+2026-12-08 12:14:39,798 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-397
+2026-12-08 12:14:39,798 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-398
+2026-12-08 12:14:39,799 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-399
+2026-12-08 12:14:39,799 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-400
+2026-12-08 12:14:39,799 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-401
+2026-12-08 12:14:39,799 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-402
+2026-12-08 12:14:39,801 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-403
+2026-12-08 12:14:39,801 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-404
+2026-12-08 12:14:39,801 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-405
+2026-12-08 12:14:39,802 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-406
+2026-12-08 12:14:39,803 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-407
+2026-12-08 12:14:39,803 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-408
+2026-12-08 12:14:39,803 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-409
+2026-12-08 12:14:39,804 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-410
+2026-12-08 12:14:39,804 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-411
+2026-12-08 12:14:39,804 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-412
+2026-12-08 12:14:39,806 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-413
+2026-12-08 12:14:39,807 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-414
+2026-12-08 12:14:39,807 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-415
+2026-12-08 12:14:39,807 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-416
+2026-12-08 12:14:39,808 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-417
+2026-12-08 12:14:39,808 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-418
+2026-12-08 12:14:39,809 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-419
+2026-12-08 12:14:39,810 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-420
+2026-12-08 12:14:39,810 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-421
+2026-12-08 12:14:39,810 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-422
+2026-12-08 12:14:39,811 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-423
+2026-12-08 12:14:39,811 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-424
+2026-12-08 12:14:39,812 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-425
+2026-12-08 12:14:39,812 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-426
+2026-12-08 12:14:39,812 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-427
+2026-12-08 12:14:39,813 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-428
+2026-12-08 12:14:39,814 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-429
+2026-12-08 12:14:39,814 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-430
+2026-12-08 12:14:39,815 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-431
+2026-12-08 12:14:39,815 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-432
+2026-12-08 12:14:39,815 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-433
+2026-12-08 12:14:39,816 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-434
+2026-12-08 12:14:39,817 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-435
+2026-12-08 12:14:39,817 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-436
+2026-12-08 12:14:39,817 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-437
+2026-12-08 12:14:39,818 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-438
+2026-12-08 12:14:39,819 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-439
+2026-12-08 12:14:39,820 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-440
+2026-12-08 12:14:39,820 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-441
+2026-12-08 12:14:39,820 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-442
+2026-12-08 12:14:39,821 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-443
+2026-12-08 12:14:39,821 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-444
+2026-12-08 12:14:39,822 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-445
+2026-12-08 12:14:39,822 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-446
+2026-12-08 12:14:39,823 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-447
+2026-12-08 12:14:39,823 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-448
+2026-12-08 12:14:39,823 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-449
+2026-12-08 12:14:39,824 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-450
+2026-12-08 12:14:39,825 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-451
+2026-12-08 12:14:39,826 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-452
+2026-12-08 12:14:39,826 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-453
+2026-12-08 12:14:39,827 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-454
+2026-12-08 12:14:39,827 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-455
+2026-12-08 12:14:39,827 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-456
+2026-12-08 12:14:39,828 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-457
+2026-12-08 12:14:39,828 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-458
+2026-12-08 12:14:39,828 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-459
+2026-12-08 12:14:39,829 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-460
+2026-12-08 12:14:39,829 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-461
+2026-12-08 12:14:39,829 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-462
+2026-12-08 12:14:39,831 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-463
+2026-12-08 12:14:39,831 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-464
+2026-12-08 12:14:39,831 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-465
+2026-12-08 12:14:39,832 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-466
+2026-12-08 12:14:39,833 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-467
+2026-12-08 12:14:39,833 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-468
+2026-12-08 12:14:39,834 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-469
+2026-12-08 12:14:39,834 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-470
+2026-12-08 12:14:39,834 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-471
+2026-12-08 12:14:39,835 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-472
+2026-12-08 12:14:39,835 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-473
+2026-12-08 12:14:39,836 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-474
+2026-12-08 12:14:39,836 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-475
+2026-12-08 12:14:39,837 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-476
+2026-12-08 12:14:39,838 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-477
+2026-12-08 12:14:39,839 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-478
+2026-12-08 12:14:39,839 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-479
+2026-12-08 12:14:39,839 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-480
+2026-12-08 12:14:39,840 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-481
+2026-12-08 12:14:39,840 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-482
+2026-12-08 12:14:39,840 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-483
+2026-12-08 12:14:39,841 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-484
+2026-12-08 12:14:39,841 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-485
+2026-12-08 12:14:39,841 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-486
+2026-12-08 12:14:39,843 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-487
+2026-12-08 12:14:39,843 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-488
+2026-12-08 12:14:39,843 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-489
+2026-12-08 12:14:39,844 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-490
+2026-12-08 12:14:39,844 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-491
+2026-12-08 12:14:39,844 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-492
+2026-12-08 12:14:39,846 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-493
+2026-12-08 12:14:39,846 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-494
+2026-12-08 12:14:39,846 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-495
+2026-12-08 12:14:39,847 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-496
+2026-12-08 12:14:39,847 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-497
+2026-12-08 12:14:39,848 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-498
+2026-12-08 12:14:39,848 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-499
+2026-12-08 12:14:39,849 INFO o.a.j.t.JMeterThread: Thread started: stress_500 1-500
+2026-12-08 12:14:40,056 INFO o.a.j.r.Summariser: summary +    272 in 00:00:01 =  218,3/s Avg:   337 Min:    61 Max:   730 Err:    54 (19,85%) Active: 500 Started: 500 Finished: 0
+2026-12-08 12:14:43,009 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-75
+2026-12-08 12:14:43,009 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-75
+2026-12-08 12:14:43,103 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-11
+2026-12-08 12:14:43,103 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-11
+2026-12-08 12:14:43,518 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-76
+2026-12-08 12:14:43,518 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-76
+2026-12-08 12:14:43,763 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-61
+2026-12-08 12:14:43,763 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-61
+2026-12-08 12:14:43,766 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-56
+2026-12-08 12:14:43,766 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-56
+2026-12-08 12:14:44,186 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-22
+2026-12-08 12:14:44,186 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-22
+2026-12-08 12:14:44,279 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-27
+2026-12-08 12:14:44,279 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-27
+2026-12-08 12:14:44,290 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-1
+2026-12-08 12:14:44,290 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-1
+2026-12-08 12:14:44,390 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-102
+2026-12-08 12:14:44,390 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-102
+2026-12-08 12:14:44,523 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-88
+2026-12-08 12:14:44,524 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-88
+2026-12-08 12:14:44,570 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-53
+2026-12-08 12:14:44,570 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-53
+2026-12-08 12:14:44,659 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-71
+2026-12-08 12:14:44,659 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-71
+2026-12-08 12:14:44,669 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-73
+2026-12-08 12:14:44,669 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-73
+2026-12-08 12:14:44,711 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-28
+2026-12-08 12:14:44,711 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-28
+2026-12-08 12:14:44,825 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-14
+2026-12-08 12:14:44,825 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-14
+2026-12-08 12:14:44,976 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-17
+2026-12-08 12:14:44,976 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-17
+2026-12-08 12:14:45,007 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-31
+2026-12-08 12:14:45,007 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-31
+2026-12-08 12:14:45,116 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-13
+2026-12-08 12:14:45,116 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-13
+2026-12-08 12:14:45,120 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-66
+2026-12-08 12:14:45,120 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-66
+2026-12-08 12:14:45,124 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-77
+2026-12-08 12:14:45,124 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-77
+2026-12-08 12:14:45,196 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-24
+2026-12-08 12:14:45,196 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-24
+2026-12-08 12:14:45,291 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-32
+2026-12-08 12:14:45,291 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-32
+2026-12-08 12:14:45,310 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-111
+2026-12-08 12:14:45,311 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-111
+2026-12-08 12:14:45,331 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-98
+2026-12-08 12:14:45,331 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-98
+2026-12-08 12:14:45,368 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-35
+2026-12-08 12:14:45,368 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-35
+2026-12-08 12:14:45,397 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-52
+2026-12-08 12:14:45,397 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-52
+2026-12-08 12:14:45,452 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-2
+2026-12-08 12:14:45,452 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-2
+2026-12-08 12:14:45,488 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-37
+2026-12-08 12:14:45,488 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-37
+2026-12-08 12:14:45,494 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-44
+2026-12-08 12:14:45,494 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-44
+2026-12-08 12:14:45,501 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-59
+2026-12-08 12:14:45,501 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-59
+2026-12-08 12:14:45,510 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-40
+2026-12-08 12:14:45,510 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-40
+2026-12-08 12:14:45,521 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-186
+2026-12-08 12:14:45,521 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-186
+2026-12-08 12:14:45,550 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-70
+2026-12-08 12:14:45,550 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-70
+2026-12-08 12:14:45,596 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-12
+2026-12-08 12:14:45,596 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-12
+2026-12-08 12:14:45,632 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-85
+2026-12-08 12:14:45,632 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-85
+2026-12-08 12:14:45,633 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-54
+2026-12-08 12:14:45,633 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-54
+2026-12-08 12:14:45,642 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-280
+2026-12-08 12:14:45,642 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-280
+2026-12-08 12:14:45,664 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-45
+2026-12-08 12:14:45,664 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-48
+2026-12-08 12:14:45,664 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-45
+2026-12-08 12:14:45,664 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-48
+2026-12-08 12:14:45,694 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-55
+2026-12-08 12:14:45,695 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-55
+2026-12-08 12:14:45,697 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-89
+2026-12-08 12:14:45,697 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-89
+2026-12-08 12:14:45,711 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-38
+2026-12-08 12:14:45,712 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-38
+2026-12-08 12:14:45,712 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-212
+2026-12-08 12:14:45,712 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-212
+2026-12-08 12:14:45,747 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-233
+2026-12-08 12:14:45,747 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-233
+2026-12-08 12:14:45,775 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-6
+2026-12-08 12:14:45,775 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-6
+2026-12-08 12:14:45,776 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-8
+2026-12-08 12:14:45,777 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-8
+2026-12-08 12:14:45,781 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-60
+2026-12-08 12:14:45,781 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-60
+2026-12-08 12:14:45,794 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-250
+2026-12-08 12:14:45,794 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-250
+2026-12-08 12:14:45,815 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-97
+2026-12-08 12:14:45,819 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-97
+2026-12-08 12:14:45,866 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-168
+2026-12-08 12:14:45,866 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-168
+2026-12-08 12:14:45,875 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-25
+2026-12-08 12:14:45,876 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-25
+2026-12-08 12:14:45,879 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-39
+2026-12-08 12:14:45,879 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-39
+2026-12-08 12:14:45,891 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-133
+2026-12-08 12:14:45,891 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-133
+2026-12-08 12:14:45,928 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-259
+2026-12-08 12:14:45,929 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-259
+2026-12-08 12:14:45,979 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-109
+2026-12-08 12:14:45,980 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-109
+2026-12-08 12:14:46,003 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-92
+2026-12-08 12:14:46,004 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-92
+2026-12-08 12:14:46,042 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-42
+2026-12-08 12:14:46,042 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-42
+2026-12-08 12:14:46,045 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-16
+2026-12-08 12:14:46,045 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-16
+2026-12-08 12:14:46,068 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-162
+2026-12-08 12:14:46,068 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-162
+2026-12-08 12:14:46,103 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-179
+2026-12-08 12:14:46,103 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-179
+2026-12-08 12:14:46,109 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-155
+2026-12-08 12:14:46,109 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-155
+2026-12-08 12:14:46,110 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-221
+2026-12-08 12:14:46,110 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-221
+2026-12-08 12:14:46,112 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-153
+2026-12-08 12:14:46,112 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-153
+2026-12-08 12:14:46,168 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-164
+2026-12-08 12:14:46,168 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-164
+2026-12-08 12:14:46,173 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-160
+2026-12-08 12:14:46,173 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-160
+2026-12-08 12:14:46,193 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-84
+2026-12-08 12:14:46,193 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-84
+2026-12-08 12:14:46,194 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-308
+2026-12-08 12:14:46,195 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-308
+2026-12-08 12:14:46,313 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-252
+2026-12-08 12:14:46,314 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-252
+2026-12-08 12:14:46,334 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-90
+2026-12-08 12:14:46,334 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-90
+2026-12-08 12:14:46,351 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-82
+2026-12-08 12:14:46,351 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-82
+2026-12-08 12:14:46,367 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-277
+2026-12-08 12:14:46,367 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-277
+2026-12-08 12:14:46,394 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-4
+2026-12-08 12:14:46,394 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-4
+2026-12-08 12:14:46,410 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-41
+2026-12-08 12:14:46,410 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-41
+2026-12-08 12:14:46,443 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-231
+2026-12-08 12:14:46,443 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-231
+2026-12-08 12:14:46,476 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-213
+2026-12-08 12:14:46,476 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-213
+2026-12-08 12:14:46,491 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-270
+2026-12-08 12:14:46,491 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-270
+2026-12-08 12:14:46,533 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-425
+2026-12-08 12:14:46,533 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-425
+2026-12-08 12:14:46,571 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-94
+2026-12-08 12:14:46,571 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-94
+2026-12-08 12:14:46,623 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-211
+2026-12-08 12:14:46,623 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-211
+2026-12-08 12:14:46,638 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-104
+2026-12-08 12:14:46,639 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-104
+2026-12-08 12:14:46,804 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-57
+2026-12-08 12:14:46,804 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-57
+2026-12-08 12:14:46,811 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-65
+2026-12-08 12:14:46,811 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-65
+2026-12-08 12:14:46,821 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-370
+2026-12-08 12:14:46,821 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-370
+2026-12-08 12:14:46,830 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-337
+2026-12-08 12:14:46,830 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-337
+2026-12-08 12:14:46,878 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-100
+2026-12-08 12:14:46,878 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-100
+2026-12-08 12:14:46,880 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-18
+2026-12-08 12:14:46,880 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-18
+2026-12-08 12:14:46,883 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-198
+2026-12-08 12:14:46,883 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-198
+2026-12-08 12:14:46,883 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-163
+2026-12-08 12:14:46,884 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-163
+2026-12-08 12:14:46,889 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-47
+2026-12-08 12:14:46,889 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-47
+2026-12-08 12:14:46,890 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-62
+2026-12-08 12:14:46,890 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-62
+2026-12-08 12:14:46,896 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-302
+2026-12-08 12:14:46,896 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-302
+2026-12-08 12:14:46,909 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-79
+2026-12-08 12:14:46,909 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-79
+2026-12-08 12:14:46,917 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-43
+2026-12-08 12:14:46,917 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-43
+2026-12-08 12:14:46,938 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-359
+2026-12-08 12:14:46,938 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-359
+2026-12-08 12:14:46,944 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-107
+2026-12-08 12:14:46,945 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-107
+2026-12-08 12:14:46,975 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-63
+2026-12-08 12:14:46,975 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-63
+2026-12-08 12:14:46,988 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-230
+2026-12-08 12:14:46,989 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-230
+2026-12-08 12:14:46,990 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-83
+2026-12-08 12:14:46,990 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-83
+2026-12-08 12:14:46,991 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-87
+2026-12-08 12:14:46,991 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-87
+2026-12-08 12:14:46,994 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-68
+2026-12-08 12:14:46,994 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-68
+2026-12-08 12:14:47,048 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-78
+2026-12-08 12:14:47,048 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-78
+2026-12-08 12:14:47,053 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-241
+2026-12-08 12:14:47,053 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-241
+2026-12-08 12:14:47,081 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-346
+2026-12-08 12:14:47,081 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-346
+2026-12-08 12:14:47,134 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-239
+2026-12-08 12:14:47,134 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-239
+2026-12-08 12:14:47,141 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-313
+2026-12-08 12:14:47,141 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-313
+2026-12-08 12:14:47,144 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-132
+2026-12-08 12:14:47,144 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-132
+2026-12-08 12:14:47,161 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-5
+2026-12-08 12:14:47,161 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-5
+2026-12-08 12:14:47,169 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-91
+2026-12-08 12:14:47,169 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-91
+2026-12-08 12:14:47,182 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-26
+2026-12-08 12:14:47,182 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-26
+2026-12-08 12:14:47,190 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-116
+2026-12-08 12:14:47,190 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-116
+2026-12-08 12:14:47,193 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-166
+2026-12-08 12:14:47,193 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-166
+2026-12-08 12:14:47,203 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-127
+2026-12-08 12:14:47,203 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-127
+2026-12-08 12:14:47,296 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-129
+2026-12-08 12:14:47,296 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-129
+2026-12-08 12:14:47,309 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-444
+2026-12-08 12:14:47,309 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-444
+2026-12-08 12:14:47,313 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-492
+2026-12-08 12:14:47,313 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-492
+2026-12-08 12:14:47,320 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-203
+2026-12-08 12:14:47,320 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-203
+2026-12-08 12:14:47,326 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-33
+2026-12-08 12:14:47,326 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-33
+2026-12-08 12:14:47,350 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-51
+2026-12-08 12:14:47,350 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-51
+2026-12-08 12:14:47,357 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-265
+2026-12-08 12:14:47,357 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-265
+2026-12-08 12:14:47,368 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-113
+2026-12-08 12:14:47,368 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-113
+2026-12-08 12:14:47,371 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-135
+2026-12-08 12:14:47,371 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-135
+2026-12-08 12:14:47,376 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-67
+2026-12-08 12:14:47,376 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-67
+2026-12-08 12:14:47,383 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-121
+2026-12-08 12:14:47,383 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-121
+2026-12-08 12:14:47,395 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-476
+2026-12-08 12:14:47,395 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-476
+2026-12-08 12:14:47,407 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-29
+2026-12-08 12:14:47,407 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-29
+2026-12-08 12:14:47,447 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-249
+2026-12-08 12:14:47,447 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-249
+2026-12-08 12:14:47,451 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-151
+2026-12-08 12:14:47,451 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-151
+2026-12-08 12:14:47,465 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-283
+2026-12-08 12:14:47,465 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-283
+2026-12-08 12:14:47,465 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-207
+2026-12-08 12:14:47,465 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-207
+2026-12-08 12:14:47,475 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-7
+2026-12-08 12:14:47,475 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-7
+2026-12-08 12:14:47,478 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-69
+2026-12-08 12:14:47,478 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-69
+2026-12-08 12:14:47,478 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-326
+2026-12-08 12:14:47,478 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-326
+2026-12-08 12:14:47,484 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-23
+2026-12-08 12:14:47,484 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-23
+2026-12-08 12:14:47,498 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-58
+2026-12-08 12:14:47,498 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-58
+2026-12-08 12:14:47,501 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-46
+2026-12-08 12:14:47,501 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-46
+2026-12-08 12:14:47,506 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-187
+2026-12-08 12:14:47,506 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-187
+2026-12-08 12:14:47,510 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-253
+2026-12-08 12:14:47,510 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-253
+2026-12-08 12:14:47,524 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-50
+2026-12-08 12:14:47,525 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-50
+2026-12-08 12:14:47,526 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-291
+2026-12-08 12:14:47,526 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-291
+2026-12-08 12:14:47,607 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-140
+2026-12-08 12:14:47,607 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-140
+2026-12-08 12:14:47,638 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-114
+2026-12-08 12:14:47,638 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-114
+2026-12-08 12:14:47,649 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-267
+2026-12-08 12:14:47,649 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-267
+2026-12-08 12:14:47,664 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-190
+2026-12-08 12:14:47,664 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-190
+2026-12-08 12:14:47,701 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-172
+2026-12-08 12:14:47,701 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-172
+2026-12-08 12:14:47,704 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-130
+2026-12-08 12:14:47,704 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-130
+2026-12-08 12:14:47,711 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-356
+2026-12-08 12:14:47,711 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-356
+2026-12-08 12:14:47,714 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-378
+2026-12-08 12:14:47,714 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-378
+2026-12-08 12:14:47,729 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-220
+2026-12-08 12:14:47,729 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-220
+2026-12-08 12:14:47,736 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-20
+2026-12-08 12:14:47,736 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-20
+2026-12-08 12:14:47,747 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-80
+2026-12-08 12:14:47,747 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-80
+2026-12-08 12:14:47,747 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-105
+2026-12-08 12:14:47,747 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-105
+2026-12-08 12:14:47,767 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-184
+2026-12-08 12:14:47,767 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-184
+2026-12-08 12:14:47,768 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-395
+2026-12-08 12:14:47,768 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-395
+2026-12-08 12:14:47,780 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-382
+2026-12-08 12:14:47,780 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-382
+2026-12-08 12:14:47,781 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-74
+2026-12-08 12:14:47,781 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-74
+2026-12-08 12:14:47,782 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-21
+2026-12-08 12:14:47,782 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-21
+2026-12-08 12:14:47,784 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-30
+2026-12-08 12:14:47,784 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-30
+2026-12-08 12:14:47,791 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-458
+2026-12-08 12:14:47,792 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-458
+2026-12-08 12:14:47,797 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-34
+2026-12-08 12:14:47,797 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-34
+2026-12-08 12:14:47,798 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-260
+2026-12-08 12:14:47,798 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-260
+2026-12-08 12:14:47,801 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-309
+2026-12-08 12:14:47,801 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-309
+2026-12-08 12:14:47,811 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-251
+2026-12-08 12:14:47,811 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-251
+2026-12-08 12:14:47,812 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-72
+2026-12-08 12:14:47,812 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-72
+2026-12-08 12:14:47,832 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-215
+2026-12-08 12:14:47,832 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-215
+2026-12-08 12:14:47,838 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-314
+2026-12-08 12:14:47,838 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-314
+2026-12-08 12:14:47,842 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-36
+2026-12-08 12:14:47,842 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-36
+2026-12-08 12:14:47,859 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-9
+2026-12-08 12:14:47,859 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-9
+2026-12-08 12:14:47,885 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-96
+2026-12-08 12:14:47,885 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-96
+2026-12-08 12:14:47,903 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-342
+2026-12-08 12:14:47,903 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-342
+2026-12-08 12:14:47,907 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-103
+2026-12-08 12:14:47,908 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-103
+2026-12-08 12:14:47,940 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-414
+2026-12-08 12:14:47,940 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-414
+2026-12-08 12:14:47,945 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-119
+2026-12-08 12:14:47,945 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-119
+2026-12-08 12:14:47,964 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-120
+2026-12-08 12:14:47,964 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-120
+2026-12-08 12:14:48,004 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-465
+2026-12-08 12:14:48,004 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-465
+2026-12-08 12:14:48,052 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-320
+2026-12-08 12:14:48,052 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-320
+2026-12-08 12:14:48,053 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-403
+2026-12-08 12:14:48,053 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-403
+2026-12-08 12:14:48,129 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-206
+2026-12-08 12:14:48,129 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-206
+2026-12-08 12:14:48,134 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-306
+2026-12-08 12:14:48,134 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-306
+2026-12-08 12:14:48,162 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-128
+2026-12-08 12:14:48,162 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-128
+2026-12-08 12:14:48,210 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-448
+2026-12-08 12:14:48,211 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-448
+2026-12-08 12:14:48,232 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-10
+2026-12-08 12:14:48,232 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-10
+2026-12-08 12:14:48,235 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-173
+2026-12-08 12:14:48,235 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-173
+2026-12-08 12:14:48,241 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-3
+2026-12-08 12:14:48,241 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-3
+2026-12-08 12:14:48,246 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-131
+2026-12-08 12:14:48,246 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-131
+2026-12-08 12:14:48,251 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-258
+2026-12-08 12:14:48,252 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-258
+2026-12-08 12:14:48,306 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-195
+2026-12-08 12:14:48,306 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-195
+2026-12-08 12:14:48,310 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-264
+2026-12-08 12:14:48,310 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-264
+2026-12-08 12:14:48,318 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-200
+2026-12-08 12:14:48,318 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-200
+2026-12-08 12:14:48,321 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-340
+2026-12-08 12:14:48,321 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-340
+2026-12-08 12:14:48,326 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-427
+2026-12-08 12:14:48,327 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-427
+2026-12-08 12:14:48,332 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-286
+2026-12-08 12:14:48,332 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-286
+2026-12-08 12:14:48,346 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-122
+2026-12-08 12:14:48,347 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-122
+2026-12-08 12:14:48,372 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-108
+2026-12-08 12:14:48,372 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-108
+2026-12-08 12:14:48,399 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-86
+2026-12-08 12:14:48,399 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-86
+2026-12-08 12:14:48,403 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-350
+2026-12-08 12:14:48,403 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-350
+2026-12-08 12:14:48,408 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-101
+2026-12-08 12:14:48,408 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-101
+2026-12-08 12:14:48,411 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-498
+2026-12-08 12:14:48,411 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-498
+2026-12-08 12:14:48,415 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-238
+2026-12-08 12:14:48,415 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-238
+2026-12-08 12:14:48,420 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-284
+2026-12-08 12:14:48,420 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-284
+2026-12-08 12:14:48,422 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-438
+2026-12-08 12:14:48,422 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-438
+2026-12-08 12:14:48,503 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-390
+2026-12-08 12:14:48,503 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-390
+2026-12-08 12:14:48,559 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-183
+2026-12-08 12:14:48,559 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-183
+2026-12-08 12:14:48,562 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-261
+2026-12-08 12:14:48,562 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-261
+2026-12-08 12:14:48,583 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-288
+2026-12-08 12:14:48,583 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-288
+2026-12-08 12:14:48,615 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-247
+2026-12-08 12:14:48,615 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-247
+2026-12-08 12:14:48,640 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-49
+2026-12-08 12:14:48,640 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-49
+2026-12-08 12:14:48,775 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-254
+2026-12-08 12:14:48,775 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-254
+2026-12-08 12:14:48,785 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-324
+2026-12-08 12:14:48,785 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-324
+2026-12-08 12:14:48,884 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-81
+2026-12-08 12:14:48,884 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-81
+2026-12-08 12:14:48,909 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-331
+2026-12-08 12:14:48,909 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-331
+2026-12-08 12:14:48,910 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-278
+2026-12-08 12:14:48,910 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-278
+2026-12-08 12:14:48,964 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-228
+2026-12-08 12:14:48,964 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-228
+2026-12-08 12:14:48,968 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-134
+2026-12-08 12:14:48,968 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-134
+2026-12-08 12:14:49,038 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-418
+2026-12-08 12:14:49,038 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-418
+2026-12-08 12:14:49,044 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-437
+2026-12-08 12:14:49,044 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-437
+2026-12-08 12:14:49,060 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-339
+2026-12-08 12:14:49,060 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-339
+2026-12-08 12:14:49,078 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-354
+2026-12-08 12:14:49,078 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-354
+2026-12-08 12:14:49,102 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-257
+2026-12-08 12:14:49,102 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-257
+2026-12-08 12:14:49,135 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-486
+2026-12-08 12:14:49,135 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-486
+2026-12-08 12:14:49,137 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-244
+2026-12-08 12:14:49,137 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-244
+2026-12-08 12:14:49,143 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-347
+2026-12-08 12:14:49,143 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-347
+2026-12-08 12:14:49,151 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-266
+2026-12-08 12:14:49,151 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-266
+2026-12-08 12:14:49,158 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-248
+2026-12-08 12:14:49,158 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-248
+2026-12-08 12:14:49,160 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-452
+2026-12-08 12:14:49,160 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-452
+2026-12-08 12:14:49,172 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-269
+2026-12-08 12:14:49,172 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-269
+2026-12-08 12:14:49,175 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-19
+2026-12-08 12:14:49,175 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-19
+2026-12-08 12:14:49,177 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-334
+2026-12-08 12:14:49,178 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-334
+2026-12-08 12:14:49,193 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-366
+2026-12-08 12:14:49,193 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-366
+2026-12-08 12:14:49,202 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-145
+2026-12-08 12:14:49,202 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-145
+2026-12-08 12:14:49,221 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-361
+2026-12-08 12:14:49,221 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-361
+2026-12-08 12:14:49,252 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-330
+2026-12-08 12:14:49,252 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-330
+2026-12-08 12:14:49,271 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-161
+2026-12-08 12:14:49,271 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-161
+2026-12-08 12:14:49,273 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-285
+2026-12-08 12:14:49,273 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-285
+2026-12-08 12:14:49,290 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-185
+2026-12-08 12:14:49,290 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-185
+2026-12-08 12:14:49,302 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-499
+2026-12-08 12:14:49,302 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-499
+2026-12-08 12:14:49,309 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-148
+2026-12-08 12:14:49,309 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-148
+2026-12-08 12:14:49,324 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-297
+2026-12-08 12:14:49,324 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-297
+2026-12-08 12:14:49,376 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-199
+2026-12-08 12:14:49,376 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-199
+2026-12-08 12:14:49,379 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-397
+2026-12-08 12:14:49,379 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-397
+2026-12-08 12:14:49,383 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-368
+2026-12-08 12:14:49,383 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-368
+2026-12-08 12:14:49,385 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-232
+2026-12-08 12:14:49,385 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-232
+2026-12-08 12:14:49,390 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-282
+2026-12-08 12:14:49,390 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-282
+2026-12-08 12:14:49,396 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-236
+2026-12-08 12:14:49,396 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-236
+2026-12-08 12:14:49,399 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-15
+2026-12-08 12:14:49,400 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-15
+2026-12-08 12:14:49,413 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-204
+2026-12-08 12:14:49,413 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-204
+2026-12-08 12:14:49,430 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-201
+2026-12-08 12:14:49,430 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-201
+2026-12-08 12:14:49,468 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-95
+2026-12-08 12:14:49,468 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-95
+2026-12-08 12:14:49,486 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-365
+2026-12-08 12:14:49,486 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-365
+2026-12-08 12:14:49,489 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-223
+2026-12-08 12:14:49,489 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-223
+2026-12-08 12:14:49,515 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-240
+2026-12-08 12:14:49,515 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-240
+2026-12-08 12:14:49,530 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-360
+2026-12-08 12:14:49,530 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-360
+2026-12-08 12:14:49,550 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-217
+2026-12-08 12:14:49,550 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-217
+2026-12-08 12:14:49,551 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-224
+2026-12-08 12:14:49,551 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-224
+2026-12-08 12:14:49,564 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-126
+2026-12-08 12:14:49,564 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-126
+2026-12-08 12:14:49,575 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-488
+2026-12-08 12:14:49,575 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-488
+2026-12-08 12:14:49,630 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-304
+2026-12-08 12:14:49,630 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-304
+2026-12-08 12:14:49,782 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-319
+2026-12-08 12:14:49,783 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-319
+2026-12-08 12:14:49,797 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-154
+2026-12-08 12:14:49,797 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-154
+2026-12-08 12:14:49,807 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-193
+2026-12-08 12:14:49,807 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-193
+2026-12-08 12:14:49,812 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-64
+2026-12-08 12:14:49,812 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-64
+2026-12-08 12:14:49,818 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-147
+2026-12-08 12:14:49,818 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-147
+2026-12-08 12:14:49,826 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-191
+2026-12-08 12:14:49,826 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-191
+2026-12-08 12:14:49,832 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-214
+2026-12-08 12:14:49,832 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-214
+2026-12-08 12:14:49,836 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-327
+2026-12-08 12:14:49,836 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-327
+2026-12-08 12:14:49,851 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-246
+2026-12-08 12:14:49,851 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-246
+2026-12-08 12:14:49,852 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-142
+2026-12-08 12:14:49,852 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-142
+2026-12-08 12:14:49,859 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-460
+2026-12-08 12:14:49,859 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-460
+2026-12-08 12:14:49,880 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-345
+2026-12-08 12:14:49,880 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-345
+2026-12-08 12:14:49,888 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-167
+2026-12-08 12:14:49,888 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-167
+2026-12-08 12:14:49,954 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-489
+2026-12-08 12:14:49,954 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-489
+2026-12-08 12:14:49,970 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-170
+2026-12-08 12:14:49,970 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-170
+2026-12-08 12:14:49,974 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-197
+2026-12-08 12:14:49,974 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-197
+2026-12-08 12:14:50,009 INFO o.a.j.r.Summariser: summary +   2445 in 00:00:10 =  245,6/s Avg:  1662 Min:   492 Max:  3431 Err:  1850 (75,66%) Active: 228 Started: 500 Finished: 272
+2026-12-08 12:14:50,009 INFO o.a.j.r.Summariser: summary =   2717 in 00:00:11 =  242,5/s Avg:  1529 Min:    61 Max:  3431 Err:  1904 (70,08%)
+2026-12-08 12:14:50,009 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-295
+2026-12-08 12:14:50,010 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-295
+2026-12-08 12:14:50,026 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-268
+2026-12-08 12:14:50,026 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-268
+2026-12-08 12:14:50,028 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-467
+2026-12-08 12:14:50,028 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-467
+2026-12-08 12:14:50,106 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-93
+2026-12-08 12:14:50,106 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-93
+2026-12-08 12:14:50,130 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-117
+2026-12-08 12:14:50,130 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-117
+2026-12-08 12:14:50,156 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-480
+2026-12-08 12:14:50,156 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-480
+2026-12-08 12:14:50,170 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-372
+2026-12-08 12:14:50,170 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-372
+2026-12-08 12:14:50,199 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-349
+2026-12-08 12:14:50,199 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-349
+2026-12-08 12:14:50,200 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-462
+2026-12-08 12:14:50,200 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-462
+2026-12-08 12:14:50,204 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-141
+2026-12-08 12:14:50,205 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-141
+2026-12-08 12:14:50,222 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-171
+2026-12-08 12:14:50,222 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-171
+2026-12-08 12:14:50,236 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-300
+2026-12-08 12:14:50,236 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-300
+2026-12-08 12:14:50,274 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-290
+2026-12-08 12:14:50,274 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-290
+2026-12-08 12:14:50,290 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-202
+2026-12-08 12:14:50,290 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-202
+2026-12-08 12:14:50,382 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-353
+2026-12-08 12:14:50,382 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-353
+2026-12-08 12:14:50,394 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-491
+2026-12-08 12:14:50,394 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-491
+2026-12-08 12:14:50,399 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-196
+2026-12-08 12:14:50,399 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-196
+2026-12-08 12:14:50,411 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-243
+2026-12-08 12:14:50,411 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-243
+2026-12-08 12:14:50,414 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-450
+2026-12-08 12:14:50,414 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-450
+2026-12-08 12:14:50,419 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-496
+2026-12-08 12:14:50,419 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-496
+2026-12-08 12:14:50,426 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-125
+2026-12-08 12:14:50,426 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-125
+2026-12-08 12:14:50,432 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-321
+2026-12-08 12:14:50,432 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-494
+2026-12-08 12:14:50,432 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-321
+2026-12-08 12:14:50,432 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-494
+2026-12-08 12:14:50,454 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-99
+2026-12-08 12:14:50,454 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-99
+2026-12-08 12:14:50,467 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-453
+2026-12-08 12:14:50,467 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-453
+2026-12-08 12:14:50,486 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-461
+2026-12-08 12:14:50,486 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-461
+2026-12-08 12:14:50,505 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-487
+2026-12-08 12:14:50,505 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-487
+2026-12-08 12:14:50,522 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-459
+2026-12-08 12:14:50,522 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-459
+2026-12-08 12:14:50,553 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-146
+2026-12-08 12:14:50,553 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-146
+2026-12-08 12:14:50,560 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-273
+2026-12-08 12:14:50,560 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-273
+2026-12-08 12:14:50,576 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-274
+2026-12-08 12:14:50,576 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-274
+2026-12-08 12:14:50,579 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-376
+2026-12-08 12:14:50,579 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-376
+2026-12-08 12:14:50,581 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-255
+2026-12-08 12:14:50,581 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-255
+2026-12-08 12:14:50,586 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-493
+2026-12-08 12:14:50,586 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-493
+2026-12-08 12:14:50,594 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-158
+2026-12-08 12:14:50,594 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-158
+2026-12-08 12:14:50,612 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-466
+2026-12-08 12:14:50,612 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-466
+2026-12-08 12:14:50,625 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-341
+2026-12-08 12:14:50,625 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-341
+2026-12-08 12:14:50,655 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-369
+2026-12-08 12:14:50,655 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-369
+2026-12-08 12:14:50,684 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-226
+2026-12-08 12:14:50,684 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-226
+2026-12-08 12:14:50,695 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-335
+2026-12-08 12:14:50,695 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-335
+2026-12-08 12:14:50,699 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-383
+2026-12-08 12:14:50,699 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-383
+2026-12-08 12:14:50,700 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-124
+2026-12-08 12:14:50,700 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-124
+2026-12-08 12:14:50,715 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-123
+2026-12-08 12:14:50,715 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-123
+2026-12-08 12:14:50,740 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-192
+2026-12-08 12:14:50,740 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-192
+2026-12-08 12:14:50,741 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-181
+2026-12-08 12:14:50,741 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-181
+2026-12-08 12:14:50,759 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-177
+2026-12-08 12:14:50,759 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-177
+2026-12-08 12:14:50,764 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-303
+2026-12-08 12:14:50,764 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-303
+2026-12-08 12:14:50,767 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-178
+2026-12-08 12:14:50,767 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-178
+2026-12-08 12:14:50,780 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-362
+2026-12-08 12:14:50,780 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-362
+2026-12-08 12:14:50,793 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-408
+2026-12-08 12:14:50,793 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-408
+2026-12-08 12:14:50,796 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-351
+2026-12-08 12:14:50,796 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-351
+2026-12-08 12:14:50,807 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-157
+2026-12-08 12:14:50,807 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-157
+2026-12-08 12:14:50,810 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-242
+2026-12-08 12:14:50,810 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-242
+2026-12-08 12:14:50,828 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-234
+2026-12-08 12:14:50,828 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-234
+2026-12-08 12:14:50,857 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-256
+2026-12-08 12:14:50,857 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-256
+2026-12-08 12:14:50,861 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-485
+2026-12-08 12:14:50,861 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-485
+2026-12-08 12:14:50,863 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-218
+2026-12-08 12:14:50,863 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-218
+2026-12-08 12:14:50,870 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-481
+2026-12-08 12:14:50,870 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-481
+2026-12-08 12:14:50,874 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-463
+2026-12-08 12:14:50,874 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-463
+2026-12-08 12:14:50,883 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-379
+2026-12-08 12:14:50,883 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-379
+2026-12-08 12:14:50,934 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-449
+2026-12-08 12:14:50,934 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-449
+2026-12-08 12:14:50,938 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-374
+2026-12-08 12:14:50,938 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-374
+2026-12-08 12:14:50,939 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-318
+2026-12-08 12:14:50,940 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-318
+2026-12-08 12:14:50,945 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-447
+2026-12-08 12:14:50,945 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-447
+2026-12-08 12:14:50,953 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-325
+2026-12-08 12:14:50,953 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-325
+2026-12-08 12:14:50,963 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-149
+2026-12-08 12:14:50,963 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-149
+2026-12-08 12:14:50,973 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-150
+2026-12-08 12:14:50,973 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-150
+2026-12-08 12:14:51,002 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-358
+2026-12-08 12:14:51,002 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-358
+2026-12-08 12:14:51,006 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-136
+2026-12-08 12:14:51,006 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-136
+2026-12-08 12:14:51,046 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-194
+2026-12-08 12:14:51,046 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-194
+2026-12-08 12:14:51,069 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-424
+2026-12-08 12:14:51,069 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-424
+2026-12-08 12:14:51,108 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-152
+2026-12-08 12:14:51,108 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-152
+2026-12-08 12:14:51,150 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-388
+2026-12-08 12:14:51,150 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-388
+2026-12-08 12:14:51,191 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-389
+2026-12-08 12:14:51,191 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-389
+2026-12-08 12:14:51,230 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-275
+2026-12-08 12:14:51,230 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-275
+2026-12-08 12:14:51,263 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-363
+2026-12-08 12:14:51,263 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-363
+2026-12-08 12:14:51,264 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-392
+2026-12-08 12:14:51,264 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-392
+2026-12-08 12:14:51,341 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-384
+2026-12-08 12:14:51,341 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-384
+2026-12-08 12:14:51,375 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-415
+2026-12-08 12:14:51,376 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-415
+2026-12-08 12:14:51,376 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-474
+2026-12-08 12:14:51,376 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-474
+2026-12-08 12:14:51,380 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-428
+2026-12-08 12:14:51,380 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-428
+2026-12-08 12:14:51,380 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-106
+2026-12-08 12:14:51,380 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-106
+2026-12-08 12:14:51,382 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-165
+2026-12-08 12:14:51,382 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-165
+2026-12-08 12:14:51,385 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-175
+2026-12-08 12:14:51,385 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-175
+2026-12-08 12:14:51,386 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-227
+2026-12-08 12:14:51,386 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-227
+2026-12-08 12:14:51,390 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-182
+2026-12-08 12:14:51,390 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-182
+2026-12-08 12:14:51,392 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-159
+2026-12-08 12:14:51,392 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-159
+2026-12-08 12:14:51,393 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-219
+2026-12-08 12:14:51,393 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-219
+2026-12-08 12:14:51,395 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-473
+2026-12-08 12:14:51,395 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-473
+2026-12-08 12:14:51,397 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-138
+2026-12-08 12:14:51,397 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-138
+2026-12-08 12:14:51,399 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-455
+2026-12-08 12:14:51,399 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-455
+2026-12-08 12:14:51,419 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-355
+2026-12-08 12:14:51,419 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-355
+2026-12-08 12:14:51,420 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-287
+2026-12-08 12:14:51,420 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-287
+2026-12-08 12:14:51,427 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-188
+2026-12-08 12:14:51,427 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-188
+2026-12-08 12:14:51,444 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-210
+2026-12-08 12:14:51,444 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-210
+2026-12-08 12:14:51,457 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-189
+2026-12-08 12:14:51,457 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-189
+2026-12-08 12:14:51,462 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-411
+2026-12-08 12:14:51,462 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-411
+2026-12-08 12:14:51,483 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-112
+2026-12-08 12:14:51,483 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-112
+2026-12-08 12:14:51,522 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-421
+2026-12-08 12:14:51,522 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-421
+2026-12-08 12:14:51,539 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-430
+2026-12-08 12:14:51,539 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-430
+2026-12-08 12:14:51,562 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-471
+2026-12-08 12:14:51,562 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-471
+2026-12-08 12:14:51,570 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-144
+2026-12-08 12:14:51,570 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-144
+2026-12-08 12:14:51,572 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-305
+2026-12-08 12:14:51,572 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-305
+2026-12-08 12:14:51,577 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-456
+2026-12-08 12:14:51,577 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-456
+2026-12-08 12:14:51,578 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-417
+2026-12-08 12:14:51,578 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-417
+2026-12-08 12:14:51,597 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-176
+2026-12-08 12:14:51,597 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-176
+2026-12-08 12:14:51,598 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-367
+2026-12-08 12:14:51,598 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-367
+2026-12-08 12:14:51,622 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-110
+2026-12-08 12:14:51,622 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-110
+2026-12-08 12:14:51,624 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-294
+2026-12-08 12:14:51,624 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-294
+2026-12-08 12:14:51,624 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-391
+2026-12-08 12:14:51,625 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-391
+2026-12-08 12:14:51,630 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-289
+2026-12-08 12:14:51,630 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-289
+2026-12-08 12:14:51,643 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-262
+2026-12-08 12:14:51,643 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-262
+2026-12-08 12:14:51,668 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-143
+2026-12-08 12:14:51,668 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-143
+2026-12-08 12:14:51,689 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-409
+2026-12-08 12:14:51,689 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-409
+2026-12-08 12:14:51,697 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-272
+2026-12-08 12:14:51,697 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-272
+2026-12-08 12:14:51,700 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-271
+2026-12-08 12:14:51,700 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-271
+2026-12-08 12:14:51,706 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-401
+2026-12-08 12:14:51,707 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-401
+2026-12-08 12:14:51,720 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-371
+2026-12-08 12:14:51,720 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-371
+2026-12-08 12:14:51,737 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-315
+2026-12-08 12:14:51,737 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-315
+2026-12-08 12:14:51,740 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-426
+2026-12-08 12:14:51,740 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-426
+2026-12-08 12:14:51,746 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-451
+2026-12-08 12:14:51,746 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-451
+2026-12-08 12:14:51,751 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-457
+2026-12-08 12:14:51,751 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-457
+2026-12-08 12:14:51,755 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-293
+2026-12-08 12:14:51,755 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-293
+2026-12-08 12:14:51,762 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-482
+2026-12-08 12:14:51,762 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-482
+2026-12-08 12:14:51,766 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-139
+2026-12-08 12:14:51,766 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-139
+2026-12-08 12:14:51,771 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-475
+2026-12-08 12:14:51,771 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-475
+2026-12-08 12:14:51,782 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-316
+2026-12-08 12:14:51,782 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-316
+2026-12-08 12:14:51,797 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-229
+2026-12-08 12:14:51,797 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-229
+2026-12-08 12:14:51,799 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-422
+2026-12-08 12:14:51,799 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-422
+2026-12-08 12:14:51,801 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-348
+2026-12-08 12:14:51,801 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-348
+2026-12-08 12:14:51,805 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-115
+2026-12-08 12:14:51,805 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-115
+2026-12-08 12:14:51,814 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-433
+2026-12-08 12:14:51,814 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-433
+2026-12-08 12:14:51,818 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-423
+2026-12-08 12:14:51,818 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-423
+2026-12-08 12:14:51,827 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-276
+2026-12-08 12:14:51,828 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-276
+2026-12-08 12:14:51,838 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-352
+2026-12-08 12:14:51,838 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-352
+2026-12-08 12:14:51,850 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-394
+2026-12-08 12:14:51,850 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-394
+2026-12-08 12:14:51,860 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-439
+2026-12-08 12:14:51,860 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-439
+2026-12-08 12:14:51,863 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-500
+2026-12-08 12:14:51,863 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-500
+2026-12-08 12:14:51,865 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-328
+2026-12-08 12:14:51,866 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-328
+2026-12-08 12:14:51,869 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-307
+2026-12-08 12:14:51,869 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-307
+2026-12-08 12:14:51,871 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-336
+2026-12-08 12:14:51,871 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-336
+2026-12-08 12:14:51,878 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-377
+2026-12-08 12:14:51,878 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-377
+2026-12-08 12:14:51,888 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-343
+2026-12-08 12:14:51,888 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-343
+2026-12-08 12:14:51,890 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-490
+2026-12-08 12:14:51,890 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-490
+2026-12-08 12:14:51,913 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-436
+2026-12-08 12:14:51,913 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-436
+2026-12-08 12:14:51,913 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-416
+2026-12-08 12:14:51,913 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-416
+2026-12-08 12:14:51,916 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-483
+2026-12-08 12:14:51,916 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-483
+2026-12-08 12:14:51,918 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-118
+2026-12-08 12:14:51,918 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-118
+2026-12-08 12:14:51,922 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-209
+2026-12-08 12:14:51,922 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-209
+2026-12-08 12:14:51,935 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-332
+2026-12-08 12:14:51,935 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-332
+2026-12-08 12:14:51,949 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-364
+2026-12-08 12:14:51,949 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-364
+2026-12-08 12:14:51,967 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-410
+2026-12-08 12:14:51,967 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-410
+2026-12-08 12:14:51,969 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-413
+2026-12-08 12:14:51,969 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-413
+2026-12-08 12:14:51,971 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-156
+2026-12-08 12:14:51,971 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-156
+2026-12-08 12:14:51,973 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-281
+2026-12-08 12:14:51,973 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-281
+2026-12-08 12:14:51,975 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-484
+2026-12-08 12:14:51,975 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-484
+2026-12-08 12:14:51,977 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-333
+2026-12-08 12:14:51,977 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-333
+2026-12-08 12:14:51,979 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-225
+2026-12-08 12:14:51,979 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-225
+2026-12-08 12:14:51,981 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-406
+2026-12-08 12:14:51,981 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-406
+2026-12-08 12:14:51,982 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-429
+2026-12-08 12:14:51,982 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-429
+2026-12-08 12:14:51,984 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-479
+2026-12-08 12:14:51,984 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-479
+2026-12-08 12:14:51,985 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-311
+2026-12-08 12:14:51,985 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-311
+2026-12-08 12:14:51,987 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-180
+2026-12-08 12:14:51,987 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-180
+2026-12-08 12:14:51,988 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-237
+2026-12-08 12:14:51,988 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-237
+2026-12-08 12:14:51,990 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-380
+2026-12-08 12:14:51,990 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-380
+2026-12-08 12:14:51,991 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-405
+2026-12-08 12:14:51,991 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-405
+2026-12-08 12:14:51,993 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-381
+2026-12-08 12:14:51,993 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-381
+2026-12-08 12:14:51,994 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-323
+2026-12-08 12:14:51,994 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-323
+2026-12-08 12:14:51,996 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-470
+2026-12-08 12:14:51,996 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-470
+2026-12-08 12:14:51,997 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-468
+2026-12-08 12:14:51,997 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-468
+2026-12-08 12:14:51,999 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-432
+2026-12-08 12:14:51,999 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-432
+2026-12-08 12:14:52,001 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-477
+2026-12-08 12:14:52,001 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-477
+2026-12-08 12:14:52,003 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-263
+2026-12-08 12:14:52,003 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-263
+2026-12-08 12:14:52,005 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-344
+2026-12-08 12:14:52,005 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-344
+2026-12-08 12:14:52,006 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-245
+2026-12-08 12:14:52,007 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-245
+2026-12-08 12:14:52,009 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-296
+2026-12-08 12:14:52,009 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-296
+2026-12-08 12:14:52,011 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-310
+2026-12-08 12:14:52,011 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-310
+2026-12-08 12:14:52,012 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-299
+2026-12-08 12:14:52,012 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-299
+2026-12-08 12:14:52,015 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-279
+2026-12-08 12:14:52,015 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-279
+2026-12-08 12:14:52,017 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-292
+2026-12-08 12:14:52,017 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-292
+2026-12-08 12:14:52,019 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-497
+2026-12-08 12:14:52,019 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-497
+2026-12-08 12:14:52,021 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-445
+2026-12-08 12:14:52,022 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-445
+2026-12-08 12:14:52,024 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-222
+2026-12-08 12:14:52,025 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-222
+2026-12-08 12:14:52,026 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-440
+2026-12-08 12:14:52,026 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-440
+2026-12-08 12:14:52,028 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-373
+2026-12-08 12:14:52,028 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-373
+2026-12-08 12:14:52,030 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-495
+2026-12-08 12:14:52,030 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-495
+2026-12-08 12:14:52,032 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-169
+2026-12-08 12:14:52,032 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-169
+2026-12-08 12:14:52,034 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-454
+2026-12-08 12:14:52,034 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-454
+2026-12-08 12:14:52,036 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-322
+2026-12-08 12:14:52,036 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-322
+2026-12-08 12:14:52,038 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-301
+2026-12-08 12:14:52,038 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-301
+2026-12-08 12:14:52,039 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-317
+2026-12-08 12:14:52,040 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-317
+2026-12-08 12:14:52,042 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-298
+2026-12-08 12:14:52,042 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-298
+2026-12-08 12:14:52,044 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-472
+2026-12-08 12:14:52,045 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-472
+2026-12-08 12:14:52,045 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-137
+2026-12-08 12:14:52,045 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-137
+2026-12-08 12:14:52,047 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-338
+2026-12-08 12:14:52,048 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-338
+2026-12-08 12:14:52,048 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-375
+2026-12-08 12:14:52,048 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-375
+2026-12-08 12:14:52,050 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-174
+2026-12-08 12:14:52,050 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-174
+2026-12-08 12:14:52,052 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-216
+2026-12-08 12:14:52,052 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-216
+2026-12-08 12:14:52,053 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-205
+2026-12-08 12:14:52,053 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-205
+2026-12-08 12:14:52,055 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-208
+2026-12-08 12:14:52,055 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-208
+2026-12-08 12:14:52,057 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-357
+2026-12-08 12:14:52,057 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-357
+2026-12-08 12:14:52,058 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-329
+2026-12-08 12:14:52,058 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-329
+2026-12-08 12:14:52,059 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-400
+2026-12-08 12:14:52,060 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-400
+2026-12-08 12:14:52,061 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-385
+2026-12-08 12:14:52,061 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-385
+2026-12-08 12:14:52,063 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-386
+2026-12-08 12:14:52,063 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-386
+2026-12-08 12:14:52,064 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-387
+2026-12-08 12:14:52,064 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-387
+2026-12-08 12:14:52,066 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-399
+2026-12-08 12:14:52,066 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-399
+2026-12-08 12:14:52,067 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-312
+2026-12-08 12:14:52,067 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-312
+2026-12-08 12:14:52,069 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-419
+2026-12-08 12:14:52,069 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-419
+2026-12-08 12:14:52,070 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-396
+2026-12-08 12:14:52,070 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-396
+2026-12-08 12:14:52,072 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-407
+2026-12-08 12:14:52,072 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-407
+2026-12-08 12:14:52,074 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-393
+2026-12-08 12:14:52,074 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-393
+2026-12-08 12:14:52,075 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-402
+2026-12-08 12:14:52,075 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-402
+2026-12-08 12:14:52,077 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-404
+2026-12-08 12:14:52,077 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-404
+2026-12-08 12:14:52,078 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-431
+2026-12-08 12:14:52,078 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-431
+2026-12-08 12:14:52,080 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-420
+2026-12-08 12:14:52,080 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-420
+2026-12-08 12:14:52,081 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-412
+2026-12-08 12:14:52,081 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-412
+2026-12-08 12:14:52,083 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-443
+2026-12-08 12:14:52,083 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-443
+2026-12-08 12:14:52,084 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-478
+2026-12-08 12:14:52,084 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-478
+2026-12-08 12:14:52,086 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-398
+2026-12-08 12:14:52,086 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-398
+2026-12-08 12:14:52,087 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-441
+2026-12-08 12:14:52,087 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-441
+2026-12-08 12:14:52,089 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-435
+2026-12-08 12:14:52,089 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-435
+2026-12-08 12:14:52,090 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-434
+2026-12-08 12:14:52,090 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-434
+2026-12-08 12:14:52,092 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-464
+2026-12-08 12:14:52,092 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-464
+2026-12-08 12:14:52,093 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-469
+2026-12-08 12:14:52,093 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-469
+2026-12-08 12:14:52,095 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-442
+2026-12-08 12:14:52,095 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-442
+2026-12-08 12:14:52,096 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-235
+2026-12-08 12:14:52,096 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-235
+2026-12-08 12:14:52,098 INFO o.a.j.t.JMeterThread: Thread is done: stress_500 1-446
+2026-12-08 12:14:52,098 INFO o.a.j.t.JMeterThread: Thread finished: stress_500 1-446
+2026-12-08 12:14:52,098 INFO o.a.j.e.StandardJMeterEngine: Notifying test listeners of end of test
+2026-12-08 12:14:52,100 INFO o.a.j.r.Summariser: summary +    283 in 00:00:02 =  135,3/s Avg:  2577 Min:   201 Max:  3938 Err:   250 (88,34%) Active: 0 Started: 500 Finished: 500
+2026-12-08 12:14:52,100 INFO o.a.j.r.Summariser: summary =   3000 in 00:00:13 =  225,7/s Avg:  1628 Min:    61 Max:  3938 Err:  2154 (71,80%)

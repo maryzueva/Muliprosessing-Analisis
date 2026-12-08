@@ -1,0 +1,43 @@
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by com.thoughtworks.xstream.converters.reflection.SunUnsafeReflectionProvider (file:/private/tmp/apache-jmeter-5.6.3/lib/xstream-1.4.20.jar)
+WARNING: Please consider reporting this to the maintainers of class com.thoughtworks.xstream.converters.reflection.SunUnsafeReflectionProvider
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+Creating summariser <summary>
+Created the tree successfully using /Users/admin/kp4/docs/load_testing/plans/load_10000.jmx
+Starting standalone test @ 2026 Dec 8 12:12:21 GMT+02:00 (1796724741433)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary +      1 in 00:00:00 =    7,6/s Avg:     6 Min:     6 Max:     6 Err:     0 (0,00%) Active: 8 Started: 8 Finished: 0
+summary +   1574 in 00:00:08 =  188,1/s Avg:   431 Min:     2 Max:  1168 Err:   800 (50,83%) Active: 145 Started: 618 Finished: 473
+summary =   1575 in 00:00:08 =  185,4/s Avg:   431 Min:     2 Max:  1168 Err:   800 (50,79%)
+summary +   2018 in 00:00:10 =  201,8/s Avg:   912 Min:   287 Max:  2696 Err:  1062 (52,63%) Active: 257 Started: 1348 Finished: 1091
+summary =   3593 in 00:00:18 =  194,2/s Avg:   701 Min:     2 Max:  2696 Err:  1862 (51,82%)
+summary +   2020 in 00:00:10 =  202,0/s Avg:  1492 Min:   568 Max:  2927 Err:  1193 (59,06%) Active: 331 Started: 2073 Finished: 1742
+summary =   5613 in 00:00:28 =  197,0/s Avg:   986 Min:     2 Max:  2927 Err:  3055 (54,43%)
+summary +   1859 in 00:00:10 =  185,8/s Avg:  1711 Min:   483 Max:  5059 Err:  1193 (64,17%) Active: 438 Started: 2779 Finished: 2341
+summary =   7472 in 00:00:39 =  194,1/s Avg:  1166 Min:     2 Max:  5059 Err:  4248 (56,85%)
+summary +   2202 in 00:00:10 =  220,2/s Avg:  2023 Min:   551 Max:  5873 Err:  1668 (75,75%) Active: 429 Started: 3499 Finished: 3070
+summary =   9674 in 00:00:49 =  199,5/s Avg:  1361 Min:     2 Max:  5873 Err:  5916 (61,15%)
+summary +   1992 in 00:00:10 =  199,2/s Avg:  2273 Min:   784 Max:  5287 Err:  1572 (78,92%) Active: 473 Started: 4194 Finished: 3721
+summary =  11666 in 00:00:59 =  199,4/s Avg:  1517 Min:     2 Max:  5873 Err:  7488 (64,19%)
+summary +   2370 in 00:00:10 =  236,9/s Avg:  1939 Min:   568 Max:  4059 Err:  1818 (76,71%) Active: 470 Started: 4989 Finished: 4519
+summary =  14036 in 00:01:09 =  204,9/s Avg:  1588 Min:     2 Max:  5873 Err:  9306 (66,30%)
+summary +   2658 in 00:00:10 =  266,0/s Avg:  1770 Min:   431 Max:  4505 Err:  1985 (74,68%) Active: 416 Started: 5825 Finished: 5409
+summary =  16694 in 00:01:19 =  212,7/s Avg:  1617 Min:     2 Max:  5873 Err: 11291 (67,64%)
+summary +   2689 in 00:00:10 =  267,1/s Avg:  1541 Min:   447 Max:  2986 Err:  1829 (68,02%) Active: 383 Started: 6696 Finished: 6313
+summary =  19383 in 00:01:29 =  218,9/s Avg:  1607 Min:     2 Max:  5873 Err: 13120 (67,69%)
+summary +   2436 in 00:00:10 =  245,2/s Avg:  1716 Min:   481 Max:  4539 Err:  1613 (66,22%) Active: 560 Started: 7616 Finished: 7056
+summary =  21819 in 00:01:39 =  221,5/s Avg:  1619 Min:     2 Max:  5873 Err: 14733 (67,52%)
+summary +   2567 in 00:00:10 =  256,9/s Avg:  2382 Min:   549 Max:  6053 Err:  1929 (75,15%) Active: 744 Started: 8590 Finished: 7846
+summary =  24386 in 00:01:48 =  224,8/s Avg:  1699 Min:     2 Max:  6053 Err: 16662 (68,33%)
+summary +   3265 in 00:00:10 =  326,5/s Avg:  2388 Min:   567 Max:  6547 Err:  2513 (76,97%) Active: 852 Started: 9750 Finished: 8898
+summary =  27651 in 00:01:58 =  233,3/s Avg:  1780 Min:     2 Max:  6547 Err: 19175 (69,35%)
+summary +   2244 in 00:00:10 =  224,4/s Avg:  3018 Min:   148 Max:  6308 Err:  1987 (88,55%) Active: 102 Started: 10000 Finished: 9898
+summary =  29895 in 00:02:09 =  232,6/s Avg:  1873 Min:     2 Max:  6547 Err: 21162 (70,79%)
+summary +    105 in 00:00:00 =  549,7/s Avg:  2539 Min:   736 Max:  4963 Err:   105 (100,00%) Active: 0 Started: 10000 Finished: 10000
+summary =  30000 in 00:02:09 =  233,1/s Avg:  1876 Min:     2 Max:  6547 Err: 21267 (70,89%)
+Tidying up ...    @ 2026 Dec 8 12:14:30 GMT+02:00 (1796724870200)
+... end of run

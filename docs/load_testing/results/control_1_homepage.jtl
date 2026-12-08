@@ -1,0 +1,21 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1796724938697,41,control_1/homepage,200,OK,control_1 1-1,text,true,,5156,116,1,1,http://127.0.0.1:8020/,34,0,23
+1796724938993,2,control_1/homepage,200,OK,control_1 1-1,text,true,,5156,116,1,1,http://127.0.0.1:8020/,2,0,1
+1796724939041,2,control_1/homepage,200,OK,control_1 1-1,text,true,,5156,116,1,1,http://127.0.0.1:8020/,2,0,1
+1796724939086,1,control_1/homepage,200,OK,control_1 1-1,text,true,,5156,116,1,1,http://127.0.0.1:8020/,1,0,0
+1796724939128,2,control_1/homepage,200,OK,control_1 1-1,text,true,,5156,116,1,1,http://127.0.0.1:8020/,2,0,0
+1796724939172,2,control_1/homepage,200,OK,control_1 1-1,text,true,,5156,116,1,1,http://127.0.0.1:8020/,2,0,0
+1796724939215,2,control_1/homepage,200,OK,control_1 1-1,text,true,,5156,116,1,1,http://127.0.0.1:8020/,2,0,1
+1796724939261,2,control_1/homepage,200,OK,control_1 1-1,text,true,,5156,116,1,1,http://127.0.0.1:8020/,2,0,1
+1796724939305,1,control_1/homepage,200,OK,control_1 1-1,text,true,,5156,116,1,1,http://127.0.0.1:8020/,1,0,0
+1796724939347,2,control_1/homepage,200,OK,control_1 1-1,text,true,,5156,116,1,1,http://127.0.0.1:8020/,2,0,1
+1796724939392,2,control_1/homepage,200,OK,control_1 1-1,text,true,,5156,116,1,1,http://127.0.0.1:8020/,2,0,1
+1796724939436,2,control_1/homepage,200,OK,control_1 1-1,text,true,,5156,116,1,1,http://127.0.0.1:8020/,2,0,0
+1796724939480,2,control_1/homepage,200,OK,control_1 1-1,text,true,,5156,116,1,1,http://127.0.0.1:8020/,2,0,0
+1796724939523,2,control_1/homepage,200,OK,control_1 1-1,text,true,,5156,116,1,1,http://127.0.0.1:8020/,2,0,1
+1796724939565,2,control_1/homepage,200,OK,control_1 1-1,text,true,,5156,116,1,1,http://127.0.0.1:8020/,2,0,1
+1796724939609,2,control_1/homepage,200,OK,control_1 1-1,text,true,,5156,116,1,1,http://127.0.0.1:8020/,2,0,1
+1796724939652,2,control_1/homepage,200,OK,control_1 1-1,text,true,,5156,116,1,1,http://127.0.0.1:8020/,1,0,0
+1796724939695,2,control_1/homepage,200,OK,control_1 1-1,text,true,,5156,116,1,1,http://127.0.0.1:8020/,2,0,0
+1796724939738,2,control_1/homepage,200,OK,control_1 1-1,text,true,,5156,116,1,1,http://127.0.0.1:8020/,2,0,0
+1796724939781,2,control_1/homepage,200,OK,control_1 1-1,text,true,,5156,116,1,1,http://127.0.0.1:8020/,2,0,1

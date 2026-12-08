@@ -52,7 +52,7 @@ def blocks(number: str, evidence: dict):
     yield 'p', 'Артефакти та команди повторного запуску наведено у README.md цієї папки.'
 
 
-def render(content, title="Автоматизоване тестування вебдодатка MLT-3"):
+def render(content, title="Автоматизоване тестування вебдодатка MLT-3", image_max_height=550):
     from docx import Document
     from docx.shared import Inches, Pt
     from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -91,10 +91,15 @@ def render(content, title="Автоматизоване тестування в�
         if kind == 'image':
             name, caption = value
             path = HERE / name
-            doc.add_picture(str(path), width=Inches(6.2))
+            if image_max_height < 550:
+                preview = Image(str(path))
+                preview_scale = min(446.4 / preview.imageWidth, image_max_height / preview.imageHeight)
+                doc.add_picture(str(path), width=Pt(preview.imageWidth * preview_scale), height=Pt(preview.imageHeight * preview_scale))
+            else:
+                doc.add_picture(str(path), width=Inches(6.2))
             doc.add_paragraph(caption)
             img = Image(str(path))
-            scale = min(width / img.imageWidth, 550 / img.imageHeight)
+            scale = min(width / img.imageWidth, image_max_height / img.imageHeight)
             img.drawWidth, img.drawHeight = img.imageWidth * scale, img.imageHeight * scale
             story.extend([img, Paragraph(escape(caption), styles['caption'])])
             plain.append(f'[{name}] {caption}')

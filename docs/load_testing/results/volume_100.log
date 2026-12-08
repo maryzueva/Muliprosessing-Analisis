@@ -1,0 +1,359 @@
+2026-12-08 12:14:58,418 INFO o.a.j.u.JMeterUtils: Setting Locale to uk_UA
+2026-12-08 12:14:58,434 ERROR o.a.j.u.JMeterUtils: Could not find resources for 'uk_UA'
+2026-12-08 12:14:58,435 INFO o.a.j.JMeter: Loading user properties from: /private/tmp/apache-jmeter-5.6.3/bin/user.properties
+2026-12-08 12:14:58,435 INFO o.a.j.JMeter: Loading system properties from: /private/tmp/apache-jmeter-5.6.3/bin/system.properties
+2026-12-08 12:14:58,436 INFO o.a.j.JMeter: Setting JMeter property: jmeter.save.saveservice.thread_counts=true
+2026-12-08 12:14:58,436 INFO o.a.j.JMeter: Setting JMeter property: jmeter.save.saveservice.hostname=false
+2026-12-08 12:14:58,436 INFO o.a.j.JMeter: Setting JMeter property: summariser.interval=10
+2026-12-08 12:14:58,442 INFO o.a.j.JMeter: Copyright (c) 1998-2024 The Apache Software Foundation
+2026-12-08 12:14:58,443 INFO o.a.j.JMeter: Version 5.6.3
+2026-12-08 12:14:58,443 INFO o.a.j.JMeter: java.version=25.0.2
+2026-12-08 12:14:58,443 INFO o.a.j.JMeter: java.vm.name=OpenJDK 64-Bit Server VM
+2026-12-08 12:14:58,443 INFO o.a.j.JMeter: os.name=Mac OS X
+2026-12-08 12:14:58,443 INFO o.a.j.JMeter: os.arch=x86_64
+2026-12-08 12:14:58,443 INFO o.a.j.JMeter: os.version=15.8.3
+2026-12-08 12:14:58,443 INFO o.a.j.JMeter: file.encoding=UTF-8
+2026-12-08 12:14:58,443 INFO o.a.j.JMeter: java.awt.headless=true
+2026-12-08 12:14:58,443 INFO o.a.j.JMeter: Max memory     =536870912
+2026-12-08 12:14:58,443 INFO o.a.j.JMeter: Available Processors =8
+2026-12-08 12:14:58,457 INFO o.a.j.JMeter: Default Locale=українська (Україна)
+2026-12-08 12:14:58,457 INFO o.a.j.JMeter: JMeter  Locale=українська (Україна)
+2026-12-08 12:14:58,457 INFO o.a.j.JMeter: JMeterHome=/private/tmp/apache-jmeter-5.6.3
+2026-12-08 12:14:58,457 INFO o.a.j.JMeter: user.dir  =/Users/admin/kp4
+2026-12-08 12:14:58,457 INFO o.a.j.JMeter: PWD       =/Users/admin/kp4
+2026-12-08 12:14:58,459 INFO o.a.j.JMeter: IP: 172.22.139.244 Name: Admins-MacBook-Pro.local FullName: 172.22.139.244
+2026-12-08 12:14:58,475 INFO o.a.j.s.FileServer: Default base='/Users/admin/kp4'
+2026-12-08 12:14:58,476 INFO o.a.j.s.FileServer: Set new base='/Users/admin/kp4/docs/load_testing/plans'
+2026-12-08 12:14:58,770 INFO o.a.j.s.SaveService: Testplan (JMX) version: 2.2. Testlog (JTL) version: 2.2
+2026-12-08 12:14:58,796 INFO o.a.j.s.SaveService: Using SaveService properties version 5.0
+2026-12-08 12:14:58,800 INFO o.a.j.s.SaveService: Using SaveService properties file encoding UTF-8
+2026-12-08 12:14:58,803 INFO o.a.j.s.SaveService: Loading file: /Users/admin/kp4/docs/load_testing/plans/volume_100.jmx
+2026-12-08 12:14:58,865 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/html is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-08 12:14:58,865 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xhtml+xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-08 12:14:58,866 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-08 12:14:58,866 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-08 12:14:58,866 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/vnd.wap.wml is org.apache.jmeter.protocol.http.parser.RegexpHTMLParser
+2026-12-08 12:14:58,866 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/css is org.apache.jmeter.protocol.http.parser.CssParser
+2026-12-08 12:14:58,890 INFO o.a.j.JMeter: Creating summariser <summary>
+2026-12-08 12:14:58,900 INFO o.a.j.e.StandardJMeterEngine: Running the test!
+2026-12-08 12:14:58,901 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-12-08 12:14:58,901 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-12-08 12:14:58,904 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must contain the string: '.functions.'
+2026-12-08 12:14:58,904 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must not contain the string: '.gui.'
+2026-12-08 12:14:58,991 INFO o.a.j.JMeter: Running test (1796724898991)
+2026-12-08 12:14:59,012 INFO o.a.j.e.StandardJMeterEngine: Starting ThreadGroup: 1 : volume_100
+2026-12-08 12:14:59,012 INFO o.a.j.e.StandardJMeterEngine: Starting 100 threads for group volume_100.
+2026-12-08 12:14:59,045 INFO o.a.j.e.StandardJMeterEngine: Thread will continue on error
+2026-12-08 12:14:59,045 INFO o.a.j.t.ThreadGroup: Starting thread group... number=1 threads=100 ramp-up=3 delayedStart=true
+2026-12-08 12:14:59,046 INFO o.a.j.t.ThreadGroup: Started thread group number 1
+2026-12-08 12:14:59,046 INFO o.a.j.e.StandardJMeterEngine: All thread groups have been started
+2026-12-08 12:14:59,052 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-1
+2026-12-08 12:14:59,077 INFO o.a.j.p.h.s.HTTPHCAbstractImpl: Local host = Admins-MacBook-Pro.local
+2026-12-08 12:14:59,082 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-2
+2026-12-08 12:14:59,087 INFO o.a.j.p.h.s.HTTPHC4Impl: HTTP request retry count = 0
+2026-12-08 12:14:59,088 INFO o.a.j.s.SampleResult: Note: Sample TimeStamps are START times
+2026-12-08 12:14:59,088 INFO o.a.j.s.SampleResult: sampleresult.default.encoding is set to UTF-8
+2026-12-08 12:14:59,088 INFO o.a.j.s.SampleResult: sampleresult.useNanoTime=true
+2026-12-08 12:14:59,088 INFO o.a.j.s.SampleResult: sampleresult.nanoThreadSleep=5000
+2026-12-08 12:14:59,115 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-3
+2026-12-08 12:14:59,146 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-4
+2026-12-08 12:14:59,181 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-5
+2026-12-08 12:14:59,212 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-6
+2026-12-08 12:14:59,246 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-7
+2026-12-08 12:14:59,278 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-8
+2026-12-08 12:14:59,312 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-9
+2026-12-08 12:14:59,346 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-10
+2026-12-08 12:14:59,380 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-11
+2026-12-08 12:14:59,415 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-12
+2026-12-08 12:14:59,450 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-13
+2026-12-08 12:14:59,483 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-14
+2026-12-08 12:14:59,519 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-15
+2026-12-08 12:14:59,552 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-16
+2026-12-08 12:14:59,587 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-17
+2026-12-08 12:14:59,621 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-18
+2026-12-08 12:14:59,653 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-19
+2026-12-08 12:14:59,685 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-20
+2026-12-08 12:14:59,716 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-21
+2026-12-08 12:14:59,750 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-22
+2026-12-08 12:14:59,783 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-23
+2026-12-08 12:14:59,815 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-24
+2026-12-08 12:14:59,822 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-20
+2026-12-08 12:14:59,822 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-20
+2026-12-08 12:14:59,845 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-25
+2026-12-08 12:14:59,879 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-26
+2026-12-08 12:14:59,894 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-14
+2026-12-08 12:14:59,894 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-14
+2026-12-08 12:14:59,913 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-27
+2026-12-08 12:14:59,944 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-11
+2026-12-08 12:14:59,945 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-11
+2026-12-08 12:14:59,946 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-28
+2026-12-08 12:14:59,978 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-29
+2026-12-08 12:15:00,010 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-30
+2026-12-08 12:15:00,016 INFO o.a.j.r.Summariser: summary +     44 in 00:00:01 =   43,0/s Avg:    60 Min:     1 Max:   390 Err:    12 (27,27%) Active: 27 Started: 30 Finished: 3
+2026-12-08 12:15:00,043 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-31
+2026-12-08 12:15:00,077 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-32
+2026-12-08 12:15:00,110 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-33
+2026-12-08 12:15:00,143 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-34
+2026-12-08 12:15:00,175 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-35
+2026-12-08 12:15:00,187 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-21
+2026-12-08 12:15:00,187 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-21
+2026-12-08 12:15:00,208 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-36
+2026-12-08 12:15:00,240 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-37
+2026-12-08 12:15:00,274 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-38
+2026-12-08 12:15:00,306 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-39
+2026-12-08 12:15:00,339 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-40
+2026-12-08 12:15:00,374 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-41
+2026-12-08 12:15:00,395 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-33
+2026-12-08 12:15:00,395 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-33
+2026-12-08 12:15:00,407 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-42
+2026-12-08 12:15:00,440 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-43
+2026-12-08 12:15:00,473 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-44
+2026-12-08 12:15:00,503 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-45
+2026-12-08 12:15:00,534 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-46
+2026-12-08 12:15:00,566 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-34
+2026-12-08 12:15:00,566 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-34
+2026-12-08 12:15:00,566 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-47
+2026-12-08 12:15:00,586 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-38
+2026-12-08 12:15:00,586 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-38
+2026-12-08 12:15:00,595 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-48
+2026-12-08 12:15:00,628 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-49
+2026-12-08 12:15:00,657 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-3
+2026-12-08 12:15:00,657 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-3
+2026-12-08 12:15:00,660 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-50
+2026-12-08 12:15:00,687 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-40
+2026-12-08 12:15:00,687 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-40
+2026-12-08 12:15:00,688 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-7
+2026-12-08 12:15:00,688 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-7
+2026-12-08 12:15:00,693 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-4
+2026-12-08 12:15:00,693 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-51
+2026-12-08 12:15:00,693 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-4
+2026-12-08 12:15:00,694 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-1
+2026-12-08 12:15:00,694 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-1
+2026-12-08 12:15:00,711 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-47
+2026-12-08 12:15:00,711 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-47
+2026-12-08 12:15:00,724 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-52
+2026-12-08 12:15:00,756 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-53
+2026-12-08 12:15:00,784 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-54
+2026-12-08 12:15:00,816 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-55
+2026-12-08 12:15:00,841 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-52
+2026-12-08 12:15:00,841 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-52
+2026-12-08 12:15:00,844 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-56
+2026-12-08 12:15:00,876 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-57
+2026-12-08 12:15:00,881 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-27
+2026-12-08 12:15:00,881 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-27
+2026-12-08 12:15:00,891 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-46
+2026-12-08 12:15:00,891 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-46
+2026-12-08 12:15:00,902 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-44
+2026-12-08 12:15:00,902 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-44
+2026-12-08 12:15:00,906 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-58
+2026-12-08 12:15:00,934 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-59
+2026-12-08 12:15:00,964 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-60
+2026-12-08 12:15:00,994 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-36
+2026-12-08 12:15:00,994 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-36
+2026-12-08 12:15:00,996 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-61
+2026-12-08 12:15:01,026 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-37
+2026-12-08 12:15:01,026 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-37
+2026-12-08 12:15:01,026 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-62
+2026-12-08 12:15:01,057 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-63
+2026-12-08 12:15:01,087 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-64
+2026-12-08 12:15:01,114 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-54
+2026-12-08 12:15:01,114 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-54
+2026-12-08 12:15:01,119 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-65
+2026-12-08 12:15:01,150 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-66
+2026-12-08 12:15:01,181 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-67
+2026-12-08 12:15:01,212 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-68
+2026-12-08 12:15:01,236 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-49
+2026-12-08 12:15:01,236 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-49
+2026-12-08 12:15:01,238 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-16
+2026-12-08 12:15:01,238 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-16
+2026-12-08 12:15:01,239 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-58
+2026-12-08 12:15:01,240 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-58
+2026-12-08 12:15:01,242 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-69
+2026-12-08 12:15:01,243 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-59
+2026-12-08 12:15:01,243 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-59
+2026-12-08 12:15:01,271 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-70
+2026-12-08 12:15:01,300 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-71
+2026-12-08 12:15:01,300 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-50
+2026-12-08 12:15:01,300 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-50
+2026-12-08 12:15:01,330 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-61
+2026-12-08 12:15:01,330 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-61
+2026-12-08 12:15:01,330 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-72
+2026-12-08 12:15:01,357 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-73
+2026-12-08 12:15:01,388 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-74
+2026-12-08 12:15:01,418 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-75
+2026-12-08 12:15:01,445 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-76
+2026-12-08 12:15:01,472 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-77
+2026-12-08 12:15:01,500 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-78
+2026-12-08 12:15:01,529 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-60
+2026-12-08 12:15:01,529 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-60
+2026-12-08 12:15:01,530 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-79
+2026-12-08 12:15:01,531 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-57
+2026-12-08 12:15:01,531 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-57
+2026-12-08 12:15:01,560 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-80
+2026-12-08 12:15:01,588 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-81
+2026-12-08 12:15:01,617 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-82
+2026-12-08 12:15:01,645 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-83
+2026-12-08 12:15:01,670 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-84
+2026-12-08 12:15:01,695 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-69
+2026-12-08 12:15:01,695 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-69
+2026-12-08 12:15:01,697 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-85
+2026-12-08 12:15:01,711 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-25
+2026-12-08 12:15:01,711 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-25
+2026-12-08 12:15:01,722 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-86
+2026-12-08 12:15:01,739 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-8
+2026-12-08 12:15:01,739 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-8
+2026-12-08 12:15:01,739 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-67
+2026-12-08 12:15:01,739 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-67
+2026-12-08 12:15:01,749 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-87
+2026-12-08 12:15:01,775 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-88
+2026-12-08 12:15:01,788 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-2
+2026-12-08 12:15:01,789 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-2
+2026-12-08 12:15:01,790 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-64
+2026-12-08 12:15:01,790 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-64
+2026-12-08 12:15:01,798 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-42
+2026-12-08 12:15:01,798 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-42
+2026-12-08 12:15:01,799 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-89
+2026-12-08 12:15:01,833 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-90
+2026-12-08 12:15:01,845 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-13
+2026-12-08 12:15:01,845 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-13
+2026-12-08 12:15:01,848 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-91
+2026-12-08 12:15:01,856 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-70
+2026-12-08 12:15:01,856 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-70
+2026-12-08 12:15:01,870 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-92
+2026-12-08 12:15:01,889 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-62
+2026-12-08 12:15:01,889 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-62
+2026-12-08 12:15:01,898 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-93
+2026-12-08 12:15:01,922 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-94
+2026-12-08 12:15:01,926 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-74
+2026-12-08 12:15:01,927 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-74
+2026-12-08 12:15:01,940 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-72
+2026-12-08 12:15:01,940 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-72
+2026-12-08 12:15:01,944 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-95
+2026-12-08 12:15:01,948 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-79
+2026-12-08 12:15:01,948 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-79
+2026-12-08 12:15:01,950 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-81
+2026-12-08 12:15:01,951 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-81
+2026-12-08 12:15:01,969 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-96
+2026-12-08 12:15:01,977 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-78
+2026-12-08 12:15:01,977 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-78
+2026-12-08 12:15:01,991 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-97
+2026-12-08 12:15:02,013 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-98
+2026-12-08 12:15:02,033 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-99
+2026-12-08 12:15:02,040 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-77
+2026-12-08 12:15:02,040 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-77
+2026-12-08 12:15:02,048 INFO o.a.j.t.JMeterThread: Thread started: volume_100 1-100
+2026-12-08 12:15:02,084 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-43
+2026-12-08 12:15:02,084 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-43
+2026-12-08 12:15:02,102 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-86
+2026-12-08 12:15:02,102 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-86
+2026-12-08 12:15:02,122 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-87
+2026-12-08 12:15:02,122 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-87
+2026-12-08 12:15:02,140 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-84
+2026-12-08 12:15:02,140 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-84
+2026-12-08 12:15:02,151 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-89
+2026-12-08 12:15:02,151 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-89
+2026-12-08 12:15:02,163 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-75
+2026-12-08 12:15:02,163 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-75
+2026-12-08 12:15:02,181 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-96
+2026-12-08 12:15:02,181 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-96
+2026-12-08 12:15:02,221 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-88
+2026-12-08 12:15:02,221 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-88
+2026-12-08 12:15:02,229 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-6
+2026-12-08 12:15:02,229 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-6
+2026-12-08 12:15:02,240 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-92
+2026-12-08 12:15:02,240 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-92
+2026-12-08 12:15:02,308 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-85
+2026-12-08 12:15:02,308 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-85
+2026-12-08 12:15:02,341 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-91
+2026-12-08 12:15:02,341 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-91
+2026-12-08 12:15:02,346 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-93
+2026-12-08 12:15:02,346 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-93
+2026-12-08 12:15:02,386 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-97
+2026-12-08 12:15:02,387 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-97
+2026-12-08 12:15:02,393 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-95
+2026-12-08 12:15:02,394 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-95
+2026-12-08 12:15:02,399 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-66
+2026-12-08 12:15:02,399 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-66
+2026-12-08 12:15:02,420 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-94
+2026-12-08 12:15:02,420 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-94
+2026-12-08 12:15:02,426 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-83
+2026-12-08 12:15:02,426 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-83
+2026-12-08 12:15:02,432 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-12
+2026-12-08 12:15:02,432 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-12
+2026-12-08 12:15:02,470 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-15
+2026-12-08 12:15:02,471 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-15
+2026-12-08 12:15:02,540 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-90
+2026-12-08 12:15:02,541 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-90
+2026-12-08 12:15:02,584 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-82
+2026-12-08 12:15:02,584 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-82
+2026-12-08 12:15:02,720 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-98
+2026-12-08 12:15:02,720 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-98
+2026-12-08 12:15:02,750 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-76
+2026-12-08 12:15:02,750 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-76
+2026-12-08 12:15:02,788 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-99
+2026-12-08 12:15:02,788 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-99
+2026-12-08 12:15:02,789 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-9
+2026-12-08 12:15:02,789 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-9
+2026-12-08 12:15:02,791 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-17
+2026-12-08 12:15:02,791 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-17
+2026-12-08 12:15:02,862 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-19
+2026-12-08 12:15:02,862 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-19
+2026-12-08 12:15:02,939 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-51
+2026-12-08 12:15:02,939 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-51
+2026-12-08 12:15:02,947 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-10
+2026-12-08 12:15:02,947 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-10
+2026-12-08 12:15:02,986 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-31
+2026-12-08 12:15:02,986 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-31
+2026-12-08 12:15:03,070 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-53
+2026-12-08 12:15:03,070 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-53
+2026-12-08 12:15:03,095 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-45
+2026-12-08 12:15:03,095 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-45
+2026-12-08 12:15:03,107 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-48
+2026-12-08 12:15:03,107 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-48
+2026-12-08 12:15:03,115 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-30
+2026-12-08 12:15:03,115 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-30
+2026-12-08 12:15:03,147 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-29
+2026-12-08 12:15:03,147 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-29
+2026-12-08 12:15:03,164 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-32
+2026-12-08 12:15:03,164 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-32
+2026-12-08 12:15:03,193 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-24
+2026-12-08 12:15:03,193 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-24
+2026-12-08 12:15:03,194 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-18
+2026-12-08 12:15:03,194 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-18
+2026-12-08 12:15:03,263 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-28
+2026-12-08 12:15:03,263 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-28
+2026-12-08 12:15:03,294 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-22
+2026-12-08 12:15:03,294 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-22
+2026-12-08 12:15:03,368 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-39
+2026-12-08 12:15:03,368 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-39
+2026-12-08 12:15:03,369 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-80
+2026-12-08 12:15:03,369 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-80
+2026-12-08 12:15:03,371 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-35
+2026-12-08 12:15:03,371 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-35
+2026-12-08 12:15:03,386 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-5
+2026-12-08 12:15:03,386 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-5
+2026-12-08 12:15:03,402 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-56
+2026-12-08 12:15:03,402 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-56
+2026-12-08 12:15:03,431 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-55
+2026-12-08 12:15:03,431 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-55
+2026-12-08 12:15:03,434 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-26
+2026-12-08 12:15:03,434 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-26
+2026-12-08 12:15:03,436 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-65
+2026-12-08 12:15:03,437 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-65
+2026-12-08 12:15:03,521 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-63
+2026-12-08 12:15:03,521 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-63
+2026-12-08 12:15:03,581 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-71
+2026-12-08 12:15:03,582 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-71
+2026-12-08 12:15:03,629 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-41
+2026-12-08 12:15:03,629 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-41
+2026-12-08 12:15:03,673 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-68
+2026-12-08 12:15:03,674 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-68
+2026-12-08 12:15:03,710 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-73
+2026-12-08 12:15:03,710 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-73
+2026-12-08 12:15:03,748 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-23
+2026-12-08 12:15:03,748 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-23
+2026-12-08 12:15:03,782 INFO o.a.j.t.JMeterThread: Thread is done: volume_100 1-100
+2026-12-08 12:15:03,782 INFO o.a.j.t.JMeterThread: Thread finished: volume_100 1-100
+2026-12-08 12:15:03,782 INFO o.a.j.e.StandardJMeterEngine: Notifying test listeners of end of test
+2026-12-08 12:15:03,785 INFO o.a.j.r.Summariser: summary +    256 in 00:00:04 =   67,9/s Avg:   571 Min:     1 Max:  4006 Err:   111 (43,36%) Active: 0 Started: 100 Finished: 100
+2026-12-08 12:15:03,785 INFO o.a.j.r.Summariser: summary =    300 in 00:00:05 =   62,6/s Avg:   496 Min:     1 Max:  4006 Err:   123 (41,00%)

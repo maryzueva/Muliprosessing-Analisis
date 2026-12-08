@@ -1,0 +1,12 @@
+Processing /Users/admin/kp4
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: mlt-signal-processing
+  Building wheel for mlt-signal-processing (pyproject.toml): started
+  Building wheel for mlt-signal-processing (pyproject.toml): finished with status 'done'
+  Created wheel for mlt-signal-processing: filename=mlt_signal_processing-0.1.0-py3-none-any.whl size=46049 sha256=0497e438ce7534825f51d77e1061d3451d805068682a1992e89fc8ec43ef778e
+  Stored in directory: /private/var/folders/s6/y1b6rqyd35l_4ngkz10779sw0000gn/T/pip-ephem-wheel-cache-h2x0vi3v/wheels/42/cb/9a/a56805c0dc40f2452aca77bb5c1962959b9c8e0bf4ab264b52
+Successfully built mlt-signal-processing
+
+[notice] A new release of pip is available: 25.2 -> 26.3
+[notice] To update, run: /Users/admin/kp4/.venv/bin/python -m pip install --upgrade pip

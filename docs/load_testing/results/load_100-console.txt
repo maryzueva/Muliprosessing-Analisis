@@ -1,0 +1,17 @@
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by com.thoughtworks.xstream.converters.reflection.SunUnsafeReflectionProvider (file:/private/tmp/apache-jmeter-5.6.3/lib/xstream-1.4.20.jar)
+WARNING: Please consider reporting this to the maintainers of class com.thoughtworks.xstream.converters.reflection.SunUnsafeReflectionProvider
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+Creating summariser <summary>
+Created the tree successfully using /Users/admin/kp4/docs/load_testing/plans/load_100.jmx
+Starting standalone test @ 2026 Dec 8 12:11:47 GMT+02:00 (1796724707833)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary +    178 in 00:00:02 =   86,4/s Avg:    70 Min:     2 Max:   312 Err:    51 (28,65%) Active: 8 Started: 63 Finished: 55
+summary +    122 in 00:00:01 =   86,0/s Avg:   142 Min:     4 Max:   435 Err:    44 (36,07%) Active: 0 Started: 100 Finished: 100
+summary =    300 in 00:00:03 =   86,2/s Avg:    99 Min:     2 Max:   435 Err:    95 (31,67%)
+Tidying up ...    @ 2026 Dec 8 12:11:51 GMT+02:00 (1796724711424)
+... end of run

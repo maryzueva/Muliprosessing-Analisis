@@ -3,7 +3,7 @@
 Тести навмисно залишені компактними: перевіряються основні сценарії, потрібні
 для модуля MLT-4, без великої кількості рідкісних крайових випадків.
 
-У наборі **48 host pytest-перевірок**:
+У наборі **51 host pytest-перевірка (із web extra)**:
 - 6 перевірок читання WAV у `test_audio_io.py`;
 - 2 перевірки консольного запуску в `test_audio_io_cli.py`;
 - 10 наявних перевірок математичного модуля MLT-5 у `test_signal_proc.py`.
@@ -185,3 +185,11 @@ Codegen та replay наведено у `docs/web_testing/README.md`.
 відновлення SQL і staged NPZ після змодельованої файлової помилки.
 Саме HTTP-тестування виконує Postman-колекція `docs/api_testing/collection.json`:
 17 requests, включно з authentication→create→read→PATCH→verify→DELETE→404.
+
+
+## HTML-сторінки / JMeter
+
+`test_html_pages.py` додає3 Flask host cases (skip без optional Flask): порожня
+HTML history/navigation; реальні metadata/спектри/escaped labels; HTML404/500
+для відсутнього result/artifact. Фінальний suite із web extra:51passed1skipped.
+Саме навантаження виконує JMeter, докази та error rates — `docs/load_testing/`.

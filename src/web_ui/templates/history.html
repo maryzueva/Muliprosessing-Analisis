@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Історія запусків · MLT{% endblock %}
+{% block content %}
+<section class="intro"><p class="eyebrow">ЗБЕРЕЖЕНІ РЕЗУЛЬТАТИ</p><h1>Історія запусків</h1>
+<p>Останні 50 запусків. Відкрийте результат окремого файла, щоб переглянути спектр.</p></section>
+{% for run in runs %}
+<section class="panel"><h2>{{ run.title or "Аналіз WAV" }}</h2>
+<p>{{ run.created_at }} · {{ run.status }} · Успішно: {{ run.success_count }} · Помилки: {{ run.failure_count }}</p>
+{% if run.note %}<p>{{ run.note }}</p>{% endif %}
+<ul>{% for result in results[run.run_id] %}
+<li><a href="{{ url_for('result_page', result_id=result.result_id) }}">{{ result.source_name or result.source_id }}</a> · {{ result.status }}</li>
+{% else %}<li>Файлових результатів у цьому запуску немає.</li>{% endfor %}</ul></section>
+{% else %}<section class="panel"><p>Збережених запусків поки немає.</p></section>{% endfor %}
+{% endblock %}

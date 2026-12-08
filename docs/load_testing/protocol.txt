@@ -1,0 +1,187 @@
+ЗВІТ З ПРАКТИЧНОЇ РОБОТИ № 8
+
+Тема: Навантажувальне тестування вебдодатка засобами Apache JMeter.
+
+1. Мета та об’єкт тестування
+
+Дослідити час відповіді, пропускну здатність, відхилення та частку помилок локального вебдодатка командного проекту WAV-аналізу. Побудувати Test Plan для 10,100,1000 та 10000 віртуальних користувачів; перевірити кілька HTML-сторінок, стресове навантаження та вплив обсягу збережених даних.
+
+Сторінка | Призначення та робота сервера
+GET / | Головна сторінка аналізу WAV: статичний HTML.
+GET /history | Окрема HTML-сторінка останніх 50 запусків; читає SQLite і формує посилання на результати.
+GET /results/1 | Окрема HTML-сторінка реального stereo WAV: metadata, два SVG-спектри, піки та таблиці даних; читає SQLite/NPZ.
+
+Це три справжні HTML-відповіді, а не різні назви JSON API. Для роботи додано server-rendered сторінки історії та результату. JMeter вимірює HTTP-відповідь сервера; браузерний JavaScript, завантаження CSS та малювання сторінки тут не вимірюються.
+
+2. Середовище та встановлення
+
+macOS 15.8.3, Python 3.13.7, Flask 3.1.3, Apache JMeter5.6.3, Temurin Java25.0.2; Mac8GiB RAM,8logical CPUs. JVM heap512MiB, stack256KiB. Сервіс — Flask/Werkzeug development server із SQLite; генератор і сервер на одному хості, без ізоляції від звичайних фонових програм.
+
+Apache JMeter 5.6.3 завантажено з офіційного сайту; SHA-512 архіву звірено з офіційним checksum (download-verification.json). Для вимірювань використано окремі навчальні БД; звичайна історія вебдодатка та вихідний WAV не змінювалися.
+
+python docs/load_testing/prepare_data.py
+python -m web_ui --port 8020 --data-dir .mlt-web/load-testing/baseline
+# В іншому терміналі:
+python -m web_ui --port 8021 --data-dir .mlt-web/load-testing/volume
+python docs/load_testing/make_plans.py
+python docs/load_testing/run_load.py
+
+Baseline:1 справжній запуск із PCM16 stereo WAV,8000 Гц,1 с, тони 440/880 Гц. Volume:10000 додаткових синтетичних завершених записів без файлових результатів та той самий справжній WAV-запуск; разом 10001 запис. Це тест обсягу історії, а не 10001 фактично виконана FFT-операція.
+
+3. Test Plan та параметри Thread Group
+
+test-plan.jmx містить 7 груп і 21 native Graph Results. У кожній групі: HTTP Request Defaults (127.0.0.1, HTTP, порт 8020 або 8021, HttpClient4), три HTTP Request із відповідними Path та перевірка коду 200. Connect timeout2000 мс, response timeout5000 мс; Same user on each iteration і Delay Thread creation until needed увімкнено; помилки не зупиняють наступні samples.
+
+Група | VU; ramp-up; loop count; очікувані samples; зафіксований максимум active
+control_1 | 1 VU; 1 с; loops=20; 60 samples; active=1
+load_10 | 10 VU; 1 с; loops=1; 30 samples; active=5
+load_100 | 100 VU; 3 с; loops=1; 300 samples; active=19
+load_1000 | 1000 VU; 15 с; loops=1; 3000 samples; active=168
+load_10000 | 10000 VU; 120 с; loops=1; 30000 samples; active=935
+stress_500 | 500 VU; 1 с; loops=2; 3000 samples; active=500
+volume_100 | 100 VU; 3 с; loops=1; 300 samples; active=56
+
+Кількість VU — загальна кількість створених користувачів групи. Через ramp-up та відкладене створення потоків вона не дорівнює одночасній конкуренції. Для 10000 VU в JTL зафіксовано 10000 різних threadName,30000 samples та максимум 935 active threads на момент sample. Це не тест 10000 одночасно активних користувачів.
+
+[screenshots/thread-load_10.png] Параметри Thread Group — load_10.
+
+[screenshots/thread-load_100.png] Параметри Thread Group — load_100.
+
+[screenshots/thread-load_1000.png] Параметри Thread Group — load_1000.
+
+[screenshots/thread-load_10000.png] Параметри Thread Group — load_10000.
+
+4. Виконання й спосіб розрахунку
+
+Вимірювання виконано в CLI, з вимкненими графічними listeners у plans/*.jmx та JVM heap512MiB. Групи запускалися послідовно, між прогонами — пауза 3 с. Контроль 1 VU×20 циклів виконано окремо після основних сценаріїв. Усі 7 сценаріїв завершили задану кількість samples і користувачів; разом 36690 вимірюваних HTTP-запитів. Return code0 JMeter означає завершення генератора, а не відсутність HTTP-помилок.
+
+java -Xms128m -Xmx512m -Xss256k -Djava.awt.headless=true \
+  -jar /tmp/apache-jmeter-5.6.3/bin/ApacheJMeter.jar -n \
+  -t docs/load_testing/plans/load_10000.jmx \
+  -l docs/load_testing/results/load_10000.jtl \
+  -j docs/load_testing/results/load_10000.log \
+  -Jjmeter.save.saveservice.thread_counts=true \
+  -Jjmeter.save.saveservice.hostname=false -Jsummariser.interval=10
+
+Raw JTL збережено без перезапису. summarize.py виділяє сторінки за label та рахує mean, median, p95 (nearest rank), population standard deviation, error rate та throughput. У таблицях throughput подано у samples/с, у native Graph Results — у samples/хв. Обидва включають невдалі samples; це не кількість лише успішних відповідей. Mean/σ/p95 нижче охоплюють усі спроби; окремий mean200 використано для порівняння успішних відповідей.
+
+5. Числові результати
+
+control_1
+
+Сторінка | n; mean/σ/p95,мс; mean200,мс; samples/с; помилки
+Головна / | n=20; mean=3,85; σ=8,528; p95=2; mean200=3,85; rate=18,416; errors=0%
+Історія /history | n=20; mean=4,65; σ=1,108; p95=5; mean200=4,65; rate=19,102; errors=0%
+Результат /results/1 | n=20; mean=46,5; σ=44,87; p95=40; mean200=46,5; rate=18,622; errors=0%
+
+load_10
+
+Сторінка | n; mean/σ/p95,мс; mean200,мс; samples/с; помилки
+Головна / | n=10; mean=39,3; σ=30,05; p95=96; mean200=39,3; rate=12,422; errors=0%
+Історія /history | n=10; mean=94,7; σ=72,671; p95=262; mean200=101,222; rate=11,751; errors=10%
+Результат /results/1 | n=10; mean=308,7; σ=133,721; p95=518; mean200=339,889; rate=9,066; errors=10%
+
+load_100
+
+Сторінка | n; mean/σ/p95,мс; mean200,мс; samples/с; помилки
+Головна / | n=100; mean=21,61; σ=24,634; p95=61; mean200=21,61; rate=34,447; errors=0%
+Історія /history | n=100; mean=110,59; σ=66,773; p95=238; mean200=128,357; rate=32,321; errors=44%
+Результат /results/1 | n=100; mean=167,59; σ=114,328; p95=379; mean200=249,388; rate=30,516; errors=51%
+
+load_1000
+
+Сторінка | n; mean/σ/p95,мс; mean200,мс; samples/с; помилки
+Головна / | n=1000; mean=185,909; σ=201,849; p95=586; mean200=185,909; rate=64,733; errors=0%
+Історія /history | n=1000; mean=459,345; σ=296,155; p95=1096; mean200=457,144; rate=60,248; errors=80,5%
+Результат /results/1 | n=1000; mean=495,975; σ=323,095; p95=1144; mean200=564,379; rate=58,34; errors=80,2%
+
+load_10000
+
+Сторінка | n; mean/σ/p95,мс; mean200,мс; samples/с; помилки
+Головна / | n=10000; mean=1316,056; σ=645,576; p95=2012; mean200=940,604; rate=81,935; errors=35,34%
+Історія /history | n=10000; mean=2127,329; σ=1072,224; p95=4874; mean200=1335,864; rate=78,182; errors=88,27%
+Результат /results/1 | n=10000; mean=2185,189; σ=1097,856; p95=5000; mean200=1463,078; rate=77,797; errors=89,06%
+
+stress_500
+
+Сторінка | n; mean/σ/p95,мс; mean200,мс; samples/с; помилки
+Головна / | n=1000; mean=1253,864; σ=699,985; p95=2002; mean200=763,775; rate=112,372; errors=39,6%
+Історія /history | n=1000; mean=1728,26; σ=687,486; p95=3066; mean200=1137,553; rate=79,258; errors=87,7%
+Результат /results/1 | n=1000; mean=1902,981; σ=704,337; p95=3213; mean200=1173,101; rate=78,567; errors=88,1%
+
+volume_100
+
+Сторінка | n; mean/σ/p95,мс; mean200,мс; samples/с; помилки
+Головна / | n=100; mean=18,59; σ=32,715; p95=110; mean200=18,59; rate=34,247; errors=0%
+Історія /history | n=100; mean=1084,71; σ=1232,53; p95=3310; mean200=2494,579; rate=23,607; errors=62%
+Результат /results/1 | n=100; mean=387,66; σ=488,282; p95=1352; mean200=418,282; rate=22,497; errors=61%
+
+6. Graph Results: Throughput та Deviation
+
+Після вимірювань per-page JTL відкрито у справжньому GUI JMeter через ResultCollector.loadExistingFile. У Graph Results увімкнено Throughput та Deviation, інші серії вимкнено. PNG — системні screenshots конкретної панелі JMeter; CaptureJMeter.java лише керує GUI, збільшує шрифт для читабельності та знімає саме вікно JMeter через screencapture за window ID та обрізає його до native-панелі. Графіки та числові значення не малювалися вручну. verify_native.py звірив counters усіх 21 native графіків із raw JTL, з урахуванням округлення native-полів.
+
+[screenshots/graph-load_10_homepage.png] Graph Results — load_10, Головна /; n=10, errors=0%.
+
+[screenshots/graph-load_10_history.png] Graph Results — load_10, Історія /history; n=10, errors=10%.
+
+[screenshots/graph-load_10_result.png] Graph Results — load_10, Результат /results/1; n=10, errors=10%.
+
+[screenshots/graph-load_100_homepage.png] Graph Results — load_100, Головна /; n=100, errors=0%.
+
+[screenshots/graph-load_100_history.png] Graph Results — load_100, Історія /history; n=100, errors=44%.
+
+[screenshots/graph-load_100_result.png] Graph Results — load_100, Результат /results/1; n=100, errors=51%.
+
+[screenshots/graph-load_1000_homepage.png] Graph Results — load_1000, Головна /; n=1000, errors=0%.
+
+[screenshots/graph-load_1000_history.png] Graph Results — load_1000, Історія /history; n=1000, errors=80,5%.
+
+[screenshots/graph-load_1000_result.png] Graph Results — load_1000, Результат /results/1; n=1000, errors=80,2%.
+
+[screenshots/graph-load_10000_homepage.png] Graph Results — load_10000, Головна /; n=10000, errors=35,34%.
+
+[screenshots/graph-load_10000_history.png] Graph Results — load_10000, Історія /history; n=10000, errors=88,27%.
+
+[screenshots/graph-load_10000_result.png] Graph Results — load_10000, Результат /results/1; n=10000, errors=89,06%.
+
+[screenshots/graph-stress_500_homepage.png] Graph Results — stress_500, Головна /; n=1000, errors=39,6%.
+
+[screenshots/graph-stress_500_history.png] Graph Results — stress_500, Історія /history; n=1000, errors=87,7%.
+
+[screenshots/graph-stress_500_result.png] Graph Results — stress_500, Результат /results/1; n=1000, errors=88,1%.
+
+[screenshots/graph-volume_100_homepage.png] Graph Results — volume_100, Головна /; n=100, errors=0%.
+
+[screenshots/graph-volume_100_history.png] Graph Results — volume_100, Історія /history; n=100, errors=62%.
+
+[screenshots/graph-volume_100_result.png] Graph Results — volume_100, Результат /results/1; n=100, errors=61%.
+
+7. Найповільніша сторінка та моделі навантаження
+
+У контролі без помилок найповільніша сторінка — /results/1: mean=46,5мс, проти 4,65мс для /history та 3,85мс для /. На відміну від статичної головної, результат потребує читання NPZ, підготовки точок і HTML зі спектральними даними.
+
+Stress:500VU за 1 с,2 цикли,3000samples — різке підвищення конкуренції; зафіксовано 500 active та 71,8% помилок. Load10000:21267/30000 невдалих samples (70,89%):9545 HTTP500,10920 connect timeouts,802 read timeouts. Генератор завершив усіх користувачів, OutOfMemoryError у його логах немає.
+
+Volume:100VU, ramp3 с і 1 цикл, як у load100, але 10001 запис історії замість 1. Найповільнішою стає /history: mean успішних відповідей 2494,579 мс (у load100 —128,357 мс); її частка помилок 62%. Отже, рейтинг залежить від сценарію, а помилкові швидкі відповіді 500 не слід трактувати як прискорення.
+
+8. Підтверджений дефект та обмеження висновків
+
+У server trace підтверджено sqlite3.OperationalError: database is locked під час ResultStore.__init__ → executescript(schema.sql) у конкурентних GET. Поточна реалізація повторює SQL-ініціалізацію на кожному відкритті connection; schema.sql містить також запис PRAGMA user_version. Точну внутрішню SQL-інструкцію окремим tracer не визначали. Доказ — diagnostics.json. Під час цього тестування дефект не виправляли; рекомендовано винести створення схеми з гарячого шляху запитів і повторити ті самі сценарії після виправлення.
+
+У 10 VU вже 2/30 помилок, тому безпечний конкурентний рівень серед 10–10000 не підтверджено. Контроль 1 VU пройшов без помилок, але точний поріг між 1 та 10 не вимірювали. Сервер — Flask/Werkzeug development server, SQLite; генератор і сервер працюють на одному Mac. Проведено по одному прогону сценарію без статистичних довірчих інтервалів. Результати характеризують цей локальний checkout та середовище, а не production-кластер.
+
+9. Перевірки та висновок
+
+Функціональний host suite:51 passed,1 skipped in 25.46 s; три нові cases перевіряють HTML-навігацію, справжні metadata/спектри, escaping та HTTP404/500. Фінальний smoke JMX:1 VU×1 цикл,3 samples,0 errors. Native Graph/JTL counters усіх 21 графіків збігаються. Функціональні PASS не означають, що застосунок витримав навантаження: навантажувальні сценарії виявили помилки, наведені вище.
+
+Виконано JMeter-тестування трьох HTML-сторінок із 10,100,1000,10000 VU та додатковими control/stress/volume моделями. Визначено повільну сторінку контрольного сценарію та зміну вузького місця при великій історії. Першочергова проблема — стабільність доступу до SQLite під конкурентними GET. Raw JTL, JMX, screenshots, summary та commands збережено для відтворення.
+
+Джерела
+
+Apache JMeter download: https://jmeter.apache.org/download_jmeter.cgi
+
+Apache JMeter Best Practices: https://jmeter.apache.org/usermanual/best-practices.html
+
+Graph Results / Thread Group reference: https://jmeter.apache.org/usermanual/component_reference.html
+
+Код та докази: src/web_ui/, docs/load_testing/, test/test_html_pages.py.

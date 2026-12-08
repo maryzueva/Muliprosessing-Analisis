@@ -1,0 +1,577 @@
+{
+  "cases": [
+    {
+      "case": {
+        "name": "control_1",
+        "users": 1,
+        "ramp": 1,
+        "loops": 20,
+        "port": 8020,
+        "model": "control"
+      },
+      "samples": 60,
+      "errors": 0,
+      "error_percent": 0.0,
+      "mean_ms": 18.333,
+      "median_ms": 4.5,
+      "p95_ms": 39,
+      "deviation_ms": 33.054,
+      "successful_mean_ms": 18.333,
+      "successful_p95_ms": 39,
+      "throughput_rps": 53.239,
+      "codes": {
+        "200": 60
+      },
+      "expected_samples": 60,
+      "seen_users": 1,
+      "peak_active_threads_observed": 1,
+      "complete": true,
+      "generator_out_of_memory": false,
+      "combined_peak_rss_mb": 222.91,
+      "combined_peak_cpu_percent": 200.8,
+      "pages": {
+        "homepage": {
+          "samples": 20,
+          "errors": 0,
+          "error_percent": 0.0,
+          "mean_ms": 3.85,
+          "median_ms": 2.0,
+          "p95_ms": 2,
+          "deviation_ms": 8.528,
+          "successful_mean_ms": 3.85,
+          "successful_p95_ms": 2,
+          "throughput_rps": 18.416,
+          "codes": {
+            "200": 20
+          }
+        },
+        "history": {
+          "samples": 20,
+          "errors": 0,
+          "error_percent": 0.0,
+          "mean_ms": 4.65,
+          "median_ms": 4.0,
+          "p95_ms": 5,
+          "deviation_ms": 1.108,
+          "successful_mean_ms": 4.65,
+          "successful_p95_ms": 5,
+          "throughput_rps": 19.102,
+          "codes": {
+            "200": 20
+          }
+        },
+        "result": {
+          "samples": 20,
+          "errors": 0,
+          "error_percent": 0.0,
+          "mean_ms": 46.5,
+          "median_ms": 36.0,
+          "p95_ms": 40,
+          "deviation_ms": 44.87,
+          "successful_mean_ms": 46.5,
+          "successful_p95_ms": 40,
+          "throughput_rps": 18.622,
+          "codes": {
+            "200": 20
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "load_10",
+        "users": 10,
+        "ramp": 1,
+        "loops": 1,
+        "port": 8020,
+        "model": "load"
+      },
+      "samples": 30,
+      "errors": 2,
+      "error_percent": 6.667,
+      "mean_ms": 147.567,
+      "median_ms": 80.0,
+      "p95_ms": 492,
+      "deviation_ms": 146.681,
+      "successful_mean_ms": 155.821,
+      "successful_p95_ms": 492,
+      "throughput_rps": 25.338,
+      "codes": {
+        "200": 28,
+        "500": 2
+      },
+      "expected_samples": 30,
+      "seen_users": 10,
+      "peak_active_threads_observed": 5,
+      "complete": true,
+      "generator_out_of_memory": false,
+      "combined_peak_rss_mb": 150.26,
+      "combined_peak_cpu_percent": 154.8,
+      "pages": {
+        "homepage": {
+          "samples": 10,
+          "errors": 0,
+          "error_percent": 0.0,
+          "mean_ms": 39.3,
+          "median_ms": 32.5,
+          "p95_ms": 96,
+          "deviation_ms": 30.05,
+          "successful_mean_ms": 39.3,
+          "successful_p95_ms": 96,
+          "throughput_rps": 12.422,
+          "codes": {
+            "200": 10
+          }
+        },
+        "history": {
+          "samples": 10,
+          "errors": 1,
+          "error_percent": 10.0,
+          "mean_ms": 94.7,
+          "median_ms": 85.5,
+          "p95_ms": 262,
+          "deviation_ms": 72.671,
+          "successful_mean_ms": 101.222,
+          "successful_p95_ms": 262,
+          "throughput_rps": 11.751,
+          "codes": {
+            "200": 9,
+            "500": 1
+          }
+        },
+        "result": {
+          "samples": 10,
+          "errors": 1,
+          "error_percent": 10.0,
+          "mean_ms": 308.7,
+          "median_ms": 292.5,
+          "p95_ms": 518,
+          "deviation_ms": 133.721,
+          "successful_mean_ms": 339.889,
+          "successful_p95_ms": 518,
+          "throughput_rps": 9.066,
+          "codes": {
+            "500": 1,
+            "200": 9
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "load_100",
+        "users": 100,
+        "ramp": 3,
+        "loops": 1,
+        "port": 8020,
+        "model": "load"
+      },
+      "samples": 300,
+      "errors": 95,
+      "error_percent": 31.667,
+      "mean_ms": 99.93,
+      "median_ms": 75.5,
+      "p95_ms": 312,
+      "deviation_ms": 98.255,
+      "successful_mean_ms": 105.215,
+      "successful_p95_ms": 346,
+      "throughput_rps": 89.82,
+      "codes": {
+        "200": 205,
+        "500": 95
+      },
+      "expected_samples": 300,
+      "seen_users": 100,
+      "peak_active_threads_observed": 19,
+      "complete": true,
+      "generator_out_of_memory": false,
+      "combined_peak_rss_mb": 235.19,
+      "combined_peak_cpu_percent": 252.6,
+      "pages": {
+        "homepage": {
+          "samples": 100,
+          "errors": 0,
+          "error_percent": 0.0,
+          "mean_ms": 21.61,
+          "median_ms": 14.0,
+          "p95_ms": 61,
+          "deviation_ms": 24.634,
+          "successful_mean_ms": 21.61,
+          "successful_p95_ms": 61,
+          "throughput_rps": 34.447,
+          "codes": {
+            "200": 100
+          }
+        },
+        "history": {
+          "samples": 100,
+          "errors": 44,
+          "error_percent": 44.0,
+          "mean_ms": 110.59,
+          "median_ms": 102.0,
+          "p95_ms": 238,
+          "deviation_ms": 66.773,
+          "successful_mean_ms": 128.357,
+          "successful_p95_ms": 271,
+          "throughput_rps": 32.321,
+          "codes": {
+            "500": 44,
+            "200": 56
+          }
+        },
+        "result": {
+          "samples": 100,
+          "errors": 51,
+          "error_percent": 51.0,
+          "mean_ms": 167.59,
+          "median_ms": 147.0,
+          "p95_ms": 379,
+          "deviation_ms": 114.328,
+          "successful_mean_ms": 249.388,
+          "successful_p95_ms": 411,
+          "throughput_rps": 30.516,
+          "codes": {
+            "500": 51,
+            "200": 49
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "load_1000",
+        "users": 1000,
+        "ramp": 15,
+        "loops": 1,
+        "port": 8020,
+        "model": "load"
+      },
+      "samples": 3000,
+      "errors": 1607,
+      "error_percent": 53.567,
+      "mean_ms": 380.41,
+      "median_ms": 303.0,
+      "p95_ms": 1051,
+      "deviation_ms": 311.051,
+      "successful_mean_ms": 277.673,
+      "successful_p95_ms": 744,
+      "throughput_rps": 174.51,
+      "codes": {
+        "200": 1393,
+        "500": 1607
+      },
+      "expected_samples": 3000,
+      "seen_users": 1000,
+      "peak_active_threads_observed": 168,
+      "complete": true,
+      "generator_out_of_memory": false,
+      "combined_peak_rss_mb": 311.27,
+      "combined_peak_cpu_percent": 100.4,
+      "pages": {
+        "homepage": {
+          "samples": 1000,
+          "errors": 0,
+          "error_percent": 0.0,
+          "mean_ms": 185.909,
+          "median_ms": 86.5,
+          "p95_ms": 586,
+          "deviation_ms": 201.849,
+          "successful_mean_ms": 185.909,
+          "successful_p95_ms": 586,
+          "throughput_rps": 64.733,
+          "codes": {
+            "200": 1000
+          }
+        },
+        "history": {
+          "samples": 1000,
+          "errors": 805,
+          "error_percent": 80.5,
+          "mean_ms": 459.345,
+          "median_ms": 397.0,
+          "p95_ms": 1096,
+          "deviation_ms": 296.155,
+          "successful_mean_ms": 457.144,
+          "successful_p95_ms": 968,
+          "throughput_rps": 60.248,
+          "codes": {
+            "500": 805,
+            "200": 195
+          }
+        },
+        "result": {
+          "samples": 1000,
+          "errors": 802,
+          "error_percent": 80.2,
+          "mean_ms": 495.975,
+          "median_ms": 468.5,
+          "p95_ms": 1144,
+          "deviation_ms": 323.095,
+          "successful_mean_ms": 564.379,
+          "successful_p95_ms": 991,
+          "throughput_rps": 58.34,
+          "codes": {
+            "500": 802,
+            "200": 198
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "load_10000",
+        "users": 10000,
+        "ramp": 120,
+        "loops": 1,
+        "port": 8020,
+        "model": "load"
+      },
+      "samples": 30000,
+      "errors": 21267,
+      "error_percent": 70.89,
+      "mean_ms": 1876.192,
+      "median_ms": 2000.0,
+      "p95_ms": 4448,
+      "deviation_ms": 1039.875,
+      "successful_mean_ms": 1059.146,
+      "successful_p95_ms": 2209,
+      "throughput_rps": 233.301,
+      "codes": {
+        "200": 8733,
+        "500": 9545,
+        "Non HTTP response code: org.apache.http.conn.ConnectTimeoutException": 10920,
+        "Non HTTP response code: java.net.SocketTimeoutException": 802
+      },
+      "expected_samples": 30000,
+      "seen_users": 10000,
+      "peak_active_threads_observed": 935,
+      "complete": true,
+      "generator_out_of_memory": false,
+      "combined_peak_rss_mb": 603.89,
+      "combined_peak_cpu_percent": 146.1,
+      "pages": {
+        "homepage": {
+          "samples": 10000,
+          "errors": 3534,
+          "error_percent": 35.34,
+          "mean_ms": 1316.056,
+          "median_ms": 1168.0,
+          "p95_ms": 2012,
+          "deviation_ms": 645.576,
+          "successful_mean_ms": 940.604,
+          "successful_p95_ms": 2023,
+          "throughput_rps": 81.935,
+          "codes": {
+            "200": 6466,
+            "Non HTTP response code: org.apache.http.conn.ConnectTimeoutException": 3534
+          }
+        },
+        "history": {
+          "samples": 10000,
+          "errors": 8827,
+          "error_percent": 88.27,
+          "mean_ms": 2127.329,
+          "median_ms": 2001.0,
+          "p95_ms": 4874,
+          "deviation_ms": 1072.224,
+          "successful_mean_ms": 1335.864,
+          "successful_p95_ms": 2640,
+          "throughput_rps": 78.182,
+          "codes": {
+            "500": 4788,
+            "200": 1173,
+            "Non HTTP response code: org.apache.http.conn.ConnectTimeoutException": 3665,
+            "Non HTTP response code: java.net.SocketTimeoutException": 374
+          }
+        },
+        "result": {
+          "samples": 10000,
+          "errors": 8906,
+          "error_percent": 89.06,
+          "mean_ms": 2185.189,
+          "median_ms": 2001.0,
+          "p95_ms": 5000,
+          "deviation_ms": 1097.856,
+          "successful_mean_ms": 1463.078,
+          "successful_p95_ms": 3140,
+          "throughput_rps": 77.797,
+          "codes": {
+            "500": 4757,
+            "200": 1094,
+            "Non HTTP response code: org.apache.http.conn.ConnectTimeoutException": 3721,
+            "Non HTTP response code: java.net.SocketTimeoutException": 428
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "stress_500",
+        "users": 500,
+        "ramp": 1,
+        "loops": 2,
+        "port": 8020,
+        "model": "stress"
+      },
+      "samples": 3000,
+      "errors": 2154,
+      "error_percent": 71.8,
+      "mean_ms": 1628.368,
+      "median_ms": 1914.0,
+      "p95_ms": 3025,
+      "deviation_ms": 749.3,
+      "successful_mean_ms": 875.695,
+      "successful_p95_ms": 1826,
+      "throughput_rps": 229.604,
+      "codes": {
+        "200": 846,
+        "500": 1137,
+        "Non HTTP response code: org.apache.http.conn.ConnectTimeoutException": 1017
+      },
+      "expected_samples": 3000,
+      "seen_users": 500,
+      "peak_active_threads_observed": 500,
+      "complete": true,
+      "generator_out_of_memory": false,
+      "combined_peak_rss_mb": 367.53,
+      "combined_peak_cpu_percent": 142.9,
+      "pages": {
+        "homepage": {
+          "samples": 1000,
+          "errors": 396,
+          "error_percent": 39.6,
+          "mean_ms": 1253.864,
+          "median_ms": 1085.0,
+          "p95_ms": 2002,
+          "deviation_ms": 699.985,
+          "successful_mean_ms": 763.775,
+          "successful_p95_ms": 1702,
+          "throughput_rps": 112.372,
+          "codes": {
+            "200": 604,
+            "Non HTTP response code: org.apache.http.conn.ConnectTimeoutException": 396
+          }
+        },
+        "history": {
+          "samples": 1000,
+          "errors": 877,
+          "error_percent": 87.7,
+          "mean_ms": 1728.26,
+          "median_ms": 1992.5,
+          "p95_ms": 3066,
+          "deviation_ms": 687.486,
+          "successful_mean_ms": 1137.553,
+          "successful_p95_ms": 2132,
+          "throughput_rps": 79.258,
+          "codes": {
+            "500": 555,
+            "200": 123,
+            "Non HTTP response code: org.apache.http.conn.ConnectTimeoutException": 322
+          }
+        },
+        "result": {
+          "samples": 1000,
+          "errors": 881,
+          "error_percent": 88.1,
+          "mean_ms": 1902.981,
+          "median_ms": 2001.0,
+          "p95_ms": 3213,
+          "deviation_ms": 704.337,
+          "successful_mean_ms": 1173.101,
+          "successful_p95_ms": 1830,
+          "throughput_rps": 78.567,
+          "codes": {
+            "500": 582,
+            "200": 119,
+            "Non HTTP response code: org.apache.http.conn.ConnectTimeoutException": 299
+          }
+        }
+      }
+    },
+    {
+      "case": {
+        "name": "volume_100",
+        "users": 100,
+        "ramp": 3,
+        "loops": 1,
+        "port": 8021,
+        "model": "volume"
+      },
+      "samples": 300,
+      "errors": 123,
+      "error_percent": 41.0,
+      "mean_ms": 496.987,
+      "median_ms": 149.0,
+      "p95_ms": 2931,
+      "deviation_ms": 884.092,
+      "successful_mean_ms": 638.226,
+      "successful_p95_ms": 3071,
+      "throughput_rps": 64.977,
+      "codes": {
+        "200": 177,
+        "500": 123
+      },
+      "expected_samples": 300,
+      "seen_users": 100,
+      "peak_active_threads_observed": 56,
+      "complete": true,
+      "generator_out_of_memory": false,
+      "combined_peak_rss_mb": 249.75,
+      "combined_peak_cpu_percent": 128.9,
+      "pages": {
+        "homepage": {
+          "samples": 100,
+          "errors": 0,
+          "error_percent": 0.0,
+          "mean_ms": 18.59,
+          "median_ms": 4.5,
+          "p95_ms": 110,
+          "deviation_ms": 32.715,
+          "successful_mean_ms": 18.59,
+          "successful_p95_ms": 110,
+          "throughput_rps": 34.247,
+          "codes": {
+            "200": 100
+          }
+        },
+        "history": {
+          "samples": 100,
+          "errors": 62,
+          "error_percent": 62.0,
+          "mean_ms": 1084.71,
+          "median_ms": 282.5,
+          "p95_ms": 3310,
+          "deviation_ms": 1232.53,
+          "successful_mean_ms": 2494.579,
+          "successful_p95_ms": 3537,
+          "throughput_rps": 23.607,
+          "codes": {
+            "500": 62,
+            "200": 38
+          }
+        },
+        "result": {
+          "samples": 100,
+          "errors": 61,
+          "error_percent": 61.0,
+          "mean_ms": 387.66,
+          "median_ms": 232.0,
+          "p95_ms": 1352,
+          "deviation_ms": 488.282,
+          "successful_mean_ms": 418.282,
+          "successful_p95_ms": 1068,
+          "throughput_rps": 22.497,
+          "codes": {
+            "500": 61,
+            "200": 39
+          }
+        }
+      }
+    }
+  ],
+  "slowest_page_control": "result",
+  "ranking_rule": "Highest mean elapsed time among successful control_1 responses;20 sequential samples per page.",
+  "percentile_method": "nearest rank",
+  "deviation": "population standard deviation of all elapsed milliseconds",
+  "throughput": "samples / (last end - first start),requests per second; native Graph Results displays per minute."
+}

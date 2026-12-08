@@ -1,0 +1,74 @@
+{
+  "cases": [
+    {
+      "name": "control_1",
+      "users": 1,
+      "ramp": 1,
+      "loops": 20,
+      "port": 8020,
+      "model": "control"
+    },
+    {
+      "name": "load_10",
+      "users": 10,
+      "ramp": 1,
+      "loops": 1,
+      "port": 8020,
+      "model": "load"
+    },
+    {
+      "name": "load_100",
+      "users": 100,
+      "ramp": 3,
+      "loops": 1,
+      "port": 8020,
+      "model": "load"
+    },
+    {
+      "name": "load_1000",
+      "users": 1000,
+      "ramp": 15,
+      "loops": 1,
+      "port": 8020,
+      "model": "load"
+    },
+    {
+      "name": "load_10000",
+      "users": 10000,
+      "ramp": 120,
+      "loops": 1,
+      "port": 8020,
+      "model": "load"
+    },
+    {
+      "name": "stress_500",
+      "users": 500,
+      "ramp": 1,
+      "loops": 2,
+      "port": 8020,
+      "model": "stress"
+    },
+    {
+      "name": "volume_100",
+      "users": 100,
+      "ramp": 3,
+      "loops": 1,
+      "port": 8021,
+      "model": "volume"
+    }
+  ],
+  "pages": [
+    [
+      "homepage",
+      "/"
+    ],
+    [
+      "history",
+      "/history"
+    ],
+    [
+      "result",
+      "/results/1"
+    ]
+  ]
+}

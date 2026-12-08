@@ -1,0 +1,4 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,Hostname,IdleTime,Connect
+1796724586560,51,smoke/homepage,200,OK,smoke 1-1,text,true,,5156,116,1,1,http://127.0.0.1:8020/,42,Admins-MacBook-Pro.local,0,28
+1796724586614,39,smoke/history,200,OK,smoke 1-1,text,true,,1472,123,1,1,http://127.0.0.1:8020/history,39,Admins-MacBook-Pro.local,0,0
+1796724586653,55,smoke/result,200,OK,smoke 1-1,text,true,,178013,125,1,1,http://127.0.0.1:8020/results/1,55,Admins-MacBook-Pro.local,0,1

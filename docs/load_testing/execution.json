@@ -1,0 +1,926 @@
+[
+  {
+    "case": {
+      "name": "load_10",
+      "users": 10,
+      "ramp": 1,
+      "loops": 1,
+      "port": 8020,
+      "model": "load"
+    },
+    "command": [
+      "java",
+      "-Xms128m",
+      "-Xmx512m",
+      "-Xss256k",
+      "-Djava.awt.headless=true",
+      "-jar",
+      "/tmp/apache-jmeter-5.6.3/bin/ApacheJMeter.jar",
+      "-n",
+      "-t",
+      "/Users/admin/kp4/docs/load_testing/plans/load_10.jmx",
+      "-l",
+      "/Users/admin/kp4/docs/load_testing/results/load_10.jtl",
+      "-j",
+      "/Users/admin/kp4/docs/load_testing/results/load_10.log",
+      "-Jjmeter.save.saveservice.thread_counts=true",
+      "-Jjmeter.save.saveservice.hostname=false",
+      "-Jsummariser.interval=10"
+    ],
+    "returncode": 0,
+    "interrupted": false,
+    "wall_seconds": 6.173,
+    "resource_observations": [
+      {
+        "elapsed_s": 0.079,
+        "processes": [
+          "16636  25920   0.3",
+          "16721   2224   2.8"
+        ]
+      },
+      {
+        "elapsed_s": 2.102,
+        "processes": [
+          "16636  25896   0.0",
+          "16721 112296 154.8"
+        ]
+      },
+      {
+        "elapsed_s": 4.169,
+        "processes": [
+          "16636  36144   8.0",
+          "16721 117724  37.6"
+        ]
+      }
+    ]
+  },
+  {
+    "case": {
+      "name": "load_100",
+      "users": 100,
+      "ramp": 3,
+      "loops": 1,
+      "port": 8020,
+      "model": "load"
+    },
+    "command": [
+      "java",
+      "-Xms128m",
+      "-Xmx512m",
+      "-Xss256k",
+      "-Djava.awt.headless=true",
+      "-jar",
+      "/tmp/apache-jmeter-5.6.3/bin/ApacheJMeter.jar",
+      "-n",
+      "-t",
+      "/Users/admin/kp4/docs/load_testing/plans/load_100.jmx",
+      "-l",
+      "/Users/admin/kp4/docs/load_testing/results/load_100.jtl",
+      "-j",
+      "/Users/admin/kp4/docs/load_testing/results/load_100.log",
+      "-Jjmeter.save.saveservice.thread_counts=true",
+      "-Jjmeter.save.saveservice.hostname=false",
+      "-Jsummariser.interval=10"
+    ],
+    "returncode": 0,
+    "interrupted": false,
+    "wall_seconds": 8.11,
+    "resource_observations": [
+      {
+        "elapsed_s": 0.027,
+        "processes": [
+          "16636  16528   0.0",
+          "16742   1848   0.0"
+        ]
+      },
+      {
+        "elapsed_s": 2.055,
+        "processes": [
+          "16636  16528   0.0",
+          "16742 131572 252.6"
+        ]
+      },
+      {
+        "elapsed_s": 4.085,
+        "processes": [
+          "16636  84532   6.3",
+          "16742 153012  23.0"
+        ]
+      },
+      {
+        "elapsed_s": 6.11,
+        "processes": [
+          "16636  85132   0.2",
+          "16742 155700   1.3"
+        ]
+      }
+    ]
+  },
+  {
+    "case": {
+      "name": "load_1000",
+      "users": 1000,
+      "ramp": 15,
+      "loops": 1,
+      "port": 8020,
+      "model": "load"
+    },
+    "command": [
+      "java",
+      "-Xms128m",
+      "-Xmx512m",
+      "-Xss256k",
+      "-Djava.awt.headless=true",
+      "-jar",
+      "/tmp/apache-jmeter-5.6.3/bin/ApacheJMeter.jar",
+      "-n",
+      "-t",
+      "/Users/admin/kp4/docs/load_testing/plans/load_1000.jmx",
+      "-l",
+      "/Users/admin/kp4/docs/load_testing/results/load_1000.jtl",
+      "-j",
+      "/Users/admin/kp4/docs/load_testing/results/load_1000.log",
+      "-Jjmeter.save.saveservice.thread_counts=true",
+      "-Jjmeter.save.saveservice.hostname=false",
+      "-Jsummariser.interval=10"
+    ],
+    "returncode": 0,
+    "interrupted": false,
+    "wall_seconds": 20.273,
+    "resource_observations": [
+      {
+        "elapsed_s": 0.029,
+        "processes": [
+          "16636  85132   0.0",
+          "16755   1724   0.0"
+        ]
+      },
+      {
+        "elapsed_s": 2.053,
+        "processes": [
+          "16636  87764  21.9",
+          "16755 150816  78.5"
+        ]
+      },
+      {
+        "elapsed_s": 4.078,
+        "processes": [
+          "16636  90684  20.8",
+          "16755 159624  44.8"
+        ]
+      },
+      {
+        "elapsed_s": 6.11,
+        "processes": [
+          "16636  90672  40.6",
+          "16755 174784  27.1"
+        ]
+      },
+      {
+        "elapsed_s": 8.135,
+        "processes": [
+          "16636  91864  18.8",
+          "16755 197308  26.3"
+        ]
+      },
+      {
+        "elapsed_s": 10.167,
+        "processes": [
+          "16636  93652  67.5",
+          "16755 201472   9.9"
+        ]
+      },
+      {
+        "elapsed_s": 12.192,
+        "processes": [
+          "16636  95116  37.4",
+          "16755 215316  20.7"
+        ]
+      },
+      {
+        "elapsed_s": 14.217,
+        "processes": [
+          "16636  96752  68.8",
+          "16755 218192   8.4"
+        ]
+      },
+      {
+        "elapsed_s": 16.243,
+        "processes": [
+          "16636  94380  27.5",
+          "16755 224360  29.6"
+        ]
+      },
+      {
+        "elapsed_s": 18.268,
+        "processes": [
+          "16636  95760  33.8",
+          "16755 221608   0.6"
+        ]
+      }
+    ]
+  },
+  {
+    "case": {
+      "name": "load_10000",
+      "users": 10000,
+      "ramp": 120,
+      "loops": 1,
+      "port": 8020,
+      "model": "load"
+    },
+    "command": [
+      "java",
+      "-Xms128m",
+      "-Xmx512m",
+      "-Xss256k",
+      "-Djava.awt.headless=true",
+      "-jar",
+      "/tmp/apache-jmeter-5.6.3/bin/ApacheJMeter.jar",
+      "-n",
+      "-t",
+      "/Users/admin/kp4/docs/load_testing/plans/load_10000.jmx",
+      "-l",
+      "/Users/admin/kp4/docs/load_testing/results/load_10000.jtl",
+      "-j",
+      "/Users/admin/kp4/docs/load_testing/results/load_10000.log",
+      "-Jjmeter.save.saveservice.thread_counts=true",
+      "-Jjmeter.save.saveservice.hostname=false",
+      "-Jsummariser.interval=10"
+    ],
+    "returncode": 0,
+    "interrupted": false,
+    "wall_seconds": 132.923,
+    "resource_observations": [
+      {
+        "elapsed_s": 0.033,
+        "processes": [
+          "16636  92580   0.0",
+          "16775   1784   0.0"
+        ]
+      },
+      {
+        "elapsed_s": 2.06,
+        "processes": [
+          "16636  95736  11.4",
+          "16775 157232 109.8"
+        ]
+      },
+      {
+        "elapsed_s": 4.085,
+        "processes": [
+          "16636  95704  45.0",
+          "16775 168600  47.2"
+        ]
+      },
+      {
+        "elapsed_s": 6.111,
+        "processes": [
+          "16636  96200  24.4",
+          "16775 188004  27.9"
+        ]
+      },
+      {
+        "elapsed_s": 8.136,
+        "processes": [
+          "16636  96604  39.4",
+          "16775 211536  24.8"
+        ]
+      },
+      {
+        "elapsed_s": 10.165,
+        "processes": [
+          "16636  95796  28.3",
+          "16775 231132  25.2"
+        ]
+      },
+      {
+        "elapsed_s": 12.191,
+        "processes": [
+          "16636  97396  23.9",
+          "16775 230932  13.5"
+        ]
+      },
+      {
+        "elapsed_s": 14.215,
+        "processes": [
+          "16636  98372  37.6",
+          "16775 232196  13.0"
+        ]
+      },
+      {
+        "elapsed_s": 16.242,
+        "processes": [
+          "16636  98628  49.0",
+          "16775 243176  37.0"
+        ]
+      },
+      {
+        "elapsed_s": 18.269,
+        "processes": [
+          "16636 101624  55.8",
+          "16775 247436  23.7"
+        ]
+      },
+      {
+        "elapsed_s": 20.298,
+        "processes": [
+          "16636 101960  42.3",
+          "16775 248776  16.2"
+        ]
+      },
+      {
+        "elapsed_s": 22.323,
+        "processes": [
+          "16636 100648  48.8",
+          "16775 250236   6.5"
+        ]
+      },
+      {
+        "elapsed_s": 24.347,
+        "processes": [
+          "16636 100144  40.1",
+          "16775 278484   9.5"
+        ]
+      },
+      {
+        "elapsed_s": 26.374,
+        "processes": [
+          "16636 100484  73.5",
+          "16775 281904  15.7"
+        ]
+      },
+      {
+        "elapsed_s": 28.4,
+        "processes": [
+          "16636 100732  43.6",
+          "16775 311376  66.5"
+        ]
+      },
+      {
+        "elapsed_s": 30.43,
+        "processes": [
+          "16636 102536  55.8",
+          "16775 330784  87.4"
+        ]
+      },
+      {
+        "elapsed_s": 32.46,
+        "processes": [
+          "16636 101792  44.2",
+          "16775 320632   8.4"
+        ]
+      },
+      {
+        "elapsed_s": 34.485,
+        "processes": [
+          "16636 101524  52.2",
+          "16775 333100  10.6"
+        ]
+      },
+      {
+        "elapsed_s": 36.52,
+        "processes": [
+          "16636 100236  34.8",
+          "16775 267424  10.7"
+        ]
+      },
+      {
+        "elapsed_s": 38.699,
+        "processes": [
+          "16636  51904  30.9",
+          "16775 280764  22.6"
+        ]
+      },
+      {
+        "elapsed_s": 40.807,
+        "processes": [
+          "16636  98164  59.9",
+          "16775 195040  86.2"
+        ]
+      },
+      {
+        "elapsed_s": 42.85,
+        "processes": [
+          "16636  98836  57.6",
+          "16775 243296  13.7"
+        ]
+      },
+      {
+        "elapsed_s": 44.879,
+        "processes": [
+          "16636  99828  42.8",
+          "16775 314980  44.7"
+        ]
+      },
+      {
+        "elapsed_s": 46.91,
+        "processes": [
+          "16636  99292  43.5",
+          "16775 351152   9.9"
+        ]
+      },
+      {
+        "elapsed_s": 49.028,
+        "processes": [
+          "16636 102268  39.6",
+          "16775 355252  11.8"
+        ]
+      },
+      {
+        "elapsed_s": 51.233,
+        "processes": [
+          "16636  98752  32.8",
+          "16775 341152   8.6"
+        ]
+      },
+      {
+        "elapsed_s": 53.305,
+        "processes": [
+          "16636  99856  44.2",
+          "16775 356364   9.3"
+        ]
+      },
+      {
+        "elapsed_s": 55.382,
+        "processes": [
+          "16636 100052  61.1",
+          "16775 367400  12.5"
+        ]
+      },
+      {
+        "elapsed_s": 57.455,
+        "processes": [
+          "16636  98480  66.2",
+          "16775 326040  12.0"
+        ]
+      },
+      {
+        "elapsed_s": 59.505,
+        "processes": [
+          "16636  99392  88.6",
+          "16775 339300  45.4"
+        ]
+      },
+      {
+        "elapsed_s": 61.559,
+        "processes": [
+          "16636  98200  68.8",
+          "16775 376052  11.5"
+        ]
+      },
+      {
+        "elapsed_s": 63.597,
+        "processes": [
+          "16636  99400  49.0",
+          "16775 418872  42.8"
+        ]
+      },
+      {
+        "elapsed_s": 65.631,
+        "processes": [
+          "16636  99600  56.2",
+          "16775 428068  17.1"
+        ]
+      },
+      {
+        "elapsed_s": 67.665,
+        "processes": [
+          "16636  99608  40.5",
+          "16775 415088  35.5"
+        ]
+      },
+      {
+        "elapsed_s": 69.717,
+        "processes": [
+          "16636 100288  38.5",
+          "16775 392424   7.0"
+        ]
+      },
+      {
+        "elapsed_s": 71.808,
+        "processes": [
+          "16636  99412  42.8",
+          "16775 404148   6.1"
+        ]
+      },
+      {
+        "elapsed_s": 73.839,
+        "processes": [
+          "16636  98120  25.3",
+          "16775 409776  11.7"
+        ]
+      },
+      {
+        "elapsed_s": 75.888,
+        "processes": [
+          "16636  98224  35.6",
+          "16775 421956  15.7"
+        ]
+      },
+      {
+        "elapsed_s": 77.918,
+        "processes": [
+          "16636 100216  65.4",
+          "16775 460092  19.2"
+        ]
+      },
+      {
+        "elapsed_s": 79.948,
+        "processes": [
+          "16636 100072  45.1",
+          "16775 497596   4.9"
+        ]
+      },
+      {
+        "elapsed_s": 81.973,
+        "processes": [
+          "16636  99888  57.3",
+          "16775 495636   5.0"
+        ]
+      },
+      {
+        "elapsed_s": 84.0,
+        "processes": [
+          "16636 101368  41.2",
+          "16775 494524  18.3"
+        ]
+      },
+      {
+        "elapsed_s": 86.027,
+        "processes": [
+          "16636 101080  36.0",
+          "16775 493916   3.7"
+        ]
+      },
+      {
+        "elapsed_s": 88.057,
+        "processes": [
+          "16636 102228  46.3",
+          "16775 496788   3.1"
+        ]
+      },
+      {
+        "elapsed_s": 90.091,
+        "processes": [
+          "16636 100572  61.3",
+          "16775 496672   4.4"
+        ]
+      },
+      {
+        "elapsed_s": 92.131,
+        "processes": [
+          "16636 102428  61.2",
+          "16775 498440   4.5"
+        ]
+      },
+      {
+        "elapsed_s": 94.165,
+        "processes": [
+          "16636 103292  53.4",
+          "16775 499316   2.3"
+        ]
+      },
+      {
+        "elapsed_s": 96.2,
+        "processes": [
+          "16636 105108  52.4",
+          "16775 500708   3.5"
+        ]
+      },
+      {
+        "elapsed_s": 98.232,
+        "processes": [
+          "16636 104312  51.8",
+          "16775 514072   8.6"
+        ]
+      },
+      {
+        "elapsed_s": 100.282,
+        "processes": [
+          "16636 101244  27.3",
+          "16775 379512  12.6"
+        ]
+      },
+      {
+        "elapsed_s": 102.316,
+        "processes": [
+          "16636 107916  60.2",
+          "16775 397732   3.5"
+        ]
+      },
+      {
+        "elapsed_s": 104.353,
+        "processes": [
+          "16636 106732  43.2",
+          "16775 460592   4.3"
+        ]
+      },
+      {
+        "elapsed_s": 106.444,
+        "processes": [
+          "16636 105060  34.1",
+          "16775 426088   7.8"
+        ]
+      },
+      {
+        "elapsed_s": 108.495,
+        "processes": [
+          "16636  96060  74.3",
+          "16775 381780  10.1"
+        ]
+      },
+      {
+        "elapsed_s": 110.551,
+        "processes": [
+          "16636  93160  45.2",
+          "16775 386740  69.0"
+        ]
+      },
+      {
+        "elapsed_s": 112.585,
+        "processes": [
+          "16636  97736  60.2",
+          "16775 390928   3.7"
+        ]
+      },
+      {
+        "elapsed_s": 114.615,
+        "processes": [
+          "16636  98948  51.8",
+          "16775 419624   3.5"
+        ]
+      },
+      {
+        "elapsed_s": 116.646,
+        "processes": [
+          "16636  99552  37.7",
+          "16775 461428   8.4"
+        ]
+      },
+      {
+        "elapsed_s": 118.7,
+        "processes": [
+          "16636  98744  57.2",
+          "16775 483992  26.8"
+        ]
+      },
+      {
+        "elapsed_s": 120.74,
+        "processes": [
+          "16636  95572  50.8",
+          "16775 446824  56.7"
+        ]
+      },
+      {
+        "elapsed_s": 122.775,
+        "processes": [
+          "16636  98068  46.8",
+          "16775 514588  39.7"
+        ]
+      },
+      {
+        "elapsed_s": 124.822,
+        "processes": [
+          "16636  48212  59.0",
+          "16775 438952   7.3"
+        ]
+      },
+      {
+        "elapsed_s": 126.854,
+        "processes": [
+          "16636  55684  54.4",
+          "16775 401868   0.1"
+        ]
+      },
+      {
+        "elapsed_s": 128.887,
+        "processes": [
+          "16636 102324  41.2",
+          "16775 376472   0.0"
+        ]
+      },
+      {
+        "elapsed_s": 130.919,
+        "processes": [
+          "16636  91820   0.0",
+          "16775 330764   0.4"
+        ]
+      }
+    ]
+  },
+  {
+    "case": {
+      "name": "stress_500",
+      "users": 500,
+      "ramp": 1,
+      "loops": 2,
+      "port": 8020,
+      "model": "stress"
+    },
+    "command": [
+      "java",
+      "-Xms128m",
+      "-Xmx512m",
+      "-Xss256k",
+      "-Djava.awt.headless=true",
+      "-jar",
+      "/tmp/apache-jmeter-5.6.3/bin/ApacheJMeter.jar",
+      "-n",
+      "-t",
+      "/Users/admin/kp4/docs/load_testing/plans/stress_500.jmx",
+      "-l",
+      "/Users/admin/kp4/docs/load_testing/results/stress_500.jtl",
+      "-j",
+      "/Users/admin/kp4/docs/load_testing/results/stress_500.log",
+      "-Jjmeter.save.saveservice.thread_counts=true",
+      "-Jjmeter.save.saveservice.hostname=false",
+      "-Jsummariser.interval=10"
+    ],
+    "returncode": 0,
+    "interrupted": false,
+    "wall_seconds": 18.321,
+    "resource_observations": [
+      {
+        "elapsed_s": 0.03,
+        "processes": [
+          "16636  91820   0.0",
+          "16961   1584   2.5"
+        ]
+      },
+      {
+        "elapsed_s": 2.098,
+        "processes": [
+          "16636  91820   0.0",
+          "16961 123548 111.7"
+        ]
+      },
+      {
+        "elapsed_s": 4.135,
+        "processes": [
+          "16636  90724  16.3",
+          "16961 251348 126.6"
+        ]
+      },
+      {
+        "elapsed_s": 6.166,
+        "processes": [
+          "16636  91664  43.8",
+          "16961 236016  48.2"
+        ]
+      },
+      {
+        "elapsed_s": 8.2,
+        "processes": [
+          "16636  93344  64.3",
+          "16961 256552  72.3"
+        ]
+      },
+      {
+        "elapsed_s": 10.239,
+        "processes": [
+          "16636  89512  48.4",
+          "16961 277840  25.9"
+        ]
+      },
+      {
+        "elapsed_s": 12.267,
+        "processes": [
+          "16636  95968  45.2",
+          "16961 276276  15.9"
+        ]
+      },
+      {
+        "elapsed_s": 14.295,
+        "processes": [
+          "16636  95888  28.3",
+          "16961 280464   2.5"
+        ]
+      },
+      {
+        "elapsed_s": 16.317,
+        "processes": [
+          "16636  89068   0.0",
+          "16961 264120   1.8"
+        ]
+      }
+    ]
+  },
+  {
+    "case": {
+      "name": "volume_100",
+      "users": 100,
+      "ramp": 3,
+      "loops": 1,
+      "port": 8021,
+      "model": "volume"
+    },
+    "command": [
+      "java",
+      "-Xms128m",
+      "-Xmx512m",
+      "-Xss256k",
+      "-Djava.awt.headless=true",
+      "-jar",
+      "/tmp/apache-jmeter-5.6.3/bin/ApacheJMeter.jar",
+      "-n",
+      "-t",
+      "/Users/admin/kp4/docs/load_testing/plans/volume_100.jmx",
+      "-l",
+      "/Users/admin/kp4/docs/load_testing/results/volume_100.jtl",
+      "-j",
+      "/Users/admin/kp4/docs/load_testing/results/volume_100.log",
+      "-Jjmeter.save.saveservice.thread_counts=true",
+      "-Jjmeter.save.saveservice.hostname=false",
+      "-Jsummariser.interval=10"
+    ],
+    "returncode": 0,
+    "interrupted": false,
+    "wall_seconds": 8.108,
+    "resource_observations": [
+      {
+        "elapsed_s": 0.027,
+        "processes": [
+          "16639   4800   0.0",
+          "16973   1720   0.0"
+        ]
+      },
+      {
+        "elapsed_s": 2.056,
+        "processes": [
+          "16639  25372  31.1",
+          "16973 148440  97.8"
+        ]
+      },
+      {
+        "elapsed_s": 4.084,
+        "processes": [
+          "16639 121416  75.4",
+          "16973 134328  22.7"
+        ]
+      },
+      {
+        "elapsed_s": 6.107,
+        "processes": [
+          "16639  83560  18.4",
+          "16973 131248   3.9"
+        ]
+      }
+    ]
+  },
+  {
+    "case": {
+      "name": "control_1",
+      "users": 1,
+      "ramp": 1,
+      "loops": 20,
+      "port": 8020,
+      "model": "control"
+    },
+    "command": [
+      "java",
+      "-Xms128m",
+      "-Xmx512m",
+      "-Xss256k",
+      "-Djava.awt.headless=true",
+      "-jar",
+      "/tmp/apache-jmeter-5.6.3/bin/ApacheJMeter.jar",
+      "-n",
+      "-t",
+      "/Users/admin/kp4/docs/load_testing/plans/control_1.jmx",
+      "-l",
+      "/Users/admin/kp4/docs/load_testing/results/control_1.jtl",
+      "-j",
+      "/Users/admin/kp4/docs/load_testing/results/control_1.log",
+      "-Jjmeter.save.saveservice.thread_counts=true",
+      "-Jjmeter.save.saveservice.hostname=false",
+      "-Jsummariser.interval=10"
+    ],
+    "returncode": 0,
+    "interrupted": false,
+    "wall_seconds": 6.072,
+    "resource_observations": [
+      {
+        "elapsed_s": 0.024,
+        "processes": [
+          "16636  26820   0.7",
+          "16988   1708   0.0"
+        ]
+      },
+      {
+        "elapsed_s": 2.047,
+        "processes": [
+          "16636  26820   0.0",
+          "16988 130052 200.8"
+        ]
+      },
+      {
+        "elapsed_s": 4.07,
+        "processes": [
+          "16636  79488   0.2",
+          "16988 148768   2.1"
+        ]
+      }
+    ]
+  }
+]
