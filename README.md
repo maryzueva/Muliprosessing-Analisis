@@ -293,3 +293,33 @@ python -m web_ui --port 8000
 `WorkerPool.snapshot()` повертає такий самий поточний знімок. Callback виконується
 в координаторі, його exception видимий caller-у після cleanup пулу; це не CPU
 telemetry. Чинні `AudioPacket` і `SignalPacket` schema 1 не змінено.
+
+
+## API та практична робота № 7 (Postman)
+
+`docs/api_testing/` містить Postman v2.1 колекцію з 17 запитів, безсекретний
+відкритий environment, документацію у description запитів та протокол.
+
+```sh
+python docs/api_testing/start_server.py
+```
+
+Окремий API працює на `http://127.0.0.1:8010`. Навчальна БД і приватний
+Postman environment — в ignored `.mlt-web/postman/`; helper створює випадковий
+пароль. Для звичайного сервера пароль можна задати через `MLT_API_PASSWORD`
+до запуску (`MLT_API_USERNAME` за замовчуванням `operator`). Без password env
+login повертає503; існуючий same-origin UI продовжує працювати.
+
+Нові endpoints: `POST /api/auth/login`, `GET /api/auth/me`,
+`PATCH /api/runs/<run_id>`, `DELETE /api/runs/<run_id>`. Bearer-токен захищає
+identity/PATCH/DELETE, діє3600с та лише до рестарту сервера. Історичні GET
+перегляду доступні на loopback. POST без браузерного Origin потребує чинного
+токена. Це локальна модель одного оператора, без multi-user ownership.
+
+PATCH змінює лише `title` (≤120) та `note` (≤2000 символів), у додатковій
+`run_metadata` таблиці; числові параметри/результати залишаються immutable.
+Це сумісне доповнення SQLite schema1, існуючі БД відкриваються без ручної
+міграції. DELETE каскадно прибирає terminal run та managed NPZ; під час активної
+обробки повертає409. Звичайний staging failure відкочує SQL і повертає файли;
+аварія або cleanup failure після commit можуть залишити quarantined файли.
+Вихідні WAV не видаляються. Повні команди — `docs/api_testing/README.md`.

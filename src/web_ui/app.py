@@ -16,6 +16,7 @@ from audio_contracts import FileJob
 from batch_proc import iter_batch
 from result_store import ResultStore
 from signal_proc import FilterConfig
+from .auth import configure_auth
 
 
 def create_app(data_dir: str | Path = ".mlt-web") -> Flask:
@@ -30,6 +31,7 @@ def create_app(data_dir: str | Path = ".mlt-web") -> Flask:
         pass
     state_lock, run_lock = Lock(), Lock()
     live: dict[str, dict] = {}
+    identity, protected = configure_auth(app)
 
     @app.before_request
     def local_only():
@@ -37,6 +39,10 @@ def create_app(data_dir: str | Path = ".mlt-web") -> Flask:
             return jsonify(error="Доступ дозволено лише з цього комп’ютера."), 403
         if request.method not in ("GET", "HEAD", "OPTIONS"):
             origin = request.headers.get("Origin")
+            # Non-browser clients may omit Origin for login or with a valid token.
+            if origin is None and (request.endpoint in ("login", "update_run", "delete_run")
+                                   or identity() is not None):
+                return None
             expected = urlsplit(request.host_url)
             supplied = urlsplit(origin or "")
             if (supplied.scheme, supplied.netloc) != (expected.scheme, expected.netloc):
@@ -193,4 +199,35 @@ def create_app(data_dir: str | Path = ".mlt-web") -> Flask:
                            "order": packet.filter_config.order},
                        bin_width_hz=packet.spectrum.bin_width_hz, spectrum_bin_count=len(frequencies),
                        channels=channels)
+
+    @app.patch("/api/runs/<run_id>")
+    @protected
+    def update_run(run_id):
+        data = request.get_json()
+        try:
+            with ResultStore(database) as store:
+                run = store.update_run(run_id, data)
+        except KeyError:
+            return jsonify(error="Запуск не знайдено."), 404
+        except ValueError as error:
+            return jsonify(error=str(error)), 400
+        return jsonify(run=run)
+
+    @app.delete("/api/runs/<run_id>")
+    @protected
+    def delete_run(run_id):
+        if not run_lock.acquire(blocking=False):
+            return jsonify(error="Дочекайтеся завершення поточного запуску."), 409
+        try:
+            with ResultStore(database) as store:
+                store.delete_run(run_id)
+        except KeyError:
+            return jsonify(error="Запуск не знайдено."), 404
+        except ValueError as error:
+            return jsonify(error=str(error)), 409
+        finally:
+            run_lock.release()
+        with state_lock:
+            live.pop(run_id, None)
+        return "", 204
     return app

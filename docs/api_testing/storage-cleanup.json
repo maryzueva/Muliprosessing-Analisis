@@ -1,0 +1,11 @@
+{
+  "row_counts": {
+    "analysis_run": 0,
+    "file_result": 0,
+    "spectral_peak": 0,
+    "run_metadata": 0
+  },
+  "remaining_managed_npz": 0,
+  "remaining_quarantine_directories": 0,
+  "fixture_matches_original": true
+}

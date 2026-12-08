@@ -3,7 +3,7 @@
 Тести навмисно залишені компактними: перевіряються основні сценарії, потрібні
 для модуля MLT-4, без великої кількості рідкісних крайових випадків.
 
-У наборі **45 pytest-перевірок**:
+У наборі **48 host pytest-перевірок**:
 - 6 перевірок читання WAV у `test_audio_io.py`;
 - 2 перевірки консольного запуску в `test_audio_io_cli.py`;
 - 10 наявних перевірок математичного модуля MLT-5 у `test_signal_proc.py`.
@@ -176,3 +176,12 @@ MLT_WEB_TESTS=1 python -m pytest test/test_web_ui.py -v
 Тести самостійно запускають локальний сервер і створюють тимчасові WAV/SQLite.
 Скриншоти, traces і протокол: `docs/web_testing/`. Докладні команди запису
 Codegen та replay наведено у `docs/web_testing/README.md`.
+
+
+## API lifecycle / Postman
+
+`test_run_management.py` додає три перевірки сховища: labels/reopen/delete cascade
+без зміни вихідного WAV; заборона видалення running та невалідних PATCH;
+відновлення SQL і staged NPZ після змодельованої файлової помилки.
+Саме HTTP-тестування виконує Postman-колекція `docs/api_testing/collection.json`:
+17 requests, включно з authentication→create→read→PATCH→verify→DELETE→404.

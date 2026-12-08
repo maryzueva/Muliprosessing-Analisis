@@ -1,0 +1,302 @@
+ЗВІТ З ПРАКТИЧНОЇ РОБОТИ № 7
+
+Тема: Функціональне тестування API вебсервісу засобами Postman.
+
+1. Мета та призначення API
+
+Перевірити HTTP API командного проекту багатопроцесного аналізу WAV-аудіо. API приймає файли, запускає читання, фільтрацію та FFT, повертає спектр і домінуючі частоти, зберігає історію в SQLite. Для тестування життєвого циклу додано автентифікацію оператора, оновлення назви/примітки та видалення запуску аналізу.
+
+08.12.2026: macOS 15.8.3, Python 3.13.7, Flask 3.1.3, Postman Desktop 12.40.1, Postman CLI 1.97.3. Base URL: http://127.0.0.1:8010. Використано окрему навчальну SQLite; числові результати створює реальна WAV/DSP реалізація.
+
+2. Формат даних та автентифікація
+
+Запити входу та PATCH використовують application/json. WAV передається як multipart/form-data: files, workers, filter, cutoff. Відповіді мають формат JSON, за винятком DELETE 204 без тіла. Частоти подано в герцах, тривалість — у секундах; канали індексуються з нуля. Source ID та run_id забезпечують кореляцію результатів.
+
+POST /api/auth/login видає підписаний Bearer-токен на 3600 с. Захищені /api/auth/me, PATCH та DELETE. Існуючі GET для перегляду доступні на loopback; POST без Origin потребує токена, а браузерний POST — точного same-origin Origin. Це локальна модель одного оператора. Пароль сервера задається через MLT_API_PASSWORD; експортований environment не містить пароля або токена. Токен інвалідовується після перезапуску сервера.
+
+POST /api/auth/login
+Content-Type: application/json
+{"username":"{{username}}","password":"{{password}}"}
+
+PATCH /api/runs/{{run_id}}
+Authorization: Bearer {{access_token}}
+Content-Type: application/json
+{"title":"Postman lifecycle","note":"Verified in Collection Runner"}
+
+3. Таблиця ендпоінтів
+
+Метод та endpoint | Параметри, призначення й очікувані статуси
+POST /api/auth/login | JSON username/password (рядки). Вхід. 200 токен;400 поля;401 credentials;415 non-JSON;503 пароль не налаштовано.
+GET /api/auth/me | Bearer. Перевірка username/role. 200;401 відсутній або нечинний токен.
+POST /api/runs | multipart files:1–32 WAV, body≤64MiB; workers:1–4; filter:none/lowpass/highpass; cutoff:Hz. 202 run_id;400 параметри;403 Origin;409 активний run;413 body limit.
+GET /api/runs | Без параметрів. Історія до50 запусків, новіші першими. 200 {runs:[...]}.
+GET /api/runs/{run_id} | Path run_id. Run, results, workers, files; status=running/completed/failed. 200;404 unknown.
+GET /api/results/{result_id} | Integer path ID. Metadata, filter/null, channels/points/peaks або file error. 200;404 unknown;500 artifact failure.
+PATCH /api/runs/{run_id} | Bearer; JSON title≤120, note≤2000 символів, принаймні одне поле. Числові параметри незмінні. 200 {run};400 validation;401 auth;404 unknown;415 non-JSON.
+DELETE /api/runs/{run_id} | Bearer; path ID. Terminal run, metadata, дочірні результати/піки й managed NPZ. 204;401 auth;404 unknown;409 активна обробка або invalid artifact.
+
+Для всіх маршрутів діють loopback/trusted-host та Origin-обмеження (403/400 залежно від перевірки), no-store і X-Content-Type-Options: nosniff. Перевірка цих заголовків включена в collection-level post-response script.
+
+4. Колекція та наскрізний сценарій
+
+Колекція містить 17 упорядкованих запитів. Спільний Bearer auth успадковується з колекції; негативні перевірки явно використовують No Auth. Після входу токен зберігається у тимчасовій pm.variables. Так само між запитами передаються run_id та result_id. Файл stereo.wav: PCM16, 8000 Гц, 1 с, два канали з тонами 440/880 Гц.
+
+Крок | Дія та результат
+01 Unauthorized identity | GET /api/auth/me
+02 Invalid credentials | POST /api/auth/login
+03 Authenticate operator | POST /api/auth/login
+04 Authenticated identity | GET /api/auth/me
+05 Create WAV analysis | POST /api/runs
+06 Wait for analysis | GET /api/runs/{{run_id}}
+07 Read numerical result | GET /api/results/{{result_id}}
+08 Reject unauthenticated update | PATCH /api/runs/{{run_id}}
+09 Reject immutable field | PATCH /api/runs/{{run_id}}
+10 Update run labels | PATCH /api/runs/{{run_id}}
+11 Verify persisted update | GET /api/runs/{{run_id}}
+12 Reject unauthenticated deletion | DELETE /api/runs/{{run_id}}
+13 Delete analysis | DELETE /api/runs/{{run_id}}
+14 Verify run deleted | GET /api/runs/{{run_id}}
+15 Verify child deleted | GET /api/results/{{result_id}}
+16 Verify history excludes run | GET /api/runs
+17 Repeat deletion | DELETE /api/runs/{{run_id}}
+
+Життєвий цикл: автентифікація → створення → GET до completed → читання результату → PATCH labels → окремий GET із перевіркою збереженої зміни → DELETE → 404 для run і child result → відсутність в історії. Поле worker_count та піки після PATCH перевіряються як незмінні. Опитування обмежене 60 спробами з паузою 300 мс; повторні HTTP-запити збільшують лічильник виконання порівняно з 17 елементами колекції.
+
+5. Автоматизовані перевірки Postman
+
+Категорія | Реалізація
+Статус | pm.response.to.have.status:200/202/204/400/401/404.
+Заголовки | Content-Type: application/json; Cache-Control:no-store; X-Content-Type-Options:nosniff; WWW-Authenticate:Bearer для401.
+Структура JSON | pm.response.to.have.jsonSchema: required fields, object/array, additionalProperties та pattern run_id.
+Типи | integer для expires_in/rate/count, number для duration/amplitude, string для labels/identity, array для channels/points/peaks.
+Значення | 8000 Гц,1с,2 канали,440/880Гц, амплітуда0,6±0,002; точні title/note; після DELETE —404 та порожній body204.
+Негативні сценарії | Неправильний пароль, відсутній токен для identity/PATCH/DELETE, спроба змінити immutable поле; повторний DELETE404.
+
+Спільний collection-level post-response script:
+
+pm.test("No MIME sniffing",
+()=>pm.expect(pm.response.headers.get("X-Content-Type-Options")).to.eql("nosniff"));
+pm.test("Sensitive data not cached",
+()=>pm.expect(pm.response.headers.get("Cache-Control")).to.eql("no-store"));
+if(pm.response.code!==204){
+  pm.test("JSON Content-Type",
+  ()=>pm.expect(pm.response.headers.get("Content-Type")).to.include("application/json"));
+}
+
+Нижче наведено ключові scripts із перенесенням довгих рядків; повний виконуваний оригінал усіх 17 запитів міститься в collection.json.
+
+03 Authenticate operator — POST
+
+pm.test("Status 200",
+() => pm.response.to.have.status(200));
+const data=pm.response.json();
+pm.test("Token JSON schema",
+()=>pm.response.to.have.jsonSchema({
+  type:"object",
+  required:["access_token",
+  "token_type",
+  "expires_in"],
+  additionalProperties:false,
+  properties:{
+    access_token:{
+      type:"string",
+      minLength:20
+    }
+    ,
+    token_type:{
+      enum:["Bearer"]
+    }
+    ,
+    expires_in:{
+      type:"integer",
+      const:3600
+    }
+  }
+}
+));
+pm.variables.set("access_token",
+data.access_token);
+
+07 Read numerical result — GET
+
+pm.test("Status 200",
+() => pm.response.to.have.status(200));
+const d=pm.response.json();
+pm.test("Numerical result schema",
+()=>pm.response.to.have.jsonSchema({
+  type:"object",
+  required:["status",
+  "source_name",
+  "sample_rate_hz",
+  "duration_seconds",
+  "channel_count",
+  "channels"],
+  properties:{
+    status:{
+      enum:["succeeded"]
+    }
+    ,
+    source_name:{
+      type:"string"
+    }
+    ,
+    sample_rate_hz:{
+      type:"integer"
+    }
+    ,
+    duration_seconds:{
+      type:"number"
+    }
+    ,
+    channel_count:{
+      type:"integer"
+    }
+    ,
+    channels:{
+      type:"array",
+      minItems:2
+    }
+  }
+}
+));
+pm.test("Fixture metadata values",
+()=>{
+  pm.expect(d.source_name).to.eql("stereo.wav");
+  pm.expect(d.sample_rate_hz).to.eql(8000);
+  pm.expect(d.duration_seconds).to.eql(1);
+  pm.expect(d.channel_count).to.eql(2);
+  pm.expect(d.filter).to.eql(null);
+}
+);
+pm.test("Per-channel spectral values and types",
+()=>{
+  [440,
+  880].forEach((hz,
+  i)=>{
+    pm.expect(d.channels[i].channel_index).to.eql(i);
+    pm.expect(d.channels[i].peaks[0].frequency_hz).to.eql(hz);
+    pm.expect(d.channels[i].peaks[0].amplitude).to.be.a("number");
+    pm.expect(d.channels[i].points[0]).to.have.lengthOf(2);
+  }
+  );
+  pm.expect(d.channels[0].peaks[0].amplitude).to.be.closeTo(0.6,
+  0.002);
+}
+);
+
+10 Update run labels — PATCH
+
+pm.test("Status 200",
+() => pm.response.to.have.status(200));
+const r=pm.response.json().run;
+pm.test("Updated labels",
+()=>{
+  pm.expect(r.title).to.eql("Postman lifecycle");
+  pm.expect(r.note).to.eql("Verified in Collection Runner");
+  pm.expect(r.run_id).to.eql(pm.variables.get("run_id"));
+  pm.expect(r.worker_count).to.eql(1);
+  pm.expect(r.status).to.eql("completed");
+}
+);
+
+11 Verify persisted update — GET
+
+pm.test("Status 200",
+() => pm.response.to.have.status(200));
+const d=pm.response.json();
+pm.test("Persisted labels and unchanged result",
+()=>{
+  pm.expect(d.run.title).to.eql("Postman lifecycle");
+  pm.expect(d.run.note).to.eql("Verified in Collection Runner");
+  pm.expect(d.results[0].result_id).to.eql(Number(pm.variables.get("result_id")));
+  pm.expect(d.results[0].peaks[0].frequency_hz).to.eql(440);
+}
+);
+
+13 Delete analysis — DELETE
+
+pm.test("Status 204",
+() => pm.response.to.have.status(204));
+pm.test("Empty deletion response",
+()=>pm.expect(pm.response.text()).to.eql(""));
+
+14 Verify run deleted — GET
+
+pm.test("Status 404",
+() => pm.response.to.have.status(404));
+pm.test("Error JSON schema",
+() => pm.response.to.have.jsonSchema({
+  type:"object",
+  required:["error"],
+  properties:{
+    error:{
+      type:"string",
+      minLength:1
+    }
+  }
+  ,
+  additionalProperties:false
+}
+));
+
+6. Виконання через Collection Runner
+
+Колекцію імпортовано в Postman, обрано environment, working directory docs/api_testing, Functional → Local, 1 iteration. Пароль установлено лише в local/session value; тимчасові значення та response bodies після run не зберігаються. Графічний Collection Runner: 137 passed,0 failed,0 errors; тривалість5,322с. Докази: runner-observation.txt та справжні скриншоти центральної панелі Postman.
+
+[runner-config.png] Рисунок 1 — Postman Collection Runner: колекція, environment, локальний функціональний запуск.
+
+[runner-result.png] Рисунок 2 — Фактичний результат Collection Runner.
+
+Додатковий запуск тієї самої колекції через офіційний Postman CLI: 24 HTTP requests, 131 assertions,0 failed;1 iteration,3,1с. CLI запущено локально без report-events. Різниця лічильників між GUI та CLI спричинена кількістю опитувань асинхронної обробки.
+
+cd docs/api_testing
+/tmp/kp4-postman-cli/postman-cli collection run collection.json \
+  -e ../../.mlt-web/postman/local.environment.json \
+  --working-dir /Users/admin/kp4/docs/api_testing \
+  --no-insecure-file-read --no-report-events \
+  --output /tmp/kp4-postman-run-final > cli-run.txt 2>&1
+
+Фрагмент фактичного CLI-підсумку:
+
+|                         |           executed |             failed |
+--------------------------+--------------------+---------------------
+|              iterations |                  1 |                  0 |
+--------------------------+--------------------+---------------------
+|                requests |                 24 |                  0 |
+--------------------------+--------------------+---------------------
+|            test-scripts |                 48 |                  0 |
+--------------------------+--------------------+---------------------
+|      prerequest-scripts |                  0 |                  0 |
+--------------------------+--------------------+---------------------
+|              assertions |                131 |                  0 |
+---------------------------------------------------------------------
+| total run duration: 3.1 s                                         |
+---------------------------------------------------------------------
+| total data received: 106.79 KB (approx)                           |
+---------------------------------------------------------------------
+| average response time: 11 ms [min: 4 ms, max: 46 ms, s.d.: 11 ms] |
+---------------------------------------------------------------------
+
+7. Документація засобами Postman
+
+У native Postman-колекції заповнено description колекції та кожного request: призначення API, формати, auth, поля/одиниці, статуси й обмеження. Вбудоване View complete documentation формує документацію з цих описів. Скриншот нижче отримано саме в Postman; публікація документації на зовнішньому сайті для цієї роботи не виконувалася. collection.json переносить документацію разом із запитами та автоматизованими перевірками.
+
+[postman-documentation.png] Рисунок 3 — Документація API у Postman.
+
+8. Додаткові перевірки та висновок
+
+Фінальний host suite:48 passed,1 skipped in32.10s (браузерний suite залишається явним opt-in). Три перевірки керування сховищем: 3 passed in1.85s. Підтверджено збереження labels після reopen, незмінність FFT, cascade SQL/NPZ, заборону running delete та rollback після staging failure. Після Postman-сценаріїв таблиці навчальної БД порожні, NPZ/quarantine відсутні, fixture WAV не змінено (storage-cleanup.json). Compileall і git diff --check пройшли.
+
+API відповідає функціоналу командного проекту: ресурсом є справжній запуск аналізу WAV з реальними FFT-результатами у SQLite/NPZ. Продемонстровано GET, POST, PATCH і DELETE, автентифікацію та повний життєвий цикл ресурсу. Результати Collection Runner і CLI наведені за фактичними запусками; тривалість прогону не є benchmark продуктивності системи.
+
+Межа реалізації: локальний оператор без багатокористувацького розподілу прав. SQLite і файлове сховище не мають спільної crash-atomic транзакції; звичайна помилка staging відновлює файли й SQL, але аварійне завершення або помилка cleanup після commit можуть залишити quarantined артефакти. Вихідний WAV не видаляється.
+
+Джерела
+
+Postman, Configure and start a collection run: https://learning.postman.com/docs/tests-and-scripts/running-collections/intro-to-collection-runs/configure-collection-run/
+
+Postman CLI: https://learning.postman.com/docs/postman-cli/postman-cli-run-collection
+
+Postman variables: https://learning.postman.com/docs/use/send-requests/variables/variables
+
+Код та докази: src/web_ui/, src/result_store/, docs/api_testing/, test/test_run_management.py.

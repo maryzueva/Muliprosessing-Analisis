@@ -1,0 +1,272 @@
+Running your collection...
+Generating run output...
+  ↳ /tmp/kp4-postman-run-final
+postman
+
+MLT · Analysis API lifecycle · Practical 7
+
+Root 01 Unauthorized identity
+
+  GET http://127.0.0.1:8010/api/auth/me [401 UNAUTHORIZED, 559 B, 18 ms]
+  Pass  No MIME sniffing
+  Pass  Sensitive data not cached
+  Pass  JSON Content-Type
+  Pass  Status 401
+  Pass  Error JSON schema
+  Pass  Bearer challenge
+
+Root 02 Invalid credentials
+
+  POST http://127.0.0.1:8010/api/auth/login [401 UNAUTHORIZED, 559 B, 5 ms]
+  Pass  No MIME sniffing
+  Pass  Sensitive data not cached
+  Pass  JSON Content-Type
+  Pass  Status 401
+  Pass  Error JSON schema
+
+Root 03 Authenticate operator
+
+  POST http://127.0.0.1:8010/api/auth/login [200 OK, 505 B, 6 ms]
+  Pass  No MIME sniffing
+  Pass  Sensitive data not cached
+  Pass  JSON Content-Type
+  Pass  Status 200
+  Pass  Token JSON schema
+
+Root 04 Authenticated identity
+
+  GET http://127.0.0.1:8010/api/auth/me [200 OK, 427 B, 4 ms]
+  Pass  No MIME sniffing
+  Pass  Sensitive data not cached
+  Pass  JSON Content-Type
+  Pass  Status 200
+  Pass  Authenticated operator
+
+Root 05 Create WAV analysis
+
+  POST http://127.0.0.1:8010/api/runs [202 ACCEPTED, 437 B, 42 ms]
+  Pass  No MIME sniffing
+  Pass  Sensitive data not cached
+  Pass  JSON Content-Type
+  Pass  Status 202
+  Pass  Created run identifier
+
+Root 06 Wait for analysis
+
+  GET http://127.0.0.1:8010/api/runs/eca5cf1a14454a7ba6888d95a63f186a [200 OK, 1.03 KB, 29 ms]
+  Pass  No MIME sniffing
+  Pass  Sensitive data not cached
+  Pass  JSON Content-Type
+  Pass  Status 200
+  Pass  Run response schema
+  Pass  Correlated resource
+
+Attempting to set next request to 06 Wait for analysis
+
+Root 06 Wait for analysis
+
+  GET http://127.0.0.1:8010/api/runs/eca5cf1a14454a7ba6888d95a63f186a [200 OK, 1.03 KB, 6 ms]
+  Pass  No MIME sniffing
+  Pass  Sensitive data not cached
+  Pass  JSON Content-Type
+  Pass  Status 200
+  Pass  Run response schema
+  Pass  Correlated resource
+
+Attempting to set next request to 06 Wait for analysis
+
+Root 06 Wait for analysis
+
+  GET http://127.0.0.1:8010/api/runs/eca5cf1a14454a7ba6888d95a63f186a [200 OK, 1.03 KB, 6 ms]
+  Pass  No MIME sniffing
+  Pass  Sensitive data not cached
+  Pass  JSON Content-Type
+  Pass  Status 200
+  Pass  Run response schema
+  Pass  Correlated resource
+
+Attempting to set next request to 06 Wait for analysis
+
+Root 06 Wait for analysis
+
+  GET http://127.0.0.1:8010/api/runs/eca5cf1a14454a7ba6888d95a63f186a [200 OK, 1.03 KB, 6 ms]
+  Pass  No MIME sniffing
+  Pass  Sensitive data not cached
+  Pass  JSON Content-Type
+  Pass  Status 200
+  Pass  Run response schema
+  Pass  Correlated resource
+
+Attempting to set next request to 06 Wait for analysis
+
+Root 06 Wait for analysis
+
+  GET http://127.0.0.1:8010/api/runs/eca5cf1a14454a7ba6888d95a63f186a [200 OK, 1.03 KB, 6 ms]
+  Pass  No MIME sniffing
+  Pass  Sensitive data not cached
+  Pass  JSON Content-Type
+  Pass  Status 200
+  Pass  Run response schema
+  Pass  Correlated resource
+
+Attempting to set next request to 06 Wait for analysis
+
+Root 06 Wait for analysis
+
+  GET http://127.0.0.1:8010/api/runs/eca5cf1a14454a7ba6888d95a63f186a [200 OK, 1.03 KB, 9 ms]
+  Pass  No MIME sniffing
+  Pass  Sensitive data not cached
+  Pass  JSON Content-Type
+  Pass  Status 200
+  Pass  Run response schema
+  Pass  Correlated resource
+
+Attempting to set next request to 06 Wait for analysis
+
+Root 06 Wait for analysis
+
+  GET http://127.0.0.1:8010/api/runs/eca5cf1a14454a7ba6888d95a63f186a [200 OK, 1.54 KB, 7 ms]
+  Pass  No MIME sniffing
+  Pass  Sensitive data not cached
+  Pass  JSON Content-Type
+  Pass  Status 200
+  Pass  Run response schema
+  Pass  Correlated resource
+
+Attempting to set next request to 06 Wait for analysis
+
+Root 06 Wait for analysis
+
+  GET http://127.0.0.1:8010/api/runs/eca5cf1a14454a7ba6888d95a63f186a [200 OK, 1.57 KB, 14 ms]
+  Pass  No MIME sniffing
+  Pass  Sensitive data not cached
+  Pass  JSON Content-Type
+  Pass  Status 200
+  Pass  Run response schema
+  Pass  Correlated resource
+  Pass  Analysis completed successfully
+
+Root 07 Read numerical result
+
+  GET http://127.0.0.1:8010/api/results/1 [200 OK, 98.05 KB, 46 ms]
+  Pass  No MIME sniffing
+  Pass  Sensitive data not cached
+  Pass  JSON Content-Type
+  Pass  Status 200
+  Pass  Numerical result schema
+  Pass  Fixture metadata values
+  Pass  Per-channel spectral values and types
+
+Root 08 Reject unauthenticated update
+
+  PATCH http://127.0.0.1:8010/api/runs/eca5cf1a14454a7ba6888d95a63f186a [401 UNAUTHORIZED, 559 B, 8 ms]
+  Pass  No MIME sniffing
+  Pass  Sensitive data not cached
+  Pass  JSON Content-Type
+  Pass  Status 401
+  Pass  Error JSON schema
+
+Root 09 Reject immutable field
+
+  PATCH http://127.0.0.1:8010/api/runs/eca5cf1a14454a7ba6888d95a63f186a [400 BAD REQUEST, 437 B, 6 ms]
+  Pass  No MIME sniffing
+  Pass  Sensitive data not cached
+  Pass  JSON Content-Type
+  Pass  Status 400
+  Pass  Error JSON schema
+
+Root 10 Update run labels
+
+  PATCH http://127.0.0.1:8010/api/runs/eca5cf1a14454a7ba6888d95a63f186a [200 OK, 897 B, 8 ms]
+  Pass  No MIME sniffing
+  Pass  Sensitive data not cached
+  Pass  JSON Content-Type
+  Pass  Status 200
+  Pass  Updated labels
+
+Root 11 Verify persisted update
+
+  GET http://127.0.0.1:8010/api/runs/eca5cf1a14454a7ba6888d95a63f186a [200 OK, 1.61 KB, 7 ms]
+  Pass  No MIME sniffing
+  Pass  Sensitive data not cached
+  Pass  JSON Content-Type
+  Pass  Status 200
+  Pass  Persisted labels and unchanged result
+
+Root 12 Reject unauthenticated deletion
+
+  DELETE http://127.0.0.1:8010/api/runs/eca5cf1a14454a7ba6888d95a63f186a [401 UNAUTHORIZED, 559 B, 4 ms]
+  Pass  No MIME sniffing
+  Pass  Sensitive data not cached
+  Pass  JSON Content-Type
+  Pass  Status 401
+  Pass  Error JSON schema
+
+Root 13 Delete analysis
+
+  DELETE http://127.0.0.1:8010/api/runs/eca5cf1a14454a7ba6888d95a63f186a [204 NO CONTENT, 381 B, 10 ms]
+  Pass  No MIME sniffing
+  Pass  Sensitive data not cached
+  Pass  Status 204
+  Pass  Empty deletion response
+
+Root 14 Verify run deleted
+
+  GET http://127.0.0.1:8010/api/runs/eca5cf1a14454a7ba6888d95a63f186a [404 NOT FOUND, 505 B, 11 ms]
+  Pass  No MIME sniffing
+  Pass  Sensitive data not cached
+  Pass  JSON Content-Type
+  Pass  Status 404
+  Pass  Error JSON schema
+
+Root 15 Verify child deleted
+
+  GET http://127.0.0.1:8010/api/results/1 [404 NOT FOUND, 523 B, 5 ms]
+  Pass  No MIME sniffing
+  Pass  Sensitive data not cached
+  Pass  JSON Content-Type
+  Pass  Status 404
+  Pass  Error JSON schema
+
+Root 16 Verify history excludes run
+
+  GET http://127.0.0.1:8010/api/runs [200 OK, 397 B, 10 ms]
+  Pass  No MIME sniffing
+  Pass  Sensitive data not cached
+  Pass  JSON Content-Type
+  Pass  Status 200
+  Pass  History array excludes deleted resource
+
+Root 17 Repeat deletion
+
+  DELETE http://127.0.0.1:8010/api/runs/eca5cf1a14454a7ba6888d95a63f186a [404 NOT FOUND, 505 B, 8 ms]
+  Pass  No MIME sniffing
+  Pass  Sensitive data not cached
+  Pass  JSON Content-Type
+  Pass  Status 404
+  Pass  Error JSON schema
+
+---------------------------------------------------------------------
+|                         |           executed |             failed |
+--------------------------+--------------------+---------------------
+|              iterations |                  1 |                  0 |
+--------------------------+--------------------+---------------------
+|                requests |                 24 |                  0 |
+--------------------------+--------------------+---------------------
+|            test-scripts |                 48 |                  0 |
+--------------------------+--------------------+---------------------
+|      prerequest-scripts |                  0 |                  0 |
+--------------------------+--------------------+---------------------
+|              assertions |                131 |                  0 |
+---------------------------------------------------------------------
+| total run duration: 3.1 s                                         |
+---------------------------------------------------------------------
+| total data received: 106.79 KB (approx)                           |
+---------------------------------------------------------------------
+| average response time: 11 ms [min: 4 ms, max: 46 ms, s.d.: 11 ms] |
+---------------------------------------------------------------------
+
+✓ Output generated
+  Folder: /tmp/kp4-postman-run-final
+    ↳ mlt-analysis-api-lifecycle-practical-7-2026-12-08-11-29-20.collection-run-summary.yaml
+    ↳ mlt-analysis-api-lifecycle-practical-7-2026-12-08-11-29-20.collection-run-executions.yaml

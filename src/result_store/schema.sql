@@ -20,6 +20,13 @@ CREATE TABLE IF NOT EXISTS analysis_run (
     )
 ) STRICT;
 
+-- Editable labels are separate from immutable numerical run parameters.
+CREATE TABLE IF NOT EXISTS run_metadata (
+    run_id TEXT PRIMARY KEY REFERENCES analysis_run(run_id) ON DELETE CASCADE,
+    title TEXT NOT NULL DEFAULT '' CHECK (length(title) <= 120),
+    note TEXT NOT NULL DEFAULT '' CHECK (length(note) <= 2000)
+) STRICT;
+
 CREATE TABLE IF NOT EXISTS file_result (
     result_id INTEGER PRIMARY KEY,
     run_id TEXT NOT NULL REFERENCES analysis_run(run_id) ON DELETE CASCADE,

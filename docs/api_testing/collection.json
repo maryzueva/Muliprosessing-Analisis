@@ -1,0 +1,639 @@
+{
+  "info": {
+    "name": "MLT · Analysis API lifecycle · Practical 7",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "# MLT Analysis API\n\nЛокальний HTTP API командного проекту WAV→фільтрація→FFT→піки→SQLite.\n\n## Формати\nJSON для login/PATCH і відповідей; multipart/form-data для WAV; DELETE204 без body. HTTP loopback, base_url=http://127.0.0.1:8010.\n\n## Автентифікація\nPOST /api/auth/login видає signed Bearer-токен на3600с. /api/auth/me, PATCH і DELETE захищені. Існуючі GET перегляду публічні лише на loopback; POST із браузера дозволений при точному same-origin Origin, зовнішній клієнт без Origin має надати токен. Обліковий запис один: локальний operator, не cloud identity. Пароль налаштовується MLT_API_PASSWORD.\n\n## Запуск\nІмпортувати collection.json та локальний environment, установити working directory docs/api_testing, запустити17 requests у Collection Runner послідовно,1 iteration. Детальний сценарій: authenticate→create→poll→read→PATCH→GET verify→DELETE→404/cascade/history. Poll bounded60×300мс. Запускати лише у навчальній БД, створеній start_server.py.\n\n## Помилки\nJSON {error:string};400 validation,401 authentication,403 Origin/loopback,404 absent resource,409 active run,413 body>64MiB,415 non-JSON,503 login not configured.\n\n## Межі\nНемає багатокористувацької ownership-моделі, TLS чи distributed recovery. Токени інвалідовуються при restart. Файловий cleanup не crash-atomic із SQL; після аварії може лишитися quarantined NPZ.\n\nДокументація кожного request містить поля, одиниці й статуси. Secrets не включено в цей export."
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{access_token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "run_id",
+      "value": ""
+    },
+    {
+      "key": "result_id",
+      "value": ""
+    }
+  ],
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.test(\"No MIME sniffing\",()=>pm.expect(pm.response.headers.get(\"X-Content-Type-Options\")).to.eql(\"nosniff\"));",
+          "pm.test(\"Sensitive data not cached\",()=>pm.expect(pm.response.headers.get(\"Cache-Control\")).to.eql(\"no-store\"));",
+          "if(pm.response.code!==204){pm.test(\"JSON Content-Type\",()=>pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/json\"));}"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "01 Unauthorized identity",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/auth/me",
+        "description": "Без Bearer-токена повертає 401 та WWW-Authenticate: Bearer.",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 401\", () => pm.response.to.have.status(401));",
+              "pm.test(\"Error JSON schema\", () => pm.response.to.have.jsonSchema({",
+              " type:\"object\", required:[\"error\"], properties:{error:{type:\"string\",minLength:1}}, additionalProperties:false",
+              "}));",
+              "pm.test(\"Bearer challenge\",()=>pm.expect(pm.response.headers.get(\"WWW-Authenticate\")).to.eql(\"Bearer\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 Invalid credentials",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/auth/login",
+        "description": "Неправильний пароль не створює токен: 401. Пароль навмисно некоректний.",
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"{{username}}\", \"password\": \"deliberately-incorrect\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 401\", () => pm.response.to.have.status(401));",
+              "pm.test(\"Error JSON schema\", () => pm.response.to.have.jsonSchema({",
+              " type:\"object\", required:[\"error\"], properties:{error:{type:\"string\",minLength:1}}, additionalProperties:false",
+              "}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 Authenticate operator",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/auth/login",
+        "description": "JSON username/password. 200: access_token, token_type=Bearer, expires_in=3600. Пароль береться лише з локального environment. Токен живе одну годину або до restart.",
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"{{username}}\", \"password\": \"{{password}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "const data=pm.response.json();",
+              "pm.test(\"Token JSON schema\",()=>pm.response.to.have.jsonSchema({type:\"object\",",
+              " required:[\"access_token\",\"token_type\",\"expires_in\"],additionalProperties:false,",
+              " properties:{access_token:{type:\"string\",minLength:20},token_type:{enum:[\"Bearer\"]},expires_in:{type:\"integer\",const:3600}}}));",
+              "pm.variables.set(\"access_token\",data.access_token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 Authenticated identity",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/auth/me",
+        "description": "Чинний токен: username та роль operator."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Authenticated operator\",()=>pm.expect(pm.response.json()).to.eql({username:pm.environment.get(\"username\"),role:\"operator\"}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 Create WAV analysis",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/runs",
+        "description": "multipart/form-data: files (1–32 WAV, разом≤64MiB), workers (1–4), filter (none/lowpass/highpass), cutoff (Hz для фільтра). 202 містить run_id. Обробка асинхронна. Bearer дозволяє клієнту без Origin виконати POST.",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "files",
+              "type": "file",
+              "src": "fixtures/stereo.wav"
+            },
+            {
+              "key": "workers",
+              "type": "text",
+              "value": "1"
+            },
+            {
+              "key": "filter",
+              "type": "text",
+              "value": "none"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 202\", () => pm.response.to.have.status(202));",
+              "pm.test(\"Created run identifier\",()=>pm.response.to.have.jsonSchema({type:\"object\",required:[\"run_id\"],additionalProperties:false,",
+              " properties:{run_id:{type:\"string\",pattern:\"^[a-f0-9]{32}$\"}}}));",
+              "pm.variables.set(\"run_id\",pm.response.json().run_id);",
+              "pm.variables.set(\"poll_count\",0);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 Wait for analysis",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/runs/{{run_id}}",
+        "description": "Опитування асинхронного запуску до completed. Повторюється максимум60 разів, між повторами300мс; не є вимірюванням продуктивності. 404 якщо run_id невідомий."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "const data=pm.response.json();",
+              "pm.test(\"Run response schema\",()=>pm.response.to.have.jsonSchema({type:\"object\",required:[\"run\",\"results\",\"workers\",\"files\"],",
+              " properties:{run:{type:\"object\",required:[\"run_id\",\"status\",\"expected_count\",\"completed_count\",\"title\",\"note\"],",
+              " properties:{run_id:{type:\"string\"},status:{enum:[\"running\",\"completed\",\"failed\"]},expected_count:{type:\"integer\"},completed_count:{type:\"integer\"},title:{type:\"string\"},note:{type:\"string\"}}},",
+              " results:{type:\"array\"},workers:{type:\"array\"},files:{type:\"array\"}}}));",
+              "pm.test(\"Correlated resource\",()=>pm.expect(data.run.run_id).to.eql(pm.variables.get(\"run_id\")));",
+              "const attempt=Number(pm.variables.get(\"poll_count\")||0)+1;",
+              "pm.variables.set(\"poll_count\",attempt);",
+              "if(data.run.status===\"running\" && attempt<60){",
+              " pm.execution.setNextRequest(\"06 Wait for analysis\");setTimeout(()=>{},300);",
+              "}else{",
+              " pm.test(\"Analysis completed successfully\",()=>{",
+              "  pm.expect(data.run.status).to.eql(\"completed\");",
+              "  pm.expect(data.run.expected_count).to.eql(1);pm.expect(data.run.success_count).to.eql(1);",
+              "  pm.expect(data.run.failure_count).to.eql(0);pm.expect(data.results).to.have.lengthOf(1);",
+              " });",
+              " if(data.run.status!==\"completed\"){pm.execution.setNextRequest(null);}",
+              " else {pm.variables.set(\"result_id\",data.results[0].result_id);}",
+              "}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 Read numerical result",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/results/{{result_id}}",
+        "description": "Результат окремого файла. JSON metadata, filter/null, channels із points і peaks. Hz, seconds, безрозмірна PCM-амплітуда; channels індексуються з нуля. Спектр відображення зменшений, повний FFT у NPZ. 404 unknown;500 artifact failure."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "const d=pm.response.json();",
+              "pm.test(\"Numerical result schema\",()=>pm.response.to.have.jsonSchema({type:\"object\",required:[\"status\",\"source_name\",\"sample_rate_hz\",\"duration_seconds\",\"channel_count\",\"channels\"],",
+              " properties:{status:{enum:[\"succeeded\"]},source_name:{type:\"string\"},sample_rate_hz:{type:\"integer\"},duration_seconds:{type:\"number\"},channel_count:{type:\"integer\"},channels:{type:\"array\",minItems:2}}}));",
+              "pm.test(\"Fixture metadata values\",()=>{pm.expect(d.source_name).to.eql(\"stereo.wav\");pm.expect(d.sample_rate_hz).to.eql(8000);pm.expect(d.duration_seconds).to.eql(1);pm.expect(d.channel_count).to.eql(2);pm.expect(d.filter).to.eql(null);});",
+              "pm.test(\"Per-channel spectral values and types\",()=>{",
+              " [440,880].forEach((hz,i)=>{pm.expect(d.channels[i].channel_index).to.eql(i);pm.expect(d.channels[i].peaks[0].frequency_hz).to.eql(hz);",
+              " pm.expect(d.channels[i].peaks[0].amplitude).to.be.a(\"number\");pm.expect(d.channels[i].points[0]).to.have.lengthOf(2);});",
+              " pm.expect(d.channels[0].peaks[0].amplitude).to.be.closeTo(0.6,0.002);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 Reject unauthenticated update",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/runs/{{run_id}}",
+        "description": "PATCH потребує Bearer. Відсутній токен:401; ресурс не змінюється.",
+        "auth": {
+          "type": "noauth"
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\": \"must-not-be-saved\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 401\", () => pm.response.to.have.status(401));",
+              "pm.test(\"Error JSON schema\", () => pm.response.to.have.jsonSchema({",
+              " type:\"object\", required:[\"error\"], properties:{error:{type:\"string\",minLength:1}}, additionalProperties:false",
+              "}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 Reject immutable field",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/runs/{{run_id}}",
+        "description": "Дозволено лише title≤120 та note≤2000 символів (рядки). Невідомі поля, порожній object, неправильний тип/довжина:400. Числові параметри immutable.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"worker_count\": 4}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Error JSON schema\", () => pm.response.to.have.jsonSchema({",
+              " type:\"object\", required:[\"error\"], properties:{error:{type:\"string\",minLength:1}}, additionalProperties:false",
+              "}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 Update run labels",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/runs/{{run_id}}",
+        "description": "JSON Merge-like partial update лише title/note; пропущене поле зберігається. 200 {run};400 validation;401 auth;404 unknown;415 non-JSON.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\": \"Postman lifecycle\", \"note\": \"Verified in Collection Runner\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "const r=pm.response.json().run;",
+              "pm.test(\"Updated labels\",()=>{pm.expect(r.title).to.eql(\"Postman lifecycle\");pm.expect(r.note).to.eql(\"Verified in Collection Runner\");",
+              " pm.expect(r.run_id).to.eql(pm.variables.get(\"run_id\"));pm.expect(r.worker_count).to.eql(1);pm.expect(r.status).to.eql(\"completed\");});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 Verify persisted update",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/runs/{{run_id}}",
+        "description": "Окремий GET перевіряє збережене оновлення, незмінний file result і peaks."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "const d=pm.response.json();",
+              "pm.test(\"Persisted labels and unchanged result\",()=>{pm.expect(d.run.title).to.eql(\"Postman lifecycle\");pm.expect(d.run.note).to.eql(\"Verified in Collection Runner\");",
+              " pm.expect(d.results[0].result_id).to.eql(Number(pm.variables.get(\"result_id\")));pm.expect(d.results[0].peaks[0].frequency_hz).to.eql(440);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "12 Reject unauthenticated deletion",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/runs/{{run_id}}",
+        "description": "Без токена видалення заборонене;401. Run лишається доступним.",
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 401\", () => pm.response.to.have.status(401));",
+              "pm.test(\"Error JSON schema\", () => pm.response.to.have.jsonSchema({",
+              " type:\"object\", required:[\"error\"], properties:{error:{type:\"string\",minLength:1}}, additionalProperties:false",
+              "}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "13 Delete analysis",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/runs/{{run_id}}",
+        "description": "Видаляє terminal run, metadata, file results, peaks та managed NPZ; вихідний WAV не змінюється. 204 без body;401 auth;404 unknown;409 active processing/invalid artifact. SQLite й filesystem не становлять спільну crash-atomic transaction."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 204\", () => pm.response.to.have.status(204));",
+              "pm.test(\"Empty deletion response\",()=>pm.expect(pm.response.text()).to.eql(\"\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "14 Verify run deleted",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/runs/{{run_id}}",
+        "description": "Після DELETE resource повертає404."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 404\", () => pm.response.to.have.status(404));",
+              "pm.test(\"Error JSON schema\", () => pm.response.to.have.jsonSchema({",
+              " type:\"object\", required:[\"error\"], properties:{error:{type:\"string\",minLength:1}}, additionalProperties:false",
+              "}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "15 Verify child deleted",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/results/{{result_id}}",
+        "description": "Cascade: колишній дочірній результат повертає404."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 404\", () => pm.response.to.have.status(404));",
+              "pm.test(\"Error JSON schema\", () => pm.response.to.have.jsonSchema({",
+              " type:\"object\", required:[\"error\"], properties:{error:{type:\"string\",minLength:1}}, additionalProperties:false",
+              "}));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "16 Verify history excludes run",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/runs",
+        "description": "Історія до50 запусків, новіші першими; deleted run відсутній."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"History array excludes deleted resource\",()=>{const d=pm.response.json();pm.expect(d.runs).to.be.an(\"array\");",
+              " pm.expect(d.runs.some(r=>r.run_id===pm.variables.get(\"run_id\"))).to.eql(false);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "17 Repeat deletion",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/runs/{{run_id}}",
+        "description": "Повторний DELETE:404 (кінцевий стан лишається deleted)."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 404\", () => pm.response.to.have.status(404));",
+              "pm.test(\"Error JSON schema\", () => pm.response.to.have.jsonSchema({",
+              " type:\"object\", required:[\"error\"], properties:{error:{type:\"string\",minLength:1}}, additionalProperties:false",
+              "}));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

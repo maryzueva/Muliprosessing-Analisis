@@ -1,0 +1,12 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.7, pytest-9.2.0, pluggy-1.7.0 -- /Users/admin/kp4/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/admin/kp4
+configfile: pyproject.toml
+collecting ... collected 3 items
+
+test/test_run_management.py::test_labels_persist_and_delete_cascades_without_touching_source PASSED [ 33%]
+test/test_run_management.py::test_running_delete_and_invalid_patch_leave_state_unchanged PASSED [ 66%]
+test/test_run_management.py::test_staging_failure_restores_artifacts_and_sql PASSED [100%]
+
+============================== 3 passed in 1.85s ===============================

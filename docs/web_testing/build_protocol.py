@@ -52,7 +52,7 @@ def blocks(number: str, evidence: dict):
     yield 'p', 'Артефакти та команди повторного запуску наведено у README.md цієї папки.'
 
 
-def render(content):
+def render(content, title="Автоматизоване тестування вебдодатка MLT-3"):
     from docx import Document
     from docx.shared import Inches, Pt
     from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -82,6 +82,7 @@ def render(content):
         'title': ParagraphStyle('title', fontName='ArialBold', fontSize=16, leading=19, alignment=1, spaceAfter=12),
         'h': ParagraphStyle('h', fontName='ArialBold', fontSize=14, leading=17, spaceBefore=12, spaceAfter=6, keepWithNext=True),
         'cell': ParagraphStyle('cell', fontName='Arial', fontSize=9, leading=11),
+        'label': ParagraphStyle('label', fontName='ArialBold', fontSize=11, leading=13, spaceBefore=6, spaceAfter=4, keepWithNext=True),
         'caption': ParagraphStyle('caption', fontName='Arial', fontSize=9, leading=11, spaceAfter=8),
     }
     width = A4[0] - 144
@@ -125,10 +126,13 @@ def render(content):
             story.append(Spacer(1, 7))
             plain.append(value)
         else:
-            doc.add_paragraph(value, {'title': 'Title', 'h': 'Heading 1'}.get(kind))
+            paragraph = doc.add_paragraph(value, {'title': 'Title', 'h': 'Heading 1'}.get(kind))
+            if kind == 'label':
+                paragraph.paragraph_format.keep_with_next = True
+                paragraph.runs[0].bold = True
             story.append(Paragraph(escape(value), styles[kind]))
             plain.append(value)
-    doc.core_properties.title = 'Автоматизоване тестування вебдодатка MLT-3'
+    doc.core_properties.title = title
     doc.core_properties.author = ''
     doc.save(HERE / 'protocol.docx')
     SimpleDocTemplate(str(HERE / 'protocol.pdf'), pagesize=A4, leftMargin=72, rightMargin=72,

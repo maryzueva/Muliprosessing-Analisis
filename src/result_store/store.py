@@ -9,7 +9,8 @@ import json
 from os import getpid, replace
 from pathlib import Path
 import sqlite3
-from tempfile import NamedTemporaryFile
+import shutil
+from tempfile import NamedTemporaryFile, mkdtemp
 from uuid import uuid4
 
 import numpy as np
@@ -208,7 +209,11 @@ class ResultStore:
             )
 
     def get_run(self, run_id: str) -> dict:
-        row = self.connection.execute("SELECT * FROM run_summary WHERE run_id=?", (run_id,)).fetchone()
+        row = self.connection.execute(
+            "SELECT s.*,coalesce(m.title,'') AS title,coalesce(m.note,'') AS note "
+            "FROM run_summary s LEFT JOIN run_metadata m USING(run_id) WHERE run_id=?",
+            (run_id,),
+        ).fetchone()
         if row is None:
             raise KeyError(f"unknown analysis run: {run_id}")
         return dict(row)
@@ -216,10 +221,64 @@ class ResultStore:
     def list_runs(self, limit: int = 20) -> list[dict]:
         if type(limit) is not int or limit < 1:
             raise ValueError("limit must be a positive integer")
-        return [dict(row) for row in self.connection.execute(
+        return [self.get_run(row["run_id"]) for row in self.connection.execute(
             "SELECT s.* FROM run_summary s JOIN analysis_run r USING (run_id) ORDER BY r.rowid DESC LIMIT ?",
             (limit,),
         )]
+
+    def update_run(self, run_id: str, fields: dict) -> dict:
+        """Patch labels without altering processing inputs or numerical results."""
+        if not isinstance(fields, dict) or not fields or not set(fields) <= {"title", "note"}:
+            raise ValueError("provide title and/or note only")
+        for key, value in fields.items():
+            if not isinstance(value, str) or len(value) > (120 if key == "title" else 2000):
+                raise ValueError("title/note must be strings within 120/2000 characters")
+        with self._transaction() as connection:
+            current = self.get_run(run_id)
+            connection.execute(
+                "INSERT INTO run_metadata(run_id,title,note) VALUES(?,?,?) "
+                "ON CONFLICT(run_id) DO UPDATE SET title=excluded.title,note=excluded.note",
+                (run_id, fields.get("title", current["title"]), fields.get("note", current["note"])),
+            )
+        return self.get_run(run_id)
+
+    def delete_run(self, run_id: str) -> None:
+        """Delete a terminal run and unreferenced managed NPZ artifacts.
+
+        Quarantine files before the SQL commit and restore on ordinary rollback.
+        SQLite and the filesystem still aren't one crash-atomic transaction.
+        """
+        moved, quarantine = [], None
+        try:
+            with self._transaction() as connection:
+                run = self.get_run(run_id)
+                if run["status"] == "running":
+                    raise ValueError("running analysis cannot be deleted")
+                names = {row[0] for row in connection.execute(
+                    "SELECT artifact_name FROM file_result WHERE run_id=? AND artifact_name IS NOT NULL", (run_id,))}
+                paths = []
+                for name in names:
+                    path = (self.artifact_dir / name).resolve()
+                    if Path(name).name != name or path.parent != self.artifact_dir:
+                        raise ValueError("invalid managed artifact name")
+                    paths.append((name, path))
+                connection.execute("DELETE FROM analysis_run WHERE run_id=?", (run_id,))
+                for name, path in paths:
+                    if (path.exists() and connection.execute(
+                            "SELECT 1 FROM file_result WHERE artifact_name=?", (name,)).fetchone() is None):
+                        if quarantine is None:
+                            quarantine = Path(mkdtemp(prefix=".deleting-", dir=self.artifact_dir))
+                        target = quarantine / name
+                        replace(path, target)
+                        moved.append((path, target))
+        except BaseException:
+            for original, target in reversed(moved):
+                replace(target, original)
+            if quarantine is not None:
+                quarantine.rmdir()
+            raise
+        if quarantine is not None:
+            shutil.rmtree(quarantine)
 
     def list_results(self, run_id: str) -> list[dict]:
         self.get_run(run_id)

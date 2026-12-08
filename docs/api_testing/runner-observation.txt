@@ -1,0 +1,144 @@
+Runner
+Environment
+MLT local · fill credential...
+Iterations
+1
+Duration
+5s 322ms
+All tests
+137
+Errors
+0
+Avg. Resp. Time
+23 ms
+All137
+Passed137
+Failed0
+Skipped0
+Errors0
+Console log
+List
+Grid
+PATCH
+10 Update run labels
+http://127.0.0.1:8010/api/runs/66e24512b18c448ca8baf31a1362ff0b
+200
+6 ms
+897 B
+5
+PASS
+No MIME sniffing
+PASS
+Sensitive data not cached
+PASS
+JSON Content-Type
+PASS
+Status 200
+PASS
+Updated labels
+GET
+11 Verify persisted update
+http://127.0.0.1:8010/api/runs/66e24512b18c448ca8baf31a1362ff0b
+200
+5 ms
+1.651 KB
+5
+PASS
+No MIME sniffing
+PASS
+Sensitive data not cached
+PASS
+JSON Content-Type
+PASS
+Status 200
+PASS
+Persisted labels and unchanged result
+DELETE
+12 Reject unauthenticated deletion
+http://127.0.0.1:8010/api/runs/66e24512b18c448ca8baf31a1362ff0b
+401
+3 ms
+559 B
+5
+PASS
+No MIME sniffing
+PASS
+Sensitive data not cached
+PASS
+JSON Content-Type
+PASS
+Status 401
+PASS
+Error JSON schema
+DELETE
+13 Delete analysis
+http://127.0.0.1:8010/api/runs/66e24512b18c448ca8baf31a1362ff0b
+204
+7 ms
+381 B
+4
+PASS
+No MIME sniffing
+PASS
+Sensitive data not cached
+PASS
+Status 204
+PASS
+Empty deletion response
+GET
+14 Verify run deleted
+http://127.0.0.1:8010/api/runs/66e24512b18c448ca8baf31a1362ff0b
+404
+5 ms
+505 B
+5
+PASS
+No MIME sniffing
+PASS
+Sensitive data not cached
+PASS
+JSON Content-Type
+PASS
+Status 404
+PASS
+Error JSON schema
+GET
+15 Verify child deleted
+http://127.0.0.1:8010/api/results/1
+404
+5 ms
+523 B
+5
+PASS
+No MIME sniffing
+PASS
+Sensitive data not cached
+PASS
+JSON Content-Type
+PASS
+Status 404
+PASS
+Error JSON schema
+GET
+16 Verify history excludes run
+http://127.0.0.1:8010/api/runs
+200
+7 ms
+397 B
+5
+PASS
+No MIME sniffing
+PASS
+Sensitive data not cached
+PASS
+JSON Content-Type
+PASS
+Status 200
+PASS
+History array excludes deleted resource
+1
+Response
+Headers
+Request
+
+This response doesn't have a body.
