@@ -157,17 +157,19 @@ def create_app(data_dir: str | Path = ".mlt-web") -> Flask:
 
     @app.get("/api/runs/<run_id>")
     def run_detail(run_id):
+        # Read the live state first so completion cannot pair an older
+        # "running" database row with an already released run lock.
+        with state_lock:
+            active = run_lock.locked() and run_id in live
+            snapshot = live.get(run_id, {"workers": [], "files": []})
+            workers = [dict(w) for w in snapshot["workers"]]
+            files = [dict(f) for f in snapshot["files"]]
         try:
             with ResultStore(database) as store:
                 run = store.get_run(run_id)
                 results = store.list_results(run_id)
         except KeyError:
             return jsonify(error="Запуск не знайдено."), 404
-        with state_lock:
-            active = run_lock.locked() and run_id in live
-            snapshot = live.get(run_id, {"workers": [], "files": []})
-            workers = [dict(w) for w in snapshot["workers"]]
-            files = [dict(f) for f in snapshot["files"]]
         for result in results:
             result.pop("source_path", None)
             result.pop("artifact_name", None)
